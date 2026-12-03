@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" type="image/png" href="../../icons/icon.png">
+<title>CCSS II · Repaso final paso a paso</title>
+<style>*{box-sizing:border-box} html{color-scheme:light} body{margin:0} :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} img{max-width:100%}</style>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+/* Layout: una columna de lectura con barra de bloques fija; cada apartado se destapa paso a paso */
+:root{
+ --bg:#f6f7fb; --card:#ffffff; --fg:#17203a; --muted:#5b6582; --line:#dfe3ee;
+ --accent:#2f4fd8; --accent-soft:#e7ecff; --res:#127a52; --res-soft:#e3f5ec; --ojo:#a35a00; --ojo-soft:#fff2dc;
+ --feas:#f5c542; --l0:#2f4fd8; --l1:#d23b5a; --l2:#127a52; --l3:#a35a00; --l4:#7a3fc4;
+ --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+ --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#0f1424; --card:#171e33; --fg:#e7ebf7; --muted:#9aa4c2; --line:#2a3350;
+ --accent:#8ea4ff; --accent-soft:#232d52; --res:#5fd3a0; --res-soft:#14352a; --ojo:#ffb85c; --ojo-soft:#3a2a12;
+ --feas:#c79a1d; --l0:#8ea4ff; --l1:#ff7a94; --l2:#5fd3a0; --l3:#ffb85c; --l4:#c39bff; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#0f1424; --card:#171e33; --fg:#e7ebf7; --muted:#9aa4c2; --line:#2a3350;
+ --accent:#8ea4ff; --accent-soft:#232d52; --res:#5fd3a0; --res-soft:#14352a; --ojo:#ffb85c; --ojo-soft:#3a2a12;
+ --feas:#c79a1d; --l0:#8ea4ff; --l1:#ff7a94; --l2:#5fd3a0; --l3:#ffb85c; --l4:#c39bff; color-scheme:dark}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 64px}
+.top{padding-block:28px 12px}
+.top h1{font-family:var(--f-display);font-weight:800;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.05;margin:0 0 8px;text-wrap:balance;letter-spacing:-.01em}
+.top p{margin:0;color:var(--muted);max-width:62ch}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .in{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar a{color:var(--fg);text-decoration:none;font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:999px;background:var(--accent-soft)}
+.bar a:hover,.bar a:focus-visible{background:var(--accent);color:var(--card)}
+.bar .sp{flex:1}
+.bar label{font-size:.85rem;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer}
+h2.bloque{font-family:var(--f-display);font-weight:800;font-size:1.6rem;margin:40px 0 8px;scroll-margin-top:70px;color:var(--accent);letter-spacing:.01em}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px clamp(14px,3vw,28px);margin:16px 0 22px;scroll-margin-top:70px}
+.exh .eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;font-weight:700;color:var(--muted)}
+.exh h3,.exh h2{font-family:var(--f-display);font-weight:600;font-size:1.35rem;margin:2px 0 12px;text-wrap:balance}
+.enun{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin-bottom:4px}
+.enunbox{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--barh,56px));z-index:3;background:var(--card);max-height:42vh;overflow:auto;padding:8px 0 10px;border-bottom:1px solid var(--line);margin:0 0 6px}
+.enunbox .tog{float:right;margin:0 0 6px 10px;font-size:.8rem;padding:4px 12px}
+.enunbox.closed .enun{display:none}
+.apq{margin-top:8px} .apq:empty{display:none}
+.apq .q{background:var(--accent-soft);border-radius:10px;padding:8px 12px} @media (max-width:600px),(max-height:620px){.enunbox{position:static;max-height:none}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 0}
+.tab{background:transparent;color:var(--accent);border:2px solid var(--accent);padding:4px 14px;min-width:3em}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--card)}
+.tab.done::after{content:" ✓"}
+.ap>.q{display:none}
+
+.dd{position:relative;flex:1 1 220px;max-width:520px;min-width:0}
+#ddb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);color:var(--fg);border:2px solid var(--accent);border-radius:10px;padding:6px 12px;font-size:.95rem;text-align:left}
+#ddt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ddm{position:absolute;top:calc(100% + 6px);left:0;width:min(560px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(10,20,50,.18);padding:8px;z-index:20;display:grid;gap:6px}
+.mgt{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:6px 8px 2px}
+.mi{display:block;width:100%;text-align:left;background:transparent;color:var(--fg);border:0;border-radius:8px;padding:7px 10px;font-weight:400;font-size:.95rem}
+.mi:hover,.mi:focus-visible{background:var(--accent-soft)}
+.mi[aria-current="true"]{background:var(--accent);color:var(--card);font-weight:700}
+.old-select{font:inherit;font-weight:700;font-size:.95rem;padding:6px 10px;border-radius:10px;border:2px solid var(--accent);background:var(--card);color:var(--fg);min-width:0;flex:1 1 220px;max-width:520px}
+button.nav{font-size:1.2rem;line-height:1;padding:6px 14px}
+.counter{color:var(--muted);font-size:.85rem}
+.enun h3{font-family:var(--f-display);font-size:1.05rem;margin:18px 0 6px}
+.ap{padding-top:6px}
+.q{display:flex;gap:10px;align-items:flex-start}
+.lab{flex:none;font-weight:700;background:var(--accent);color:var(--card);border-radius:8px;padding:0 9px;line-height:1.7}
+.qt{min-width:0;font-weight:700}
+.steps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.step{counter-increment:s;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 14px;min-width:0;animation:in .25s ease-out}
+.step .tag{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px;color:var(--muted)}
+.step .tag::before{content:counter(s) " · "}
+.sb{min-width:0;overflow-x:auto}
+.k-plan{background:var(--accent-soft);border-color:transparent} .k-plan .tag{color:var(--accent)}
+.k-res{background:var(--res-soft);border-color:var(--res)} .k-res .tag{color:var(--res)} .k-res .sb{font-weight:700}
+.k-ojo{background:var(--ojo-soft);border-color:transparent} .k-ojo .tag{color:var(--ojo)}
+@keyframes in{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step{animation:none}}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;font-weight:700;border-radius:999px;padding:8px 18px;border:2px solid var(--accent);background:var(--accent);color:var(--card);cursor:pointer}
+button.ghost{background:transparent;color:var(--accent);padding:6px 14px;font-size:.9rem}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,.bar a:focus-visible{outline:3px solid var(--ojo);outline-offset:2px}
+.prog{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums;min-width:4.5em}
+table.dim,table.dat{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+table.dim th,table.dim td,table.dat th,table.dat td{border:1px solid var(--line);padding:5px 10px;text-align:center}
+table.dim th,table.dat th{background:var(--accent-soft)}
+table.dim tr.hl td{background:var(--res-soft)}
+td.ok{color:var(--res);font-weight:700} td.no{color:var(--l1);font-weight:700}
+.tw{display:flex;gap:16px;flex-wrap:wrap;overflow-x:auto} .tablewrap{overflow-x:auto}
+.fig{margin:8px 0;overflow-x:auto} .fig svg{width:100%;max-width:460px;height:auto;display:block}
+.plot .grid{stroke:var(--line);stroke-width:1} .plot .axis{stroke:var(--fg);stroke-width:1.4}
+.plot .tick{fill:var(--muted);font-size:11px;font-family:var(--f-body)} .plot .axl{fill:var(--fg);font-size:12px;font-family:var(--f-body)}
+.plot .feas{fill:var(--feas);fill-opacity:.45;stroke:none} .plot .ln{stroke-width:2;fill:none} .plot .lnl{font-size:12px;font-weight:700;font-family:var(--f-body)}
+.plot .c0{stroke:var(--l0);fill:var(--l0)} .plot .c1{stroke:var(--l1);fill:var(--l1)} .plot .c2{stroke:var(--l2);fill:var(--l2)} .plot .c3{stroke:var(--l3);fill:var(--l3)} .plot .c4{stroke:var(--l4);fill:var(--l4)}
+.plot line.ln{fill:none} .plot .ex{stroke:var(--fg);stroke-dasharray:7 5;stroke-width:2.2} .plot .exl{fill:var(--fg);font-size:13px;font-weight:700;font-family:var(--f-body)} .plot .mk{fill:none;stroke:var(--l1);stroke-width:3} .plot .vx{fill:var(--fg)}
+.tree .br{stroke:var(--fg);stroke-width:1.5} .tree .bp{fill:var(--accent);font-size:13px;font-weight:700;font-family:var(--f-body)} .tree .nd{fill:var(--fg);font-size:13px;font-family:var(--f-body)}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0}
+.loading{color:var(--muted);font-size:.9rem}
+
+#ink{position:absolute;left:0;top:0;z-index:4;pointer-events:none;touch-action:auto}
+body.drawing #ink{pointer-events:auto;touch-action:none;cursor:crosshair}
+#penb[aria-pressed="true"]{background:var(--accent);color:var(--card)}
+.tools{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(10,20,50,.22);padding:8px 10px;max-width:calc(100vw - 24px)}
+.tools button{padding:6px 12px;font-size:.9rem;background:transparent;color:var(--fg);border:2px solid var(--line)}
+.tools button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.tools .sw{width:30px;height:30px;padding:0;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line)}
+.tools .sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--fg)}
+.tools .sep{width:1px;align-self:stretch;background:var(--line)}
+.tools .go{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.bar a.back{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap;margin-right:4px}
+footer{color:var(--muted);font-size:.85rem;margin-top:24px}
+</style>
+
+</head>
+<body>
+<div class="bar"><div class="in"><a class="back" href="../tema3.html">← Tema 3</a><button id="prevE" class="ghost nav" type="button" aria-label="Ejercicio anterior">‹</button><div class="dd"><button id="ddb" type="button" aria-haspopup="true" aria-expanded="false"><span id="ddt">Ejercicio</span><span class="car">▾</span></button><div id="ddm" class="ddm" hidden><div class="mg"><div class="mgt">Matrices</div><button type="button" class="mi" data-id="e1">1. Inversa, rango, potencias y ecuación</button><button type="button" class="mi" data-id="e2">2. Parámetros, sistema matricial y dimensiones</button><button type="button" class="mi" data-id="e3">3. Problema: la heladería</button><button type="button" class="mi" data-id="e4">4. Problema: banco de alimentos</button></div><div class="mg"><div class="mgt">Sistemas</div><button type="button" class="mi" data-id="e5">5. Clasificar y resolver (SCI)</button><button type="button" class="mi" data-id="e6">6. ¿Tiene solución? ¿Hay alguna que cumpla…?</button><button type="button" class="mi" data-id="e7">7. Problema: el examen tipo test</button></div><div class="mg"><div class="mgt">Programación lineal</div><button type="button" class="mi" data-id="e8">8. Problema: el vivero</button></div><div class="mg"><div class="mgt">Probabilidad</div><button type="button" class="mi" data-id="e9">9. Propiedades de sucesos + binomial</button><button type="button" class="mi" data-id="e10">10. Tabla de contingencia: el festival</button><button type="button" class="mi" data-id="e11">11. Sucesos independientes: los penaltis</button><button type="button" class="mi" data-id="e12">12. Con y sin reemplazamiento: el bote de caramelos</button><button type="button" class="mi" data-id="e13">13. Árbol con una condicionada escondida: la ITV</button></div><div class="mg"><div class="mgt">Normal</div><button type="button" class="mi" data-id="e14">14. De la normal a la binomial: el consumo de agua</button><button type="button" class="mi" data-id="e15">15. Normal sin contexto: de la probabilidad al valor</button></div><div class="mg"><div class="mgt">Para tener a mano</div><button type="button" class="mi" data-id="chuleta">Chuleta de lenguaje</button></div></div></div><button id="nextE" class="ghost nav" type="button" aria-label="Ejercicio siguiente">›</button><span class="sp"></span><button id="penb" class="ghost" type="button" aria-pressed="false">✎ Pizarra</button><label for="todo"><input type="checkbox" id="todo"> Mostrar todas las soluciones</label></div></div>
+<div class="wrap">
+<div class="top"><h1>Repaso final · Matemáticas Aplicadas II</h1>
+<p>Quince ejercicios y una chuleta. Elige el ejercicio en el menú de arriba (o pasa con las flechas ‹ ›) y el apartado con las pestañas. El enunciado y la pregunta se quedan fijos arriba mientras avanzas con <b>Siguiente paso</b>.</p>
+<p class="loading" id="ld">Cargando las fórmulas…</p></div>
+<section class="ex" id="e1" hidden><header class="exh"><span class="eyebrow">Ejercicio 1 · Matrices</span><h3>Inversa, rango, potencias y ecuación</h3></header>
+<div class="enunbox"><button class="tog ghost" type="button" aria-expanded="true">Ocultar enunciado</button><div class="enun">Considera las matrices $A=\begin{pmatrix}k & 1 & 0\\ 2 & k & 1\\ 1 & 0 & 1\end{pmatrix}$ y $B=\begin{pmatrix}1 & k & k+1\\ 2 & 1 & k\\ 1 & 1 & 2\end{pmatrix}$.</div><div class="tabs" role="tablist"><span class="counter">Apartado:</span><button class="tab" type="button" data-i="0">a)</button><button class="tab" type="button" data-i="1">b)</button><button class="tab" type="button" data-i="2">c)</button><button class="tab" type="button" data-i="3">d)</button></div><div class="apq"></div></div>
+<div class="ap" data-n="5"><div class="q"><span class="lab">a)</span><div class="qt">¿Para qué valores de $k$ tiene inversa la matriz $A$?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Una matriz cuadrada tiene inversa <b>si y solo si su determinante es distinto de 0</b>. Calculamos $|A|$ en función de $k$ (Sarrus).</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$|A|=\begin{vmatrix}k & 1 & 0\\ 2 & k & 1\\ 1 & 0 & 1\end{vmatrix}=k\cdot k\cdot 1+1\cdot 1\cdot 1+0-\big(0+0+1\cdot 2\cdot 1\big)=k^2+1-2=k^2-1$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Buscamos los valores que lo anulan: $$k^2-1=0\;\Rightarrow\;k^2=1\;\Rightarrow\;k=\pm 1$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$A$ tiene inversa para todo $k\neq 1$ y $k\neq -1$, es decir, $k\in\mathbb{R}-\{-1,\,1\}$.</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">Nos preguntan cuándo <b>sí</b> tiene inversa: la respuesta son los valores que <b>no</b> anulan el determinante.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 5</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="5"><div class="q"><span class="lab">b)</span><div class="qt">Calcula los valores de $k$ para los que $B$ tiene rango 2.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">$B$ es $3\times 3$: si $|B|\neq 0$ su rango es 3. Para que el rango sea 2 necesitamos <b>$|B|=0$</b> y <b>algún menor de orden 2 distinto de 0</b>.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$|B|=\begin{vmatrix}1 & k & k+1\\ 2 & 1 & k\\ 1 & 1 & 2\end{vmatrix}=2+k^2+2(k+1)-\big((k+1)+k+4k\big)=k^2+2k+4-6k-1=k^2-4k+3$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$k^2-4k+3=0\;\Rightarrow\;k=\frac{4\pm\sqrt{16-12}}{2}=\frac{4\pm 2}{2}=\begin{cases}3\\1\end{cases}$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Buscamos un menor de orden 2 que no dependa de $k$ (filas 2.ª y 3.ª, columnas 1.ª y 2.ª): $$\begin{vmatrix}2&1\\1&1\end{vmatrix}=2-1=1\neq 0$$ Por tanto, el rango es como mínimo 2 para cualquier $k$.</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$\text{rg}(B)=2$ para $k=1$ y para $k=3$. Para cualquier otro valor, $\text{rg}(B)=3$.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 5</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="8"><div class="q"><span class="lab">c)</span><div class="qt">Dadas $M=\begin{pmatrix}0 & 0 & 1\\ 1 & 0 & 0\\ 0 & 1 & 0\end{pmatrix}$ y $N=\begin{pmatrix}1 & 1 & 1\\ 0 & 1 & 2\\ 0 & 0 & 1\end{pmatrix}$, calcula $M^{2026}$ y $N^n$.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Calculamos las primeras potencias hasta ver si <b>se repiten</b> (potencia cíclica) o si siguen un <b>patrón con $n$</b>.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$M^2=M\cdot M=\begin{pmatrix}0 & 1 & 0\\ 0 & 0 & 1\\ 1 & 0 & 0\end{pmatrix}\qquad M^3=M^2\cdot M=\begin{pmatrix}1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1\end{pmatrix}=I$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Como $M^3=I$, las potencias se repiten cada 3. Dividimos el exponente entre 3: $2026=3\cdot 675+1$. $$M^{2026}=\left(M^3\right)^{675}\cdot M^{1}=I^{675}\cdot M=M$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$M^{2026}=M=\begin{pmatrix}0 & 0 & 1\\ 1 & 0 & 0\\ 0 & 1 & 0\end{pmatrix}$</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">En una potencia cíclica lo que importa es el <b>resto</b> de la división del exponente entre el periodo.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$N^2=N\cdot N=\begin{pmatrix}1 & 2 & 4\\ 0 & 1 & 4\\ 0 & 0 & 1\end{pmatrix}\qquad N^3=N^2\cdot N=\begin{pmatrix}1 & 3 & 9\\ 0 & 1 & 6\\ 0 & 0 & 1\end{pmatrix}\qquad N^4=N^3\cdot N=\begin{pmatrix}1 & 4 & 16\\ 0 & 1 & 8\\ 0 & 0 & 1\end{pmatrix}$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Miramos cada elemento que cambia:<br>• $n_{12}$: $1,2,3,4,\dots\;\to\;n$<br>• $n_{13}$: $1,4,9,16,\dots\;\to\;n^2$ (cuadrados)<br>• $n_{23}$: $2,4,6,8,\dots\;\to\;2n$ (pares)</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$N^n=\begin{pmatrix}1 & n & n^2\\ 0 & 1 & 2n\\ 0 & 0 & 1\end{pmatrix}$ $\;$ (por ejemplo, $N^{10}=\begin{pmatrix}1 & 10 & 100\\ 0 & 1 & 20\\ 0 & 0 & 1\end{pmatrix}$)</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 8</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="8"><div class="q"><span class="lab">d)</span><div class="qt">Para $k=0$, resuelve la ecuación $A\cdot X-X=C$, siendo $C=\begin{pmatrix}-1 & -1 & 1\\ 3 & 3 & 0\\ 1 & 2 & 0\end{pmatrix}$.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Despejamos $X$: sacamos factor común <b>por la derecha</b> (la $X$ está a la derecha en los dos términos). La $X$ sola se convierte en $I\cdot X$.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$A\cdot X-I\cdot X=C\;\Rightarrow\;(A-I)\cdot X=C\;\Rightarrow\;X=(A-I)^{-1}\cdot C$$</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">Nunca escribas $(A-1)$: a una matriz no se le puede restar un número. Y el orden importa: $(A-I)^{-1}$ va <b>a la izquierda</b> de $C$.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Para $k=0$: $A=\begin{pmatrix}0 & 1 & 0\\ 2 & 0 & 1\\ 1 & 0 & 1\end{pmatrix}$, así que $$D=A-I=\begin{pmatrix}-1 & 1 & 0\\ 2 & -1 & 1\\ 1 & 0 & 0\end{pmatrix}\qquad |D|=0+1+0-(0+0+0)=1\neq 0$$ Existe la inversa.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Calculamos los adjuntos, elemento a elemento:$$D_{11}=+\left|\begin{matrix}-1 & 1\\ 0 & 0\end{matrix}\right|=0\qquad D_{12}=-\left|\begin{matrix}2 & 1\\ 1 & 0\end{matrix}\right|=1\qquad D_{13}=+\left|\begin{matrix}2 & -1\\ 1 & 0\end{matrix}\right|=1$$
+
+$$D_{21}=-\left|\begin{matrix}1 & 0\\ 0 & 0\end{matrix}\right|=0\qquad D_{22}=+\left|\begin{matrix}-1 & 0\\ 1 & 0\end{matrix}\right|=0\qquad D_{23}=-\left|\begin{matrix}-1 & 1\\ 1 & 0\end{matrix}\right|=1$$
+
+$$D_{31}=+\left|\begin{matrix}1 & 0\\ -1 & 1\end{matrix}\right|=1\qquad D_{32}=-\left|\begin{matrix}-1 & 0\\ 2 & 1\end{matrix}\right|=1\qquad D_{33}=+\left|\begin{matrix}-1 & 1\\ 2 & -1\end{matrix}\right|=-1$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$\text{Adj}(D)=\begin{pmatrix}0 & 1 & 1\\ 0 & 0 & 1\\ 1 & 1 & -1\end{pmatrix}\qquad (\text{Adj}(D))^t=\begin{pmatrix}0 & 0 & 1\\ 1 & 0 & 1\\ 1 & 1 & -1\end{pmatrix}$$ $$D^{-1}=\frac{1}{|D|}(\text{Adj}(D))^t=\frac{1}{1}\begin{pmatrix}0 & 0 & 1\\ 1 & 0 & 1\\ 1 & 1 & -1\end{pmatrix}=\begin{pmatrix}0 & 0 & 1\\ 1 & 0 & 1\\ 1 & 1 & -1\end{pmatrix}$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$X=\begin{pmatrix}0 & 0 & 1\\ 1 & 0 & 1\\ 1 & 1 & -1\end{pmatrix}\cdot\begin{pmatrix}-1 & -1 & 1\\ 3 & 3 & 0\\ 1 & 2 & 0\end{pmatrix}=\begin{pmatrix}1 & 2 & 0\\ 0 & 1 & 1\\ 1 & 0 & 1\end{pmatrix}$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$X=\begin{pmatrix}1 & 2 & 0\\ 0 & 1 & 1\\ 1 & 0 & 1\end{pmatrix}$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 8</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+</section>
+<section class="ex" id="e2" hidden><header class="exh"><span class="eyebrow">Ejercicio 2 · Matrices</span><h3>Parámetros, sistema matricial y dimensiones</h3></header>
+<div class="enunbox"><button class="tog ghost" type="button" aria-expanded="true">Ocultar enunciado</button><div class="enun">Tres apartados independientes.</div><div class="tabs" role="tablist"><span class="counter">Apartado:</span><button class="tab" type="button" data-i="0">a)</button><button class="tab" type="button" data-i="1">b)</button><button class="tab" type="button" data-i="2">c)</button><button class="tab" type="button" data-i="3">d)</button><button class="tab" type="button" data-i="4">e)</button></div><div class="apq"></div></div>
+<div class="ap" data-n="7"><div class="q"><span class="lab">a)</span><div class="qt">Halla $a$ y $b$ para que $A\cdot M=\begin{pmatrix}7 & 2\\ 5 & -2\end{pmatrix}$, siendo $A=\begin{pmatrix}a & b\\ b & a\end{pmatrix}$ y $M=\begin{pmatrix}2 & 1\\ 1 & -1\end{pmatrix}$.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Multiplicamos, igualamos <b>elemento a elemento</b> y escribimos <b>todas</b> las ecuaciones que salen.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$A\cdot M=\begin{pmatrix}a & b\\ b & a\end{pmatrix}\cdot\begin{pmatrix}2 & 1\\ 1 & -1\end{pmatrix}=\begin{pmatrix}2a+b & a-b\\ 2b+a & b-a\end{pmatrix}=\begin{pmatrix}7 & 2\\ 5 & -2\end{pmatrix}$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$\begin{cases}2a+b=7 & (1)\\ a-b=2 & (2)\\ a+2b=5 & (3)\\ b-a=-2 & (4)\end{cases}$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Resolvemos (1) y (2) por <b>reducción</b>, sumándolas: $$3a=9\;\Rightarrow\;a=3\qquad\text{y de (2): }\;b=a-2=1$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb"><b>Comprobamos</b> en las ecuaciones que no hemos usado: $$(3):\;3+2\cdot 1=5\;✓\qquad (4):\;1-3=-2\;✓$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$a=3$, $b=1$.</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">Si alguna de las ecuaciones sin usar <b>no</b> se cumpliera, no existirían $a$ y $b$ que verifiquen la igualdad.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 7</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="5"><div class="q"><span class="lab">b)</span><div class="qt">Resuelve el sistema $\begin{cases}2X+3Y=P\\ X+2Y=Q\end{cases}$ con $P=\begin{pmatrix}5 & 9\\ 4 & 4\end{pmatrix}$ y $Q=\begin{pmatrix}3 & 6\\ 2 & 3\end{pmatrix}$.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Lo resolvemos por <b>reducción</b>, como un sistema normal: eliminamos $X$ multiplicando la 2.ª ecuación por 2 y restando.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$\begin{cases}2X+3Y=P\\ 2X+4Y=2Q\end{cases}\;\xrightarrow{\;E_1-E_2\;}\;-Y=P-2Q\;\Rightarrow\;Y=2Q-P$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$Y=2\begin{pmatrix}3 & 6\\ 2 & 3\end{pmatrix}-\begin{pmatrix}5 & 9\\ 4 & 4\end{pmatrix}=\begin{pmatrix}6 & 12\\ 4 & 6\end{pmatrix}-\begin{pmatrix}5 & 9\\ 4 & 4\end{pmatrix}=\begin{pmatrix}1 & 3\\ 0 & 2\end{pmatrix}$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">De la 2.ª ecuación: $X=Q-2Y$ $$X=\begin{pmatrix}3 & 6\\ 2 & 3\end{pmatrix}-\begin{pmatrix}2 & 6\\ 0 & 4\end{pmatrix}=\begin{pmatrix}1 & 0\\ 2 & -1\end{pmatrix}$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$X=\begin{pmatrix}1 & 0\\ 2 & -1\end{pmatrix}$, $\;Y=\begin{pmatrix}1 & 3\\ 0 & 2\end{pmatrix}$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 5</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="7"><div class="q"><span class="lab">c)</span><div class="qt">Siendo $A=\begin{pmatrix}0 & 1\\ 1 & 1\end{pmatrix}$, resuelve el sistema $\begin{cases}A\cdot X+Y=P\\ X-Y=Q\end{cases}$ con $P=\begin{pmatrix}1 & 1\\ 2 & 2\end{pmatrix}$ y $Q=\begin{pmatrix}0 & 2\\ -1 & 2\end{pmatrix}$.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Ahora la $X$ va <b>multiplicada por una matriz</b>. Eliminamos $Y$ sumando las ecuaciones y sacamos factor común $X$ por la derecha.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$\xrightarrow{\;E_1+E_2\;}\;A\cdot X+X=P+Q\;\Rightarrow\;(A+I)\cdot X=P+Q\;\Rightarrow\;X=(A+I)^{-1}\cdot(P+Q)$$</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">Al sacar factor común, la $X$ sola es $I\cdot X$: queda $(A+I)$, nunca $(A+1)$.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$A+I=\begin{pmatrix}1 & 1\\ 1 & 2\end{pmatrix}\qquad |A+I|=2-1=1\neq 0$$ Adjuntos: $\;(A+I)_{11}=2,\;(A+I)_{12}=-1,\;(A+I)_{21}=-1,\;(A+I)_{22}=1$ $$\text{Adj}=\begin{pmatrix}2 & -1\\ -1 & 1\end{pmatrix}=\text{Adj}^t\qquad (A+I)^{-1}=\frac{1}{1}\begin{pmatrix}2 & -1\\ -1 & 1\end{pmatrix}$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P+Q=\begin{pmatrix}1 & 3\\ 1 & 4\end{pmatrix}\qquad X=\begin{pmatrix}2 & -1\\ -1 & 1\end{pmatrix}\cdot\begin{pmatrix}1 & 3\\ 1 & 4\end{pmatrix}=\begin{pmatrix}1 & 2\\ 0 & 1\end{pmatrix}$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">De la 2.ª ecuación: $Y=X-Q$ $$Y=\begin{pmatrix}1 & 2\\ 0 & 1\end{pmatrix}-\begin{pmatrix}0 & 2\\ -1 & 2\end{pmatrix}=\begin{pmatrix}1 & 0\\ 1 & -1\end{pmatrix}$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$X=\begin{pmatrix}1 & 2\\ 0 & 1\end{pmatrix}$, $\;Y=\begin{pmatrix}1 & 0\\ 1 & -1\end{pmatrix}$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 7</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="4"><div class="q"><span class="lab">d)</span><div class="qt">Sean $A$ de dimensión $2\times 3$, $B$ de dimensión $3\times 2$ y $C$ de dimensión $2\times 2$. Indica qué operaciones se pueden realizar y la dimensión del resultado: $A\cdot B-C$, $\;B\cdot A+C$, $\;A^t\cdot C$, $\;(A+B^t)\cdot B$, $\;C\cdot A\cdot B$, $\;A^2$, $\;A\cdot C$. ¿Qué dimensión debe tener $X$ para que $A\cdot X\cdot B=C$?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb"><b>Producto:</b> $(m\times \underline{n})\cdot(\underline{n}\times p)=m\times p$: las columnas de la 1.ª deben coincidir con las filas de la 2.ª. <b>Suma:</b> las dos con la misma dimensión. <b>Traspuesta:</b> se dan la vuelta las dimensiones. Con varias operaciones, vamos <b>paso a paso</b>, de dentro afuera.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb"><table class="dim"><tr><th>Operación</th><th>Cuenta</th><th>¿Se puede?</th></tr><tr><td>$A\cdot B-C$</td><td>$(2\times 3)(3\times 2)=2\times 2$, menos $2\times 2$</td><td class="ok">Sí: $2\times 2$</td></tr><tr><td>$B\cdot A+C$</td><td>$(3\times 2)(2\times 3)=3\times 3$, más $2\times 2$</td><td class="no">No</td></tr><tr><td>$A^t\cdot C$</td><td>$(3\times 2)(2\times 2)$</td><td class="ok">Sí: $3\times 2$</td></tr><tr><td>$(A+B^t)\cdot B$</td><td>$A+B^t$: $2\times 3$ y $2\times 3$ → $2\times 3$; luego $(2\times 3)(3\times 2)$</td><td class="ok">Sí: $2\times 2$</td></tr><tr><td>$C\cdot A\cdot B$</td><td>$(2\times 2)(2\times 3)=2\times 3$; luego $(2\times 3)(3\times 2)$</td><td class="ok">Sí: $2\times 2$</td></tr><tr><td>$A^2=A\cdot A$</td><td>$(2\times 3)(2\times 3)$</td><td class="no">No (solo hay potencias de matrices cuadradas)</td></tr><tr><td>$A\cdot C$</td><td>$(2\times 3)(2\times 2)$</td><td class="no">No</td></tr></table></div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Para $A\cdot X\cdot B$: como $A$ tiene 3 columnas, $X$ debe tener <b>3 filas</b>; como $B$ tiene 3 filas, $X$ debe tener <b>3 columnas</b>. $$(2\times 3)\cdot(3\times 3)\cdot(3\times 2)=2\times 2\;=\;\text{dimensión de }C\;✓$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$X$ debe ser de dimensión $3\times 3$.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 4</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="7"><div class="q"><span class="lab">e)</span><div class="qt">Con $A$ ($2\times 3$), $B$ ($3\times 2$) y $C$ ($2\times 2$): ¿qué dimensiones deben tener $M$ y $N$ para que se pueda calcular $M\cdot A+N^t$ y el resultado sea de dimensión $4\times 3$? ¿Y para que $B^t\cdot M+N=C$?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Empezamos por lo que <b>sabemos</b> y vamos rellenando huecos. Si sale la dimensión de $N^t$, al final hay que <b>darle la vuelta</b> para tener la de $N$.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb"><b>$M\cdot A$</b>: $M$ tiene que tener 2 columnas (las filas de $A$) y su resultado tendrá 3 columnas. Para que dé $4\times 3$, $M$ tiene 4 filas: $$M:\;4\times 2\qquad (4\times 2)\cdot(2\times 3)=4\times 3$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb"><b>$+N^t$</b>: para sumar, $N^t$ debe ser $4\times 3$. Le damos la vuelta: $$N^t:\;4\times 3\;\Rightarrow\;N:\;3\times 4$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$M$ es $4\times 2$ y $N$ es $3\times 4$.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb"><b>$B^t\cdot M+N=C$</b>: $B^t$ es $2\times 3$, así que $M$ tiene 3 filas. El resultado debe ser como $C$, $2\times 2$, así que $M$ tiene 2 columnas y $N$ es $2\times 2$: $$(2\times 3)\cdot(3\times 2)=2\times 2\;+\;N\,(2\times 2)=2\times 2\;✓$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$M$ es $3\times 2$ y $N$ es $2\times 2$.</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">¡No olvides darle la vuelta a la traspuesta! Si $N^t$ es $4\times 3$, $N$ es $3\times 4$.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 7</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+</section>
+<section class="ex" id="e3" hidden><header class="exh"><span class="eyebrow">Ejercicio 3 · Matrices</span><h3>Problema: la heladería</h3></header>
+<div class="enunbox"><button class="tog ghost" type="button" aria-expanded="true">Ocultar enunciado</button><div class="enun">Una heladería tiene dos locales, uno en el centro y otro en la playa, y vende tarrinas pequeñas (2,50 €), medianas (3,50 €) y grandes (4,50 €). Las tarrinas vendidas en julio y agosto fueron:
+<div class="tw"><table class="dat"><tr><th>Julio</th><th>Pequeña</th><th>Mediana</th><th>Grande</th></tr><tr><td>Centro</td><td>300</td><td>250</td><td>150</td></tr><tr><td>Playa</td><td>400</td><td>500</td><td>350</td></tr></table>
+<table class="dat"><tr><th>Agosto</th><th>Pequeña</th><th>Mediana</th><th>Grande</th></tr><tr><td>Centro</td><td>280</td><td>260</td><td>140</td></tr><tr><td>Playa</td><td>450</td><td>520</td><td>400</td></tr></table></div></div><div class="tabs" role="tablist"><span class="counter">Apartado:</span><button class="tab" type="button" data-i="0">a)</button><button class="tab" type="button" data-i="1">b)</button><button class="tab" type="button" data-i="2">c)</button></div><div class="apq"></div></div>
+<div class="ap" data-n="5"><div class="q"><span class="lab">a)</span><div class="qt">Calcula, mediante operaciones matriciales, lo que facturó cada local entre julio y agosto.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Escribimos las ventas como matrices $J$ y $G$ (filas: locales; columnas: tamaños) y los precios como una matriz columna $p$. Sumamos los dos meses y multiplicamos por los precios.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$J+G=\begin{pmatrix}300 & 250 & 150\\ 400 & 500 & 350\end{pmatrix}+\begin{pmatrix}280 & 260 & 140\\ 450 & 520 & 400\end{pmatrix}=\begin{pmatrix}580 & 510 & 290\\ 850 & 1020 & 750\end{pmatrix}$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$(J+G)\cdot p=\begin{pmatrix}580 & 510 & 290\\ 850 & 1020 & 750\end{pmatrix}\cdot\begin{pmatrix}2{,}5\\ 3{,}5\\ 4{,}5\end{pmatrix}=\begin{pmatrix}1450+1785+1305\\ 2125+3570+3375\end{pmatrix}=\begin{pmatrix}4540\\ 9070\end{pmatrix}$$</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">Comprueba las dimensiones: $(2\times 3)\cdot(3\times 1)=2\times 1$, una cifra por local.</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">El centro facturó 4540 € y la playa 9070 €.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 5</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="5"><div class="q"><span class="lab">b)</span><div class="qt">En agosto, el local de la playa subió todos sus precios un 10 %. ¿Cuánto facturó cada local en agosto?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Calculamos $G\cdot p$ con los precios normales y luego aplicamos la subida solo a la playa. <b>Subir un 10 % es multiplicar por 1,10.</b></div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$G\cdot p=\begin{pmatrix}280 & 260 & 140\\ 450 & 520 & 400\end{pmatrix}\cdot\begin{pmatrix}2{,}5\\ 3{,}5\\ 4{,}5\end{pmatrix}=\begin{pmatrix}700+910+630\\ 1125+1820+1800\end{pmatrix}=\begin{pmatrix}2240\\ 4745\end{pmatrix}$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Playa: $4745\cdot 1{,}10=5219{,}50$ €</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">Centro: 2240 €. Playa: 5219,50 €.</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">Bajar un 15 % sería multiplicar por $0{,}85$; subir un 21 % de IVA, por $1{,}21$.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 5</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="4"><div class="q"><span class="lab">c)</span><div class="qt">¿Qué porcentaje de lo facturado por el local del centro en julio corresponde a tarrinas grandes?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Calculamos lo que facturó el centro en julio (total y solo grandes) y dividimos.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Centro en julio: $300\cdot 2{,}5+250\cdot 3{,}5+150\cdot 4{,}5=750+875+675=2300$ €. Grandes: $675$ €.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$\frac{675}{2300}\cdot 100\approx 29{,}35\,\%$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">Las grandes suponen el 29,35 % de lo facturado por el centro en julio.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 4</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+</section>
+<section class="ex" id="e4" hidden><header class="exh"><span class="eyebrow">Ejercicio 4 · Matrices</span><h3>Problema: banco de alimentos</h3></header>
+<div class="enunbox"><button class="tog ghost" type="button" aria-expanded="true">Ocultar enunciado</button><div class="enun">Un banco de alimentos prepara tres tipos de lotes. El lote A lleva 2 kg de arroz, 1 kg de legumbres y 1 L de aceite; el lote B, 1 kg de arroz, 2 kg de legumbres y 1 L de aceite; y el lote C, 1 kg de cada alimento y 1 L de aceite. En total se han usado 110 kg de arroz, 120 kg de legumbres y 90 L de aceite.</div><div class="tabs" role="tablist"><span class="counter">Apartado:</span><button class="tab" type="button" data-i="0">a)</button><button class="tab" type="button" data-i="1">b)</button><button class="tab" type="button" data-i="2">c)</button></div><div class="apq"></div></div>
+<div class="ap" data-n="8"><div class="q"><span class="lab">a)</span><div class="qt">Plantea el problema y calcula, utilizando operaciones matriciales, cuántos lotes de cada tipo se han preparado.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Llamamos $x,y,z$ al número de lotes A, B y C que se han preparado.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Definimos las matrices:<br>• $M$ = <b>composición de los lotes</b>: cada <b>fila</b> es un alimento (arroz en kg, legumbres en kg, aceite en L) y cada <b>columna</b>, un tipo de lote. El elemento $m_{ij}$ es la cantidad del alimento $i$ que lleva un lote $j$.<br>• $X$ = <b>número de lotes</b> de cada tipo (columna).<br>• $T$ = <b>cantidades totales usadas</b> de cada alimento (columna).<div class="tablewrap"><table class="dim"><tr><th>$M$</th><th>Lote A</th><th>Lote B</th><th>Lote C</th></tr><tr><td>Arroz (kg)</td><td>2</td><td>1</td><td>1</td></tr><tr><td>Legumbres (kg)</td><td>1</td><td>2</td><td>1</td></tr><tr><td>Aceite (L)</td><td>1</td><td>1</td><td>1</td></tr></table></div></div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$\begin{cases}2x+y+z=110 & \text{(arroz)}\\ x+2y+z=120 & \text{(legumbres)}\\ x+y+z=90 & \text{(aceite)}\end{cases}$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$M\cdot X=T:\qquad \begin{pmatrix}2 & 1 & 1\\ 1 & 2 & 1\\ 1 & 1 & 1\end{pmatrix}\cdot\begin{pmatrix}x\\ y\\ z\end{pmatrix}=\begin{pmatrix}110\\ 120\\ 90\end{pmatrix}\;\Rightarrow\;X=M^{-1}\cdot T$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$|M|=4+1+1-(2+2+1)=1\neq 0$, existe $M^{-1}$. Adjuntos:$$M_{11}=+\left|\begin{matrix}2 & 1\\ 1 & 1\end{matrix}\right|=1\qquad M_{12}=-\left|\begin{matrix}1 & 1\\ 1 & 1\end{matrix}\right|=0\qquad M_{13}=+\left|\begin{matrix}1 & 2\\ 1 & 1\end{matrix}\right|=-1$$
+
+$$M_{21}=-\left|\begin{matrix}1 & 1\\ 1 & 1\end{matrix}\right|=0\qquad M_{22}=+\left|\begin{matrix}2 & 1\\ 1 & 1\end{matrix}\right|=1\qquad M_{23}=-\left|\begin{matrix}2 & 1\\ 1 & 1\end{matrix}\right|=-1$$
+
+$$M_{31}=+\left|\begin{matrix}1 & 1\\ 2 & 1\end{matrix}\right|=-1\qquad M_{32}=-\left|\begin{matrix}2 & 1\\ 1 & 1\end{matrix}\right|=-1\qquad M_{33}=+\left|\begin{matrix}2 & 1\\ 1 & 2\end{matrix}\right|=3$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$\text{Adj}(M)=\begin{pmatrix}1 & 0 & -1\\ 0 & 1 & -1\\ -1 & -1 & 3\end{pmatrix}=(\text{Adj}(M))^t\qquad M^{-1}=\frac{1}{1}\begin{pmatrix}1 & 0 & -1\\ 0 & 1 & -1\\ -1 & -1 & 3\end{pmatrix}$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$X=\begin{pmatrix}1 & 0 & -1\\ 0 & 1 & -1\\ -1 & -1 & 3\end{pmatrix}\cdot\begin{pmatrix}110\\ 120\\ 90\end{pmatrix}=\begin{pmatrix}110-90\\ 120-90\\ -110-120+270\end{pmatrix}=\begin{pmatrix}20\\ 30\\ 40\end{pmatrix}$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">Se han preparado 20 lotes A, 30 lotes B y 40 lotes C.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 8</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">b)</span><div class="qt">El arroz cuesta 1,20 €/kg, las legumbres 2 €/kg y el aceite 9 €/L. Calcula, con operaciones matriciales, lo que cuesta cada lote.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Ponemos los precios como una matriz <b>fila</b> (una por alimento) y la multiplicamos por $M$: así cada columna (lote) suma sus alimentos.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$(1{,}2\;\;2\;\;9)\cdot\begin{pmatrix}2 & 1 & 1\\ 1 & 2 & 1\\ 1 & 1 & 1\end{pmatrix}=(2{,}4+2+9\;\;\;1{,}2+4+9\;\;\;1{,}2+2+9)=(13{,}4\;\;14{,}2\;\;12{,}2)$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">El lote A cuesta 13,40 €, el B 14,20 € y el C 12,20 €.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="2"><div class="q"><span class="lab">c)</span><div class="qt">¿Qué porcentaje del precio del lote A corresponde al aceite?</div></div><ol class="steps">
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$\frac{9}{13{,}4}\cdot 100\approx 67{,}16\,\%$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">El aceite supone el 67,16 % del precio del lote A.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 2</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+</section>
+<section class="ex" id="e5" hidden><header class="exh"><span class="eyebrow">Ejercicio 5 · Sistemas</span><h3>Clasificar y resolver (SCI)</h3></header>
+<div class="enunbox"><button class="tog ghost" type="button" aria-expanded="true">Ocultar enunciado</button><div class="enun">Clasifica y, si es posible, resuelve el sistema $$\begin{cases}x+y-z=2\\ 2x-y+4z=1\\ 5x-y+7z=4\end{cases}$$</div><div class="tabs" role="tablist"><span class="counter">Apartado:</span><button class="tab" type="button" data-i="0">a)</button><button class="tab" type="button" data-i="1">b)</button></div><div class="apq"></div></div>
+<div class="ap" data-n="7"><div class="q"><span class="lab">a)</span><div class="qt">Clasificación (teorema de Rouché-Fröbenius).</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Escribimos la matriz de coeficientes $A$ y la ampliada $A^*$, y comparamos sus rangos con el número de incógnitas (3).</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$A=\begin{pmatrix}1 & 1 & -1\\ 2 & -1 & 4\\ 5 & -1 & 7\end{pmatrix}\qquad A^*=\left(\begin{array}{ccc|c}1&1&-1&2\\ 2&-1&4&1\\ 5&-1&7&4\end{array}\right)$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$|A|=-7+20+2-(5-4+14)=15-15=0$$ Como $\begin{vmatrix}1&1\\2&-1\end{vmatrix}=-1-2=-3\neq 0$, $\;\text{rg}(A)=2$.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Para $A^*$, como ya sabemos que $|A|=0$, calculamos los otros tres determinantes de orden 3 (cambiando cada columna por la de términos independientes): $$\Delta_x=\begin{vmatrix}2 & 1 & -1\\ 1 & -1 & 4\\ 4 & -1 & 7\end{vmatrix}=3-3=0\qquad \Delta_y=\begin{vmatrix}1 & 2 & -1\\ 2 & 1 & 4\\ 5 & 4 & 7\end{vmatrix}=39-39=0\qquad \Delta_z=\begin{vmatrix}1 & 1 & 2\\ 2 & -1 & 1\\ 5 & -1 & 4\end{vmatrix}=-3-(-3)=0$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Como <b>todos</b> los determinantes de orden 3 de $A^*$ ($|A|$, $\Delta_x$, $\Delta_y$, $\Delta_z$) valen 0, el rango de $A^*$ es <b>menor que 3</b>. Y como $\text{rg}(A)=2$ y $A$ está dentro de $A^*$, el rango de $A^*$ es al menos 2. Por tanto, $\text{rg}(A^*)=2$.</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$\text{rg}(A)=\text{rg}(A^*)=2\lt 3$ incógnitas $\Rightarrow$ <b>sistema compatible indeterminado</b> (infinitas soluciones).</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb"><table class="dim"><tr><th>Rangos</th><th>Tipo</th></tr><tr><td>$\text{rg}(A)=\text{rg}(A^*)=n.º$ incógnitas</td><td>SCD (una solución)</td></tr><tr><td>$\text{rg}(A)=\text{rg}(A^*)\lt n.º$ incógnitas</td><td>SCI (infinitas)</td></tr><tr><td>$\text{rg}(A)\neq\text{rg}(A^*)$</td><td>SI (sin solución)</td></tr></table></div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 7</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="6"><div class="q"><span class="lab">b)</span><div class="qt">Resolución.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Nos quedamos con las dos ecuaciones del menor no nulo (1.ª y 2.ª), hacemos $z=\lambda$, lo pasamos al segundo miembro y resolvemos por <b>Cramer</b>.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$\begin{cases}x+y=2+\lambda\\ 2x-y=1-4\lambda\end{cases}\qquad |A^{\prime}|=\begin{vmatrix}1&1\\2&-1\end{vmatrix}=-1-2=-3$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$x=\frac{\begin{vmatrix}2+\lambda&1\\1-4\lambda&-1\end{vmatrix}}{-3}=\frac{-(2+\lambda)-(1-4\lambda)}{-3}=\frac{-3+3\lambda}{-3}=1-\lambda$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$y=\frac{\begin{vmatrix}1&2+\lambda\\2&1-4\lambda\end{vmatrix}}{-3}=\frac{(1-4\lambda)-2(2+\lambda)}{-3}=\frac{-3-6\lambda}{-3}=1+2\lambda$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$(x,y,z)=(1-\lambda,\;1+2\lambda,\;\lambda)$, con $\lambda\in\mathbb{R}$.</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">Comprueba en la 3.ª ecuación: $5(1-\lambda)-(1+2\lambda)+7\lambda=5-5\lambda-1-2\lambda+7\lambda=4\;✓$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 6</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+</section>
+<section class="ex" id="e6" hidden><header class="exh"><span class="eyebrow">Ejercicio 6 · Sistemas</span><h3>¿Tiene solución? ¿Hay alguna que cumpla…?</h3></header>
+<div class="enunbox"><button class="tog ghost" type="button" aria-expanded="true">Ocultar enunciado</button><div class="enun">Se considera el sistema $$\begin{cases}x+2y-z=4\\ 2x+y+z=5\end{cases}$$</div><div class="tabs" role="tablist"><span class="counter">Apartado:</span><button class="tab" type="button" data-i="0">a)</button><button class="tab" type="button" data-i="1">b)</button><button class="tab" type="button" data-i="2">c)</button></div><div class="apq"></div></div>
+<div class="ap" data-n="4"><div class="q"><span class="lab">a)</span><div class="qt">¿Se puede resolver? En caso afirmativo, resuélvelo.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Hay 2 ecuaciones y 3 incógnitas: el rango es como mucho 2, así que <b>nunca puede ser SCD</b>.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$\begin{vmatrix}1&2\\2&1\end{vmatrix}=1-4=-3\neq 0\Rightarrow\text{rg}(A)=2=\text{rg}(A^*)\lt 3$: <b>SCI</b>.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Hacemos $z=\lambda$: $$\begin{cases}x+2y=4+\lambda\\ 2x+y=5-\lambda\end{cases}\;\xrightarrow{\;2E_1-E_2\;}\;3y=3+3\lambda\;\Rightarrow\;y=1+\lambda$$ $$x=4+\lambda-2y=4+\lambda-2-2\lambda=2-\lambda$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$(x,y,z)=(2-\lambda,\;1+\lambda,\;\lambda)$, $\lambda\in\mathbb{R}$.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 4</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">b)</span><div class="qt">¿Existe alguna solución en la que $z=2$? En caso afirmativo, calcúlala.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Sustituimos $\lambda=2$ en la solución general.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$x=2-2=0\qquad y=1+2=3\qquad z=2$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">Sí: $(x,y,z)=(0,\,3,\,2)$.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">c)</span><div class="qt">¿Existe alguna solución en la que $x=5$ e $y=0$?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">De $x=5$ sacamos $\lambda$ y comprobamos si con ese valor sale $y=0$.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$x=5\;\Rightarrow\;2-\lambda=5\;\Rightarrow\;\lambda=-3\;\Rightarrow\;y=1+(-3)=-2\neq 0$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">No: cuando $x=5$, obligatoriamente $y=-2$, así que no puede ser $y=0$.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+</section>
+<section class="ex" id="e7" hidden><header class="exh"><span class="eyebrow">Ejercicio 7 · Sistemas</span><h3>Problema: el examen tipo test</h3></header>
+<div class="enunbox"><button class="tog ghost" type="button" aria-expanded="true">Ocultar enunciado</button><div class="enun">Un examen tipo test tiene 30 preguntas. Cada acierto suma 1 punto, cada fallo resta 0,5 puntos y las preguntas en blanco no puntúan. Lucía ha contestado el examen y ha sacado 17 puntos, dejando en blanco 2 preguntas menos de las que falló.</div><div class="tabs" role="tablist"><span class="counter">Apartado:</span><button class="tab" type="button" data-i="0">a)</button><button class="tab" type="button" data-i="1">b)</button><button class="tab" type="button" data-i="2">c)</button></div><div class="apq"></div></div>
+<div class="ap" data-n="6"><div class="q"><span class="lab">a)</span><div class="qt">¿Cuántas preguntas acertó, falló y dejó en blanco?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">$x$ = aciertos, $y$ = fallos, $z$ = en blanco. Traducimos cada frase a una ecuación.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$\begin{cases}x+y+z=30 & \text{(30 preguntas)}\\ x-0{,}5y=17\;\to\;2x-y=34 & \text{(17 puntos)}\\ z=y-2\;\to\;y-z=2 & \text{(2 en blanco menos que fallos)}\end{cases}$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Resolvemos por Cramer: $$|A|=\begin{vmatrix}1 & 1 & 1\\ 2 & -1 & 0\\ 0 & 1 & -1\end{vmatrix}=1+0+2-(0+0-2)=5$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$x=\frac{\begin{vmatrix}30 & 1 & 1\\ 34 & -1 & 0\\ 2 & 1 & -1\end{vmatrix}}{5}=\frac{100}{5}=20\qquad y=\frac{\begin{vmatrix}1 & 30 & 1\\ 2 & 34 & 0\\ 0 & 2 & -1\end{vmatrix}}{5}=\frac{30}{5}=6\qquad z=\frac{\begin{vmatrix}1 & 1 & 30\\ 2 & -1 & 34\\ 0 & 1 & 2\end{vmatrix}}{5}=\frac{20}{5}=4$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">Acertó 20, falló 6 y dejó 4 en blanco.</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">Comprobación: $20-0{,}5\cdot 6=17$ ✓ y $4=6-2$ ✓.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 6</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="4"><div class="q"><span class="lab">b)</span><div class="qt">¿Podría haber sacado los mismos 17 puntos dejando <b>a lo sumo</b> una pregunta en blanco?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">"A lo sumo una" significa <b>0 o 1</b> en blanco. Probamos los dos casos; las soluciones tienen que ser números naturales.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb"><b>0 en blanco:</b> $\begin{cases}x+y=30\\ x-0{,}5y=17\end{cases}\xrightarrow{E_1-E_2}1{,}5y=13\Rightarrow y=8{,}67$ ✗ (no es entero).</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb"><b>1 en blanco:</b> $\begin{cases}x+y=29\\ x-0{,}5y=17\end{cases}\xrightarrow{E_1-E_2}1{,}5y=12\Rightarrow y=8,\;x=21$ ✓</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">Sí: con 21 aciertos, 8 fallos y 1 en blanco también se sacan 17 puntos.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 4</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="2"><div class="q"><span class="lab">c)</span><div class="qt">Si un alumno contesta todas las preguntas, ¿cuántas puede fallar <b>como máximo</b> para sacar <b>al menos</b> 15 puntos?</div></div><ol class="steps">
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Contesta todas: $x=30-y$. "Al menos 15": $$x-0{,}5y\geq 15\;\Rightarrow\;30-y-0{,}5y\geq 15\;\Rightarrow\;15\geq 1{,}5y\;\Rightarrow\;y\leq 10$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">Como máximo puede fallar 10 preguntas.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 2</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+</section>
+<section class="ex" id="e8" hidden><header class="exh"><span class="eyebrow">Ejercicio 8 · Programación lineal</span><h3>Problema: el vivero</h3></header>
+<div class="enunbox"><button class="tog ghost" type="button" aria-expanded="true">Ocultar enunciado</button><div class="enun">Un vivero prepara macetas de lavanda y de romero. Cada maceta de lavanda necesita 2 kg de sustrato y 10 minutos de trabajo, y cada maceta de romero, 1 kg de sustrato y 20 minutos. Dispone de 180 kg de sustrato y de 30 horas de trabajo. Debe preparar al menos 20 macetas de lavanda, y el número de macetas de romero no puede superar en más de 30 al de lavanda. Cada maceta de lavanda deja un beneficio de 3 € y cada una de romero, de 2 €.</div><div class="tabs" role="tablist"><span class="counter">Apartado:</span><button class="tab" type="button" data-i="0">a)</button><button class="tab" type="button" data-i="1">b)</button><button class="tab" type="button" data-i="2">c)</button></div><div class="apq"></div></div>
+<div class="ap" data-n="7"><div class="q"><span class="lab">a)</span><div class="qt">Plantea el problema, representa la región factible, calcula sus vértices y halla cuántas macetas de cada tipo dan el máximo beneficio.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">$x$ = macetas de lavanda, $y$ = macetas de romero. <b>Cambio de unidades:</b> 30 h = 1800 min.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$F(x,y)=3x+2y\;\text{(maximizar)}\qquad\begin{cases}2x+y\leq 180 & \text{(sustrato)}\\ 10x+20y\leq 1800\;\to\;x+2y\leq 180 & \text{(tiempo)}\\ x\geq 20 & \text{(al menos 20 de lavanda)}\\ y-x\leq 30 & \text{(romero no supera en más de 30)}\\ y\geq 0\end{cases}$$</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">"No puede superar en más de 30" $\Rightarrow$ la diferencia $y-x$ es <b>como mucho</b> 30.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Dibujamos cada recta con dos puntos y comprobamos el lado con el punto $(40,20)$, que cumple todas:<div class="fig"><svg viewBox="0 0 440 440" class="plot" role="img" aria-label="Región factible"><defs><clipPath id="clip140652530564480"><rect x="34" y="34" width="372" height="372"/></clipPath></defs><line class="grid" x1="48.9" y1="406.0" x2="48.9" y2="34.0"/><text class="tick" x="48.9" y="420" text-anchor="middle">0</text><line class="grid" x1="108.4" y1="406.0" x2="108.4" y2="34.0"/><text class="tick" x="108.4" y="420" text-anchor="middle">20</text><line class="grid" x1="167.9" y1="406.0" x2="167.9" y2="34.0"/><text class="tick" x="167.9" y="420" text-anchor="middle">40</text><line class="grid" x1="227.4" y1="406.0" x2="227.4" y2="34.0"/><text class="tick" x="227.4" y="420" text-anchor="middle">60</text><line class="grid" x1="287.0" y1="406.0" x2="287.0" y2="34.0"/><text class="tick" x="287.0" y="420" text-anchor="middle">80</text><line class="grid" x1="346.5" y1="406.0" x2="346.5" y2="34.0"/><text class="tick" x="346.5" y="420" text-anchor="middle">100</text><line class="grid" x1="406.0" y1="406.0" x2="406.0" y2="34.0"/><text class="tick" x="406.0" y="420" text-anchor="middle">120</text><line class="grid" x1="34.0" y1="391.1" x2="406.0" y2="391.1"/><line class="grid" x1="34.0" y1="331.6" x2="406.0" y2="331.6"/><text class="tick" x="29" y="335.6" text-anchor="end">20</text><line class="grid" x1="34.0" y1="272.1" x2="406.0" y2="272.1"/><text class="tick" x="29" y="276.1" text-anchor="end">40</text><line class="grid" x1="34.0" y1="212.6" x2="406.0" y2="212.6"/><text class="tick" x="29" y="216.6" text-anchor="end">60</text><line class="grid" x1="34.0" y1="153.0" x2="406.0" y2="153.0"/><text class="tick" x="29" y="157.0" text-anchor="end">80</text><line class="grid" x1="34.0" y1="93.5" x2="406.0" y2="93.5"/><text class="tick" x="29" y="97.5" text-anchor="end">100</text><line class="grid" x1="34.0" y1="34.0" x2="406.0" y2="34.0"/><text class="tick" x="29" y="38.0" text-anchor="end">120</text><line class="axis" x1="34.0" y1="391.12" x2="406.0" y2="391.12"/><line class="axis" x1="48.88" y1="406.0" x2="48.88" y2="34.0"/><text class="axl" x="406" y="385.12" text-anchor="end">x (lavanda)</text><text class="axl" x="54.88" y="44">y (romero)</text><polygon class="feas" points="108.4,391.1 316.7,391.1 227.4,212.6 167.9,182.8 108.4,242.3"/><g clip-path="url(#clip140652530564480)"><line class="ln c0" x1="34.0" y1="-174.3" x2="406.0" y2="569.7"/><line class="ln c1" x1="34.0" y1="115.8" x2="406.0" y2="301.8"/><line class="ln c2" x1="108.4" y1="406.0" x2="108.4" y2="34.0"/><line class="ln c3" x1="34.0" y1="316.7" x2="406.0" y2="-55.3"/><line class="ln c4" x1="34.0" y1="391.1" x2="406.0" y2="391.1"/></g><text class="lnl c0" x="287.0" y="301.8">2x+y=180</text><text class="lnl c1" x="382.2" y="272.1">x+2y=180</text><text class="lnl c2" x="114.4" y="69.7">x=20</text><text class="lnl c3" x="54.8" y="254.2">y−x=30</text><text class="lnl c4" x="48.9" y="391.1"></text><circle class="vx" cx="108.4" cy="391.1" r="4"/><circle class="vx" cx="316.7" cy="391.1" r="4"/><circle class="vx" cx="227.4" cy="212.6" r="4"/><circle class="vx" cx="167.9" cy="182.8" r="4"/><circle class="vx" cx="108.4" cy="242.3" r="4"/></svg></div></div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Vértices: $$\begin{cases}x=20\\y=0\end{cases}\!\to(20,0)\quad\begin{cases}y=0\\2x+y=180\end{cases}\!\to(90,0)\quad\begin{cases}2x+y=180\\x+2y=180\end{cases}\xrightarrow{2E_2-E_1}3y=180\to(60,60)$$ $$\begin{cases}x+2y=180\\-x+y=30\end{cases}\xrightarrow{E_1+E_2}3y=210\to(40,70)\qquad\begin{cases}x=20\\y-x=30\end{cases}\to(20,50)$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb"><table class="dim"><tr><th>Vértice</th><th>$F=3x+2y$</th></tr><tr><td>$(20,0)$</td><td>60</td></tr><tr><td>$(90,0)$</td><td>270</td></tr><tr class="hl"><td>$(60,60)$</td><td><b>300</b></td></tr><tr><td>$(40,70)$</td><td>260</td></tr><tr><td>$(20,50)$</td><td>160</td></tr></table></div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">El máximo beneficio es de 300 €, con 60 macetas de lavanda y 60 de romero.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 7</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="4"><div class="q"><span class="lab">b)</span><div class="qt">Un cliente encarga exactamente 70 macetas de romero. ¿Cuántas macetas de lavanda se pueden preparar?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Sustituimos $y=70$ en <b>todas</b> las restricciones y nos quedamos con lo que cumplen todas a la vez.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$2x+70\leq 180\Rightarrow x\leq 55\qquad x+140\leq 180\Rightarrow x\leq 40\qquad x\geq 20\qquad 70-x\leq 30\Rightarrow x\geq 40$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">Tiene que ser $x\geq 40$ y $x\leq 40$: solo se pueden preparar exactamente 40 macetas de lavanda.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Lo vemos en la gráfica: la recta $y=70$ (discontinua) solo toca la región en un punto, el vértice $(40,70)$.<div class="fig"><svg viewBox="0 0 440 440" class="plot" role="img" aria-label="Región factible"><defs><clipPath id="clip140652490823360"><rect x="34" y="34" width="372" height="372"/></clipPath></defs><line class="grid" x1="48.9" y1="406.0" x2="48.9" y2="34.0"/><text class="tick" x="48.9" y="420" text-anchor="middle">0</text><line class="grid" x1="108.4" y1="406.0" x2="108.4" y2="34.0"/><text class="tick" x="108.4" y="420" text-anchor="middle">20</text><line class="grid" x1="167.9" y1="406.0" x2="167.9" y2="34.0"/><text class="tick" x="167.9" y="420" text-anchor="middle">40</text><line class="grid" x1="227.4" y1="406.0" x2="227.4" y2="34.0"/><text class="tick" x="227.4" y="420" text-anchor="middle">60</text><line class="grid" x1="287.0" y1="406.0" x2="287.0" y2="34.0"/><text class="tick" x="287.0" y="420" text-anchor="middle">80</text><line class="grid" x1="346.5" y1="406.0" x2="346.5" y2="34.0"/><text class="tick" x="346.5" y="420" text-anchor="middle">100</text><line class="grid" x1="406.0" y1="406.0" x2="406.0" y2="34.0"/><text class="tick" x="406.0" y="420" text-anchor="middle">120</text><line class="grid" x1="34.0" y1="391.1" x2="406.0" y2="391.1"/><line class="grid" x1="34.0" y1="331.6" x2="406.0" y2="331.6"/><text class="tick" x="29" y="335.6" text-anchor="end">20</text><line class="grid" x1="34.0" y1="272.1" x2="406.0" y2="272.1"/><text class="tick" x="29" y="276.1" text-anchor="end">40</text><line class="grid" x1="34.0" y1="212.6" x2="406.0" y2="212.6"/><text class="tick" x="29" y="216.6" text-anchor="end">60</text><line class="grid" x1="34.0" y1="153.0" x2="406.0" y2="153.0"/><text class="tick" x="29" y="157.0" text-anchor="end">80</text><line class="grid" x1="34.0" y1="93.5" x2="406.0" y2="93.5"/><text class="tick" x="29" y="97.5" text-anchor="end">100</text><line class="grid" x1="34.0" y1="34.0" x2="406.0" y2="34.0"/><text class="tick" x="29" y="38.0" text-anchor="end">120</text><line class="axis" x1="34.0" y1="391.12" x2="406.0" y2="391.12"/><line class="axis" x1="48.88" y1="406.0" x2="48.88" y2="34.0"/><text class="axl" x="406" y="385.12" text-anchor="end">x (lavanda)</text><text class="axl" x="54.88" y="44">y (romero)</text><polygon class="feas" points="108.4,391.1 316.7,391.1 227.4,212.6 167.9,182.8 108.4,242.3"/><g clip-path="url(#clip140652490823360)"><line class="ln c0" x1="34.0" y1="-174.3" x2="406.0" y2="569.7"/><line class="ln c1" x1="34.0" y1="115.8" x2="406.0" y2="301.8"/><line class="ln c2" x1="108.4" y1="406.0" x2="108.4" y2="34.0"/><line class="ln c3" x1="34.0" y1="316.7" x2="406.0" y2="-55.3"/><line class="ln c4" x1="34.0" y1="391.1" x2="406.0" y2="391.1"/><line class="ln ex" x1="34.0" y1="182.8" x2="406.0" y2="182.8"/></g><text class="lnl exl" x="331.6" y="170.9">y=70</text><circle class="mk" cx="167.9" cy="182.8" r="8"/><text class="lnl c0" x="287.0" y="301.8">2x+y=180</text><text class="lnl c1" x="382.2" y="272.1">x+2y=180</text><text class="lnl c2" x="114.4" y="69.7">x=20</text><text class="lnl c3" x="54.8" y="254.2">y−x=30</text><text class="lnl c4" x="48.9" y="391.1"></text><circle class="vx" cx="108.4" cy="391.1" r="4"/><circle class="vx" cx="316.7" cy="391.1" r="4"/><circle class="vx" cx="227.4" cy="212.6" r="4"/><circle class="vx" cx="167.9" cy="182.8" r="4"/><circle class="vx" cx="108.4" cy="242.3" r="4"/></svg></div></div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 4</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="5"><div class="q"><span class="lab">c)</span><div class="qt">Si el beneficio de cada maceta de romero sube a 6 €, ¿cuál sería la producción óptima? ¿Es única?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">La región no cambia; solo cambia la función objetivo: $G(x,y)=3x+6y$. La evaluamos otra vez en los vértices.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb"><table class="dim"><tr><th>Vértice</th><th>$G=3x+6y$</th></tr><tr><td>$(20,0)$</td><td>$60+0=60$</td></tr><tr><td>$(90,0)$</td><td>$270+0=270$</td></tr><tr class="hl"><td>$(60,60)$</td><td>$180+360=$ <b>540</b></td></tr><tr class="hl"><td>$(40,70)$</td><td>$120+420=$ <b>540</b></td></tr><tr><td>$(20,50)$</td><td>$60+300=360$</td></tr></table><b>¡El máximo se repite en dos vértices!</b></div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">El máximo, 540 €, se alcanza en dos vértices, así que se alcanza en <b>todos los puntos del segmento</b> que los une (sobre la recta $x+2y=180$).</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Por el contexto, $x$ e $y$ son números naturales: $x=180-2y$ con $60\leq y\leq 70$ da $y=60,61,\dots,70$.</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">No es única: hay 11 formas, desde (60, 60) hasta (40, 70), todas con 540 €.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 5</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+</section>
+<section class="ex" id="e9" hidden><header class="exh"><span class="eyebrow">Ejercicio 9 · Probabilidad</span><h3>Propiedades de sucesos + binomial</h3></header>
+<div class="enunbox"><button class="tog ghost" type="button" aria-expanded="true">Ocultar enunciado</button><div class="enun">Sean $A$ y $B$ dos sucesos con $P(A)=0{,}4$, $P(B)=0{,}5$ y $P(A\cup B)=0{,}7$.</div><div class="tabs" role="tablist"><span class="counter">Apartado:</span><button class="tab" type="button" data-i="0">a)</button><button class="tab" type="button" data-i="1">b)</button><button class="tab" type="button" data-i="2">c)</button><button class="tab" type="button" data-i="3">d)</button><button class="tab" type="button" data-i="4">e)</button></div><div class="apq"></div></div>
+<div class="ap" data-n="6"><div class="q"><span class="lab">a)</span><div class="qt">Calcula la probabilidad de que no ocurra ninguno, de que ocurra solo uno y de que ocurra a lo sumo uno.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Lo primero, siempre, la intersección: $$P(A\cap B)=P(A)+P(B)-P(A\cup B)=0{,}4+0{,}5-0{,}7=0{,}2$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb"><b>Ninguno</b> $=\overline{A}\cap\overline{B}=\overline{A\cup B}$ (De Morgan): $\;P=1-0{,}7=0{,}3$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb"><b>Solo uno</b> = está en la unión pero no en la intersección: $\;P=0{,}7-0{,}2=0{,}5$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb"><b>A lo sumo uno</b> = ninguno o uno = todo menos "los dos": $\;P=1-P(A\cap B)=1-0{,}2=0{,}8$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">Ninguno: 0,3. Solo uno: 0,5. A lo sumo uno: 0,8.</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">"Al menos uno" (1 o 2) $=A\cup B=0{,}7$. "A lo sumo uno" (0 o 1) $=\overline{A\cap B}=0{,}8$. Son distintos: solo coinciden en el caso "exactamente uno".</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 6</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">b)</span><div class="qt">¿Son $A$ y $B$ independientes? ¿Son incompatibles?</div></div><ol class="steps">
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb"><b>Independientes</b> si $P(A\cap B)=P(A)\cdot P(B)$: $\;0{,}4\cdot 0{,}5=0{,}2=P(A\cap B)$ ✓</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb"><b>Incompatibles</b> si $P(A\cap B)=0$: $\;0{,}2\neq 0$ ✗</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">Son independientes, pero no incompatibles.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">c)</span><div class="qt">Calcula $P(A\,|\,\overline{B})$.</div></div><ol class="steps">
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(A\,|\,\overline{B})=\frac{P(A\cap\overline{B})}{P(\overline{B})}=\frac{P(A)-P(A\cap B)}{1-P(B)}=\frac{0{,}4-0{,}2}{0{,}5}=0{,}4$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$P(A\,|\,\overline{B})=0{,}4$</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">Da lo mismo que $P(A)$: es lógico, porque son independientes.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">d)</span><div class="qt">El experimento se repite 6 veces. ¿Cuál es la probabilidad de que en al menos 2 de ellas ocurran $A$ y $B$ a la vez?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">$X$ = n.º de veces que ocurren los dos. Se repite 6 veces, cada vez ocurre o no, con $p=0{,}2$ constante: $X\sim B(6;\,0{,}2)$.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">"Al menos 2" $=X\geq 2$; mejor por el contrario: $$P(X\geq 2)=1-P(X=0)-P(X=1)=1-0{,}8^6-6\cdot 0{,}2\cdot 0{,}8^5=1-0{,}2621-0{,}3932$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$P(X\geq 2)\approx 0{,}3446$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="4"><div class="q"><span class="lab">e)</span><div class="qt">Si se repite 150 veces, ¿cuál es la probabilidad de que ocurran los dos a la vez a lo sumo 25 veces?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">$X\sim B(150;\,0{,}2)$. Como $np=30\geq 5$ y $nq=120\geq 5$, aproximamos por una normal.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$\mu=np=30\qquad\sigma=\sqrt{npq}=\sqrt{150\cdot 0{,}2\cdot 0{,}8}=\sqrt{24}\approx 4{,}90\qquad X\approx X^{\prime}\sim N(30;\,4{,}90)$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">"A lo sumo 25" $=X\leq 25$; corrección de continuidad: $X^{\prime}\leq 25{,}5$ $$P(X^{\prime}\leq 25{,}5)=P\left(Z\leq\frac{25{,}5-30}{4{,}90}\right)=P(Z\leq -0{,}92)=1-P(Z\leq 0{,}92)=1-0{,}8212$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$P(X\leq 25)\approx 0{,}1788$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 4</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+</section>
+<section class="ex" id="e10" hidden><header class="exh"><span class="eyebrow">Ejercicio 10 · Probabilidad</span><h3>Tabla de contingencia: el festival</h3></header>
+<div class="enunbox"><button class="tog ghost" type="button" aria-expanded="true">Ocultar enunciado</button><div class="enun">En un festival de música, el 40 % de los asistentes compra pulsera de un día y el resto, abono de tres días. Uno de cada cuatro asistentes viene de fuera de Andalucía y, de estos, solo el 20 % tiene pulsera de un día.</div><div class="tabs" role="tablist"><span class="counter">Apartado:</span><button class="tab" type="button" data-i="0">Datos</button><button class="tab" type="button" data-i="1">a)</button><button class="tab" type="button" data-i="2">b)</button><button class="tab" type="button" data-i="3">c)</button><button class="tab" type="button" data-i="4">d)</button><button class="tab" type="button" data-i="5">e)</button></div><div class="apq"></div></div>
+<div class="ap" data-n="5"><div class="q"><div class="qt">Construye la tabla de contingencia.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Sucesos: $D$ = pulsera de un día, $\overline{D}$ = abono; $F$ = de fuera, $\overline{F}$ = andaluz. Traducimos los datos:</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$P(D)=0{,}4\;\Rightarrow\;P(\overline{D})=0{,}6$.<br>"Uno de cada cuatro": $P(F)=\frac14=0{,}25$.<br>"De estos, el 20 %" es una <b>condicionada</b>: $P(D\,|\,F)=0{,}2\Rightarrow P(D\cap F)=0{,}25\cdot 0{,}2=0{,}05$.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Del 20 % sacamos también su contrario: de los de fuera, el resto tiene abono: $$P(\overline{D}\,|\,F)=1-0{,}2=0{,}8\;\Rightarrow\;P(\overline{D}\cap F)=0{,}25\cdot 0{,}8=0{,}2$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Completamos la tabla restando (en negrita, los datos y lo calculado con ellos):<table class="dim"><tr><th></th><th>$F$ (fuera)</th><th>$\overline{F}$ (andaluz)</th><th>Total</th></tr><tr><td>$D$ (día)</td><td><b>0,05</b></td><td>$0{,}4-0{,}05=0{,}35$</td><td><b>0,4</b></td></tr><tr><td>$\overline{D}$ (abono)</td><td><b>0,2</b></td><td>$0{,}6-0{,}2=0{,}4$</td><td>$1-0{,}4=0{,}6$</td></tr><tr><td>Total</td><td><b>0,25</b></td><td>$1-0{,}25=0{,}75$</td><td>1</td></tr></table></div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">"De estos" significa que nos fijamos <b>solo</b> en los de fuera: es una condicionada, no la intersección.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 5</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">a)</span><div class="qt">¿Cuál es la probabilidad de que un asistente andaluz tenga pulsera de un día?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">"Un asistente andaluz…" $\Rightarrow$ <b>sabemos</b> que es andaluz: es la condición.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(D\,|\,\overline{F})=\frac{P(D\cap\overline{F})}{P(\overline{F})}=\frac{0{,}35}{0{,}75}\approx 0{,}4667$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$\approx 0{,}4667$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="2"><div class="q"><span class="lab">b)</span><div class="qt">¿Cuál es la probabilidad de que tenga abono o venga de fuera?</div></div><ol class="steps">
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(\overline{D}\cup F)=P(\overline{D})+P(F)-P(\overline{D}\cap F)=0{,}6+0{,}25-0{,}2=0{,}65$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">0,65</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 2</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">c)</span><div class="qt">¿Cuál es la probabilidad de que cumpla, como mucho, una de estas dos condiciones: tener abono y venir de fuera?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">"Como mucho una" = ninguna o una = todo excepto <b>las dos a la vez</b>.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$1-P(\overline{D}\cap F)=1-0{,}2=0{,}8$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">0,8</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">d)</span><div class="qt">Se elige un asistente que no tiene abono. ¿Qué probabilidad hay de que no venga de fuera?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">"No tiene abono" = pulsera de un día ($D$): es la condición. "No viene de fuera" = andaluz.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(\overline{F}\,|\,D)=\frac{0{,}35}{0{,}4}=0{,}875$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">0,875</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="2"><div class="q"><span class="lab">e)</span><div class="qt">¿Son independientes venir de fuera y tener abono?</div></div><ol class="steps">
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$P(F)\cdot P(\overline{D})=0{,}25\cdot 0{,}6=0{,}15\neq 0{,}2=P(F\cap\overline{D})$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">No son independientes: entre los de fuera, el 80 % tiene abono, más que el 60 % general.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 2</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+</section>
+<section class="ex" id="e11" hidden><header class="exh"><span class="eyebrow">Ejercicio 11 · Probabilidad</span><h3>Sucesos independientes: los penaltis</h3></header>
+<div class="enunbox"><button class="tog ghost" type="button" aria-expanded="true">Ocultar enunciado</button><div class="enun">Lucía marca un penalti con probabilidad 0,75 y Marcos, con probabilidad 0,6. Cada uno lanza un penalti, de forma independiente.</div><div class="tabs" role="tablist"><span class="counter">Apartado:</span><button class="tab" type="button" data-i="0">a)</button><button class="tab" type="button" data-i="1">b)</button><button class="tab" type="button" data-i="2">c)</button><button class="tab" type="button" data-i="3">d)</button></div><div class="apq"></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">a)</span><div class="qt">Calcula la probabilidad de que marque al menos uno de los dos.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">$L$ = marca Lucía, $M$ = marca Marcos. Al ser independientes, <b>la intersección es el producto</b> (también con los contrarios).</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">"Al menos uno" es lo contrario de "ninguno": $$P(L\cup M)=1-P(\overline{L}\cap\overline{M})=1-0{,}25\cdot 0{,}4=1-0{,}1=0{,}9$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">0,9</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="2"><div class="q"><span class="lab">b)</span><div class="qt">¿Cuál es la probabilidad de que marque solo uno?</div></div><ol class="steps">
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(L\cap\overline{M})+P(\overline{L}\cap M)=0{,}75\cdot 0{,}4+0{,}25\cdot 0{,}6=0{,}3+0{,}15=0{,}45$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">0,45</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 2</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">c)</span><div class="qt">Sabiendo que al menos uno ha marcado, ¿qué probabilidad hay de que Marcos haya fallado?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Condición: $L\cup M$ (al menos uno). Pregunta: $\overline{M}$.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Si Marcos falla y al menos uno marca, tiene que haber marcado Lucía: $\overline{M}\cap(L\cup M)=L\cap\overline{M}$. $$P(\overline{M}\,|\,L\cup M)=\frac{P(L\cap\overline{M})}{P(L\cup M)}=\frac{0{,}3}{0{,}9}=\frac13$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$\frac13\approx 0{,}3333$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="4"><div class="q"><span class="lab">d)</span><div class="qt">Lucía lanza 5 penaltis. ¿Qué probabilidad hay de que falle como mucho uno?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">$X$ = n.º de goles de Lucía, $X\sim B(5;\,0{,}75)$. "Falla como mucho uno" = marca 4 o 5.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(X\geq 4)=\binom54 0{,}75^4\cdot 0{,}25+\binom55 0{,}75^5=0{,}3955+0{,}2373$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$\approx 0{,}6328$</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">También se puede definir $Y$ = n.º de fallos $\sim B(5;\,0{,}25)$ y calcular $P(Y\leq 1)$: da lo mismo.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 4</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+</section>
+<section class="ex" id="e12" hidden><header class="exh"><span class="eyebrow">Ejercicio 12 · Probabilidad</span><h3>Con y sin reemplazamiento: el bote de caramelos</h3></header>
+<div class="enunbox"><button class="tog ghost" type="button" aria-expanded="true">Ocultar enunciado</button><div class="enun">Un bote tiene 4 caramelos de fresa, 3 de limón y 2 de menta. Se sacan dos caramelos al azar.</div><div class="tabs" role="tablist"><span class="counter">Apartado:</span><button class="tab" type="button" data-i="0">a)</button><button class="tab" type="button" data-i="1">b)</button><button class="tab" type="button" data-i="2">c)</button><button class="tab" type="button" data-i="3">d)</button></div><div class="apq"></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">a)</span><div class="qt">Si se sacan <b>sin</b> reemplazamiento, ¿cuál es la probabilidad de que los dos sean del mismo sabor?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Sin reemplazamiento: tras sacar el primero quedan <b>8</b> caramelos y uno menos de ese sabor.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(FF)+P(LL)+P(MM)=\frac49\cdot\frac38+\frac39\cdot\frac28+\frac29\cdot\frac18=\frac{12+6+2}{72}=\frac{20}{72}=\frac{5}{18}$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$\frac{5}{18}\approx 0{,}2778$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">b)</span><div class="qt">¿Y si se sacan <b>con</b> reemplazamiento?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Con reemplazamiento: el caramelo se devuelve y la segunda extracción es igual que la primera.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$\left(\frac49\right)^2+\left(\frac39\right)^2+\left(\frac29\right)^2=\frac{16+9+4}{81}=\frac{29}{81}$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$\frac{29}{81}\approx 0{,}3580$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="2"><div class="q"><span class="lab">c)</span><div class="qt">Sin reemplazamiento, ¿cuál es la probabilidad de sacar a lo sumo un caramelo de fresa?</div></div><ol class="steps">
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">"A lo sumo uno" = 0 o 1 = todo menos "dos de fresa": $$1-P(FF)=1-\frac49\cdot\frac38=1-\frac{12}{72}=\frac{60}{72}=\frac56$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$\frac56\approx 0{,}8333$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 2</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="4"><div class="q"><span class="lab">d)</span><div class="qt">Sin reemplazamiento, sabiendo que el segundo caramelo es de fresa, ¿qué probabilidad hay de que el primero fuera de limón?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Condición: $F_2$. Hay que calcular $P(F_2)$ sumando todos los caminos que llevan a fresa en segundo lugar.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(F_2)=P(F_1F_2)+P(\overline{F_1}F_2)=\frac49\cdot\frac38+\frac59\cdot\frac48=\frac{12}{72}+\frac{20}{72}=\frac{32}{72}$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(L_1\,|\,F_2)=\frac{P(L_1\cap F_2)}{P(F_2)}=\frac{\frac39\cdot\frac48}{\frac{32}{72}}=\frac{12/72}{32/72}=\frac{12}{32}$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$0{,}375$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 4</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+</section>
+<section class="ex" id="e13" hidden><header class="exh"><span class="eyebrow">Ejercicio 13 · Probabilidad</span><h3>Árbol con una condicionada escondida: la ITV</h3></header>
+<div class="enunbox"><button class="tog ghost" type="button" aria-expanded="true">Ocultar enunciado</button><div class="enun">A un taller llegan para pasar la ITV coches de gasolina (50 %), diésel (30 %) y eléctricos (el resto). Pasan la ITV a la primera el 85 % de los de gasolina y el 70 % de los diésel. Además, la probabilidad de que un coche sea eléctrico y pase a la primera es 0,18.</div><div class="tabs" role="tablist"><span class="counter">Apartado:</span><button class="tab" type="button" data-i="0">Datos</button><button class="tab" type="button" data-i="1">a)</button><button class="tab" type="button" data-i="2">b)</button><button class="tab" type="button" data-i="3">c)</button><button class="tab" type="button" data-i="4">d)</button></div><div class="apq"></div></div>
+<div class="ap" data-n="3"><div class="q"><div class="qt">Completa el árbol.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">$P(E)=1-0{,}5-0{,}3=0{,}2$. El dato 0,18 <b>no</b> es una rama: es la intersección $P(E\cap P)$.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(P\,|\,E)=\frac{P(E\cap P)}{P(E)}=\frac{0{,}18}{0{,}2}=0{,}9$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb"><div class="fig"><svg viewBox="0 0 440 265" class="tree" role="img" aria-label="Diagrama de árbol"><line class="br" x1="14" y1="132.5" x2="150" y2="44.166666666666664"/><text class="bp" x="76.0" y="82.33333333333333" text-anchor="middle">0,5</text><text class="nd" x="156" y="49.166666666666664">G (gasolina)</text><line class="br" x1="235" y1="44.166666666666664" x2="370" y2="16.166666666666664"/><text class="bp" x="300" y="24.166666666666664" text-anchor="middle">0,85</text><text class="nd" x="376" y="21.166666666666664">P (pasa)</text><line class="br" x1="235" y1="44.166666666666664" x2="370" y2="72.16666666666666"/><text class="bp" x="300" y="74.16666666666666" text-anchor="middle">0,15</text><text class="nd" x="376" y="77.16666666666666">P̄</text><line class="br" x1="14" y1="132.5" x2="150" y2="132.5"/><text class="bp" x="76.0" y="126.5" text-anchor="middle">0,3</text><text class="nd" x="156" y="137.5">D (diésel)</text><line class="br" x1="235" y1="132.5" x2="370" y2="104.5"/><text class="bp" x="300" y="112.5" text-anchor="middle">0,7</text><text class="nd" x="376" y="109.5">P (pasa)</text><line class="br" x1="235" y1="132.5" x2="370" y2="160.5"/><text class="bp" x="300" y="162.5" text-anchor="middle">0,3</text><text class="nd" x="376" y="165.5">P̄</text><line class="br" x1="14" y1="132.5" x2="150" y2="220.83333333333334"/><text class="bp" x="76.0" y="192.66666666666669" text-anchor="middle">0,2</text><text class="nd" x="156" y="225.83333333333334">E (eléctrico)</text><line class="br" x1="235" y1="220.83333333333334" x2="370" y2="192.83333333333334"/><text class="bp" x="300" y="200.83333333333334" text-anchor="middle">? = 0,9</text><text class="nd" x="376" y="197.83333333333334">P (pasa)</text><line class="br" x1="235" y1="220.83333333333334" x2="370" y2="248.83333333333334"/><text class="bp" x="300" y="250.83333333333334" text-anchor="middle">0,1</text><text class="nd" x="376" y="253.83333333333334">P̄</text></svg></div></div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="2"><div class="q"><span class="lab">a)</span><div class="qt">¿Qué probabilidad hay de que un coche pase la ITV a la primera?</div></div><ol class="steps">
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(P)=0{,}5\cdot 0{,}85+0{,}3\cdot 0{,}7+0{,}2\cdot 0{,}9=0{,}425+0{,}21+0{,}18=0{,}815$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">0,815</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 2</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">b)</span><div class="qt">Un coche no ha pasado a la primera. ¿Qué probabilidad hay de que no sea de gasolina?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Condición: $\overline{P}$, con $P(\overline{P})=1-0{,}815=0{,}185$. "No es de gasolina" = diésel o eléctrico (<b>primera rama negada</b>).</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(\overline{G}\,|\,\overline{P})=\frac{P(D\cap\overline{P})+P(E\cap\overline{P})}{P(\overline{P})}=\frac{0{,}3\cdot 0{,}3+0{,}2\cdot 0{,}1}{0{,}185}=\frac{0{,}11}{0{,}185}$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$\approx 0{,}5946$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="4"><div class="q"><span class="lab">c)</span><div class="qt">Se sabe que un coche es eléctrico o no ha pasado a la primera. ¿Qué probabilidad hay de que sea eléctrico?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Condición: $E\cup\overline{P}$. Pregunta: $E$. Como $E\subset E\cup\overline{P}$, la intersección es $E$.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(E\cup\overline{P})=P(E)+P(\overline{P})-P(E\cap\overline{P})=0{,}2+0{,}185-0{,}02=0{,}365$$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(E\,|\,E\cup\overline{P})=\frac{P(E)}{P(E\cup\overline{P})}=\frac{0{,}2}{0{,}365}$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$\approx 0{,}5479$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 4</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">d)</span><div class="qt">Un día llegan 10 coches. ¿Qué probabilidad hay de que a lo sumo uno no pase a la primera?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">$Y$ = n.º de coches que <b>no</b> pasan, $Y\sim B(10;\,0{,}185)$.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(Y\leq 1)=0{,}815^{10}+10\cdot 0{,}185\cdot 0{,}815^9\approx 0{,}1293+0{,}2935$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$\approx 0{,}4228$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+</section>
+<section class="ex" id="e14" hidden><header class="exh"><span class="eyebrow">Ejercicio 14 · Normal</span><h3>De la normal a la binomial: el consumo de agua</h3></header>
+<div class="enunbox"><button class="tog ghost" type="button" aria-expanded="true">Ocultar enunciado</button><div class="enun">El consumo diario de agua por persona en una ciudad sigue una distribución normal de media 130 litros y desviación típica 20 litros. Se considera que una persona hace un consumo <i>responsable</i> si gasta menos de 115 litros al día.</div><div class="tabs" role="tablist"><span class="counter">Apartado:</span><button class="tab" type="button" data-i="0">a)</button><button class="tab" type="button" data-i="1">b)</button><button class="tab" type="button" data-i="2">c)</button></div><div class="apq"></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">a)</span><div class="qt">¿Qué probabilidad hay de que una persona haga un consumo responsable?</div></div><ol class="steps">
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(X\lt 115)=P\left(Z\lt \frac{115-130}{20}\right)=P(Z\lt -0{,}75)=1-P(Z\leq 0{,}75)=1-0{,}7734=0{,}2266$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">0,2266</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">Valor negativo: la tabla solo trae positivos, así que usamos la simetría $P(Z\lt -a)=1-P(Z\leq a)$.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">b)</span><div class="qt">Se eligen 6 personas al azar. ¿Qué probabilidad hay de que exactamente 2 hagan un consumo responsable?</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">$Y\sim B(6;\,0{,}2266)$, con $q=0{,}7734$.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(Y=2)=\binom62\cdot 0{,}2266^2\cdot 0{,}7734^4=15\cdot 0{,}2266^2\cdot 0{,}7734^4$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$\approx 0{,}2756$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="4"><div class="q"><span class="lab">c)</span><div class="qt">Se eligen 500 personas. ¿Cuántas se espera que hagan un consumo responsable? ¿Qué probabilidad hay de que lo hagan al menos 100?</div></div><ol class="steps">
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Número esperado = media: $\;\mu=np=500\cdot 0{,}2266=113{,}3$, unas 113 personas.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$np=113{,}3\geq 5$, $nq=386{,}7\geq 5$: $\;\sigma=\sqrt{500\cdot 0{,}2266\cdot 0{,}7734}\approx 9{,}36$, $\;Y\approx Y^{\prime}\sim N(113{,}3;\,9{,}36)$</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">"Al menos 100" $=Y\geq 100\to Y^{\prime}\geq 99{,}5$: $$P\left(Z\geq\frac{99{,}5-113{,}3}{9{,}36}\right)=P(Z\geq -1{,}47)=P(Z\leq 1{,}47)=0{,}9292$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">Se esperan unas 113; la probabilidad es 0,9292.</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 4</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+</section>
+<section class="ex" id="e15" hidden><header class="exh"><span class="eyebrow">Ejercicio 15 · Normal</span><h3>Normal sin contexto: de la probabilidad al valor</h3></header>
+<div class="enunbox"><button class="tog ghost" type="button" aria-expanded="true">Ocultar enunciado</button><div class="enun">Sea $X$ una variable con distribución $N(50,\,8)$. Tipificamos siempre con $Z=\dfrac{X-50}{8}$.</div><div class="tabs" role="tablist"><span class="counter">Apartado:</span><button class="tab" type="button" data-i="0">a)</button><button class="tab" type="button" data-i="1">b)</button><button class="tab" type="button" data-i="2">c)</button><button class="tab" type="button" data-i="3">d)</button><button class="tab" type="button" data-i="4">e)</button><button class="tab" type="button" data-i="5">f)</button></div><div class="apq"></div></div>
+<div class="ap" data-n="2"><div class="q"><span class="lab">a)</span><div class="qt">$P(X\leq 60)$ — valor positivo, directo en la tabla.</div></div><ol class="steps">
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P\left(Z\leq\frac{60-50}{8}\right)=P(Z\leq 1{,}25)=0{,}8944$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">0,8944</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 2</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">b)</span><div class="qt">$P(X\gt 38)$ — valor negativo.</div></div><ol class="steps">
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P\left(Z\gt \frac{38-50}{8}\right)=P(Z\gt -1{,}5)=P(Z\lt 1{,}5)=0{,}9332$$</div></li>
+<li class="step k-ojo" hidden><span class="tag">¡Ojo!</span><div class="sb">Por simetría, "mayor que $-a$" es lo mismo que "menor que $a$".</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">0,9332</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="2"><div class="q"><span class="lab">c)</span><div class="qt">$P(42\lt X\lt 58)$ — intervalo.</div></div><ol class="steps">
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$P(-1\lt Z\lt 1)=P(Z\lt 1)-P(Z\lt -1)=0{,}8413-(1-0{,}8413)=2\cdot 0{,}8413-1=0{,}6826$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">0,6826</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 2</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">d)</span><div class="qt">Halla $k$ tal que $P(X\leq k)=0{,}9332$ — la probabilidad está en la tabla.</div></div><ol class="steps">
+<li class="step k-plan" hidden><span class="tag">Qué hacemos</span><div class="sb">Ahora vamos al revés: buscamos la probabilidad <b>dentro</b> de la tabla y leemos el valor de $z$.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$0{,}9332$ aparece en la tabla para $z=1{,}5$: $$\frac{k-50}{8}=1{,}5\;\Rightarrow\;k=50+8\cdot 1{,}5=62$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$k=62$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">e)</span><div class="qt">Halla $k$ tal que $P(X\geq k)=0{,}8413$ — el valor sale negativo.</div></div><ol class="steps">
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$P(X\geq k)=0{,}8413\Rightarrow P(X\lt k)=0{,}1587$. Como es menor que 0,5, <b>$z$ es negativo</b>.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">Por simetría, buscamos $1-0{,}1587=0{,}8413$, que corresponde a $1$. Por tanto $z=-1$: $$\frac{k-50}{8}=-1\;\Rightarrow\;k=50-8=42$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$k=42$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+<div class="ap" data-n="3"><div class="q"><span class="lab">f)</span><div class="qt">Halla $k$ tal que $P(X\lt k)=0{,}3$ — no está exacta en la tabla.</div></div><ol class="steps">
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$0{,}3\lt 0{,}5\Rightarrow z\lt 0$. Buscamos $0{,}7$: lo más próximo es $0{,}6985$, que corresponde a $0{,}52$. Así que $z=-0{,}52$.</div></li>
+<li class="step k-calc" hidden><span class="tag">Cálculo</span><div class="sb">$$\frac{k-50}{8}=-0{,}52\;\Rightarrow\;k=50-8\cdot 0{,}52=45{,}84$$</div></li>
+<li class="step k-res" hidden><span class="tag">Resultado</span><div class="sb">$k=45{,}84$</div></li>
+</ol><div class="ctl"><button class="next" type="button">Siguiente paso</button><span class="prog" aria-live="polite">0 de 3</span><button class="all ghost" type="button">Ver todo</button><button class="reset ghost" type="button">Ocultar</button></div></div>
+</section>
+
+<section class="ex chuleta" id="chuleta" hidden>
+<header class="exh"><span class="eyebrow">Para tener a mano</span><h2>Chuleta de lenguaje</h2></header>
+<div class="enun">
+<h3>Probabilidad: qué suceso es cada frase</h3>
+<div class="tablewrap"><table class="dim"><tr><th>Frase</th><th>Suceso</th></tr>
+<tr><td>al menos uno de los dos</td><td>$A\cup B$ $\;=1-P(\overline{A}\cap\overline{B})$</td></tr>
+<tr><td>ninguno</td><td>$\overline{A}\cap\overline{B}=\overline{A\cup B}$</td></tr>
+<tr><td>los dos</td><td>$A\cap B$</td></tr>
+<tr><td>solo uno</td><td>$(A\cap\overline{B})\cup(\overline{A}\cap B)$ $\;=P(A\cup B)-P(A\cap B)$</td></tr>
+<tr><td>a lo sumo uno / como mucho uno</td><td>$\overline{A\cap B}$ $\;=1-P(A\cap B)$</td></tr>
+<tr><td>"un alumno que no estudia inglés haya aprobado"</td><td>$P(\text{aprobado}\,|\,\overline{\text{inglés}})$: lo que se <b>sabe</b> va detrás de la barra</td></tr>
+<tr><td>"de estos, el 20 %…"</td><td>condicionada, no intersección</td></tr>
+</table></div>
+<h3>Binomial y corrección de continuidad</h3>
+<div class="tablewrap"><table class="dim"><tr><th>Frase</th><th>Binomial $X$</th><th>Normal $X'$</th></tr>
+<tr><td>exactamente $k$</td><td>$X=k$</td><td>$k-0{,}5\leq X'\leq k+0{,}5$</td></tr>
+<tr><td>al menos $k$ · como mínimo $k$ · $k$ o más</td><td>$X\geq k$</td><td>$X'\geq k-0{,}5$</td></tr>
+<tr><td>más de $k$</td><td>$X\geq k+1$</td><td>$X'\geq k+0{,}5$</td></tr>
+<tr><td>a lo sumo $k$ · como mucho · no más de $k$</td><td>$X\leq k$</td><td>$X'\leq k+0{,}5$</td></tr>
+<tr><td>menos de $k$</td><td>$X\leq k-1$</td><td>$X'\leq k-0{,}5$</td></tr>
+<tr><td>entre $a$ y $b$, ambos incluidos</td><td>$a\leq X\leq b$</td><td>$a-0{,}5\leq X'\leq b+0{,}5$</td></tr>
+<tr><td>no difiere de $m$ en más de $d$</td><td>$m-d\leq X\leq m+d$</td><td>$m-d-0{,}5\leq X'\leq m+d+0{,}5$</td></tr>
+</table></div>
+<p>Aproximamos $B(n,p)$ por $N\left(np,\;\sqrt{npq}\right)$ cuando $np\geq 5$ y $nq\geq 5$. El número esperado es la media, $np$.</p>
+<h3>Normal: la tabla solo trae positivos</h3>
+<div class="tablewrap"><table class="dim"><tr><th>Caso</th><th>Se hace así</th></tr>
+<tr><td>$P(Z\leq a)$</td><td>directo en la tabla</td></tr>
+<tr><td>$P(Z\geq a)$</td><td>$1-P(Z\leq a)$</td></tr>
+<tr><td>$P(Z\leq -a)$</td><td>$1-P(Z\leq a)$</td></tr>
+<tr><td>$P(Z\geq -a)$</td><td>$P(Z\leq a)$</td></tr>
+<tr><td>Buscar $k$ con probabilidad $\lt 0{,}5$</td><td>$z$ es negativo: busca $1-p$ en la tabla y cambia el signo</td></tr>
+</table></div>
+<h3>Programación lineal, en orden</h3>
+<p>1) Incógnitas con unidades · 2) Función objetivo · 3) Restricciones (cuidado con "al menos", "como mucho", "no supera en más de") · 4) Rectas con dos puntos y lado con un punto de prueba · 5) Vértices resolviendo sistemas · 6) Tabla de valores de $F$ · 7) Respuesta en el contexto del problema.</p>
+</div></section>
+<canvas id="ink" aria-hidden="true"></canvas>
+<div class="tools" id="tools" hidden>
+<button type="button" data-mode="pen" aria-pressed="true">✎ Lápiz</button>
+<button type="button" data-mode="laser" aria-pressed="false">✦ Señalar</button>
+<button type="button" data-mode="erase" aria-pressed="false">⌫ Goma</button>
+<button type="button" data-mode="hand" aria-pressed="false">✋ Mover</button>
+<span class="sep"></span>
+<button type="button" class="sw" data-c="#e0263f" style="background:#e0263f" aria-label="Rojo" aria-pressed="true"></button>
+<button type="button" class="sw" data-c="#2f4fd8" style="background:#2f4fd8" aria-label="Azul" aria-pressed="false"></button>
+<button type="button" class="sw" data-c="#12945f" style="background:#12945f" aria-label="Verde" aria-pressed="false"></button>
+<button type="button" class="sw" data-c="#f0a500" style="background:#f0a500" aria-label="Amarillo" aria-pressed="false"></button>
+<button type="button" class="sw" data-c="ink" style="background:var(--fg)" aria-label="Negro" aria-pressed="false"></button>
+<span class="sep"></span>
+<button type="button" id="undo">↶ Deshacer</button>
+<button type="button" id="clr">Borrar todo</button>
+<button type="button" id="nx" class="go">Siguiente paso ▸</button>
+<button type="button" id="cls">Cerrar</button>
+</div>
+<footer>IES El Molinillo · 2.º Bachillerato · Matemáticas Aplicadas a las Ciencias Sociales II</footer>
+</div>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{typeset:false,ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{const v=[...document.querySelectorAll('section.ex:not([hidden]) .enun, section.ex:not([hidden]) .apq')];v.forEach(e=>e.dataset.tx=1);return MathJax.typesetPromise(v)}).then(()=>{const l=document.getElementById('ld');if(l)l.hidden=true;});}}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<script>
+function tex(els){const t=els.filter(e=>!e.dataset.tx);t.forEach(e=>e.dataset.tx=1);if(t.length&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise(t).catch(()=>{});else t.forEach(e=>delete e.dataset.tx);}
+function upd(ap){const s=[...ap.querySelectorAll('.step')];const k=s.filter(x=>!x.hidden).length;ap.querySelector('.prog').textContent=k+' de '+s.length;ap.querySelector('.next').disabled=k===s.length;ap.querySelector('.next').textContent=k===0?'Primer paso':(k===s.length?'Terminado':'Siguiente paso');}
+document.querySelectorAll('.ap').forEach(ap=>{
+ const s=[...ap.querySelectorAll('.step')];
+ ap.querySelector('.next').onclick=()=>{const h=s.find(x=>x.hidden);if(h){h.hidden=false;tex([h]);h.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}upd(ap);};
+ ap.querySelector('.all').onclick=()=>{s.forEach(x=>x.hidden=false);tex(s);upd(ap);};
+ ap.querySelector('.reset').onclick=()=>{s.forEach(x=>x.hidden=true);upd(ap);};
+ upd(ap);
+});
+document.getElementById('todo').addEventListener('change',e=>{document.querySelectorAll('.ap').forEach(ap=>{const s=[...ap.querySelectorAll('.step')];s.forEach(x=>x.hidden=!e.target.checked);if(e.target.checked&&!ap.hidden)tex(s);upd(ap);});});
+const bar=document.querySelector('.bar');
+function setBar(){document.documentElement.style.setProperty('--barh',bar.offsetHeight+'px');}
+setBar();addEventListener('resize',setBar);
+const secs=[...document.querySelectorAll('section.ex')];const ddb=document.getElementById('ddb'),ddm=document.getElementById('ddm');
+function closeM(){ddm.hidden=true;ddb.setAttribute('aria-expanded','false');}
+ddb.onclick=e=>{e.stopPropagation();const o=ddm.hidden;ddm.hidden=!o;ddb.setAttribute('aria-expanded',o);if(o){const c=ddm.querySelector('[aria-current="true"]');if(c)c.scrollIntoView({block:'nearest'});}};
+ddm.querySelectorAll('.mi').forEach(b=>b.onclick=()=>{closeM();show(b.dataset.id,true);});
+document.addEventListener('click',e=>{if(!ddm.hidden&&!ddm.contains(e.target))closeM();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ddm.hidden){closeM();ddb.focus();}});
+function showAp(sec,i){
+ const aps=[...sec.querySelectorAll('.ap')],tabs=[...sec.querySelectorAll('.tab')];
+ aps.forEach((a,k)=>a.hidden=k!==i);tabs.forEach((t,k)=>t.setAttribute('aria-selected',k===i));
+ const box=sec.querySelector('.apq');if(box&&aps[i]){box.innerHTML='';const q=aps[i].querySelector('.q').cloneNode(true);box.appendChild(q);tex([q]);}
+ if(aps[i])tex([...aps[i].querySelectorAll('.step')].filter(x=>!x.hidden));
+}
+function show(id,push){
+ const sec=document.getElementById(id)||secs[0];
+ secs.forEach(x=>x.hidden=x!==sec);ddm.querySelectorAll('.mi').forEach(b=>b.setAttribute('aria-current',b.dataset.id===sec.id));const cm=ddm.querySelector('[data-id="'+sec.id+'"]');document.getElementById('ddt').textContent=cm?cm.textContent:sec.id;
+ if(!sec.dataset.init){sec.dataset.init=1;sec.querySelectorAll('.tab').forEach(t=>t.onclick=()=>showAp(sec,+t.dataset.i));showAp(sec,0);
+   const tg=sec.querySelector('.tog');if(tg)tg.onclick=()=>{const b=sec.querySelector('.enunbox');const c=b.classList.toggle('closed');tg.textContent=c?'Ver enunciado':'Ocultar enunciado';tg.setAttribute('aria-expanded',!c);};}
+ tex([...sec.querySelectorAll('.enun')]);
+ const k=secs.indexOf(sec);document.getElementById('prevE').disabled=k===0;document.getElementById('nextE').disabled=k===secs.length-1;
+ if(push&&location.hash!=='#'+sec.id){try{history.replaceState(null,'','#'+sec.id)}catch(e){location.hash=sec.id}}
+ window.scrollTo({top:0});if(window.inkShow)inkShow(sec.id);
+}
+document.getElementById('prevE').onclick=()=>{const k=secs.findIndex(x=>!x.hidden);if(k>0)show(secs[k-1].id,true);};
+document.getElementById('nextE').onclick=()=>{const k=secs.findIndex(x=>!x.hidden);if(k<secs.length-1)show(secs[k+1].id,true);};
+addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+document.querySelectorAll('.ap').forEach(ap=>{const obs=()=>{const s=[...ap.querySelectorAll('.step')];const sec=ap.closest('section');const i=[...sec.querySelectorAll('.ap')].indexOf(ap);const t=sec.querySelectorAll('.tab')[i];if(t)t.classList.toggle('done',s.every(x=>!x.hidden));};ap.addEventListener('click',()=>setTimeout(obs,0));});
+show(location.hash.slice(1)||'e1',false);
+
+(function(){
+ const cv=document.getElementById('ink'),ctx=cv.getContext('2d'),tools=document.getElementById('tools'),penb=document.getElementById('penb');
+ const store={};let cur='e1',mode='pen',color='#e0263f',drawing=null,lasers=[],raf=0;
+ const strokes=()=>store[cur]||(store[cur]=[]);
+ function fg(){return getComputedStyle(document.documentElement).getPropertyValue('--fg').trim()||'#000';}
+ function size(){const W=document.documentElement.scrollWidth,H=Math.max(document.documentElement.scrollHeight,innerHeight),r=devicePixelRatio||1;
+  if(cv.width!==Math.round(W*r)||cv.height!==Math.round(H*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r);cv.style.width=W+'px';cv.style.height=H+'px';}redraw();}
+ function line(st,alpha){const p=st.p;if(!p.length)return;ctx.globalAlpha=alpha;ctx.strokeStyle=st.c==='ink'?fg():st.c;ctx.lineWidth=st.w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);if(p.length===1)ctx.lineTo(p[0][0]+.1,p[0][1]);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]);ctx.stroke();ctx.globalAlpha=1;}
+ function redraw(){const r=devicePixelRatio||1;ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,cv.width,cv.height);strokes().forEach(st=>line(st,1));
+  const now=performance.now();lasers=lasers.filter(l=>l.up===0||now-l.up<1200);lasers.forEach(l=>line(l,l.up?1-(now-l.up)/1200:1));
+  if(lasers.length&&!raf)raf=requestAnimationFrame(()=>{raf=0;redraw();});}
+ function pt(e){const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top];}
+ function eraseAt(q){const a=strokes();for(let i=a.length-1;i>=0;i--){if(a[i].p.some(p=>Math.hypot(p[0]-q[0],p[1]-q[1])<14)){a.splice(i,1);}}redraw();}
+ cv.addEventListener('pointerdown',e=>{if(!document.body.classList.contains('drawing'))return;e.preventDefault();cv.setPointerCapture(e.pointerId);const q=pt(e);
+  if(mode==='erase'){drawing={erase:true};eraseAt(q);return;}
+  drawing={c:mode==='laser'?'#ff2d55':color,w:mode==='laser'?6:(e.pointerType==='pen'&&e.pressure?2+e.pressure*3:3.5),p:[q],up:0};
+  if(mode==='laser')lasers.push(drawing);else strokes().push(drawing);redraw();});
+ cv.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  if(drawing.erase){evs.forEach(x=>eraseAt(pt(x)));return;}evs.forEach(x=>drawing.p.push(pt(x)));redraw();});
+ const end=()=>{if(drawing&&!drawing.erase&&mode==='laser'){drawing.up=performance.now();redraw();}drawing=null;};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ function setMode(m){mode=m;tools.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));document.body.classList.toggle('drawing',m!=='hand');}
+ tools.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+ tools.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{color=b.dataset.c;tools.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));if(mode!=='pen')setMode('pen');});
+ document.getElementById('undo').onclick=()=>{strokes().pop();redraw();};
+ document.getElementById('clr').onclick=()=>{store[cur]=[];redraw();};
+ document.getElementById('nx').onclick=()=>{const sec=document.querySelector('section.ex:not([hidden])');const ap=sec&&sec.querySelector('.ap:not([hidden])');const b=ap&&ap.querySelector('.next');if(b&&!b.disabled)b.click();setTimeout(size,50);};
+ function open(on){tools.hidden=!on;penb.setAttribute('aria-pressed',on);if(on){setMode('pen');size();}else{document.body.classList.remove('drawing');}}
+ penb.onclick=()=>open(tools.hidden);
+ document.getElementById('cls').onclick=()=>open(false);
+ window.inkShow=id=>{cur=id;setTimeout(size,30);};
+ new ResizeObserver(()=>size()).observe(document.body);addEventListener('resize',size);
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+ cur=(document.querySelector('section.ex:not([hidden])')||{id:'e1'}).id;size();
+})();
+</script>
+</body>
+</html>
