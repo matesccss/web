@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCSS II · Tema 4 · Resuelve paso a paso</title>
+<link rel="icon" type="image/png" href="../../icons/icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+:root{
+  --azul:#2563eb; --indigo:#4f46e5; --verde:#15803d; --verdec:#dcfce7;
+  --tinta:#1e293b; --gris:#64748b; --borde:#e5e7eb; --fondo:#f8fafc;
+  --naranja:#ea580c; --naranjac:#fff7ed; --rojo:#dc2626; --rojoc:#fef2f2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+.volver{display:inline-flex;align-items:center;gap:6px;color:var(--azul);text-decoration:none;font-weight:600;font-size:.95rem}
+.volver:hover{text-decoration:underline}
+header{margin:14px 0 18px}
+h1{font-size:1.7rem;margin:0 0 4px}
+.sub{color:var(--gris);margin:0}
+.tipos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:18px}
+.tipo{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 14px;cursor:pointer;
+  text-align:left;font:inherit;color:inherit;transition:.2s;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.tipo:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(37,99,235,.12)}
+.tipo b{display:block;font-size:.95rem}
+.tipo small{color:var(--gris);font-size:.8rem}
+.tipo.activo{border-color:var(--azul);box-shadow:0 0 0 2px var(--azul) inset}
+.tipo .ic{font-size:1.3rem}
+.card{background:#fff;border:1px solid var(--borde);border-radius:20px;padding:20px;
+  box-shadow:0 8px 24px rgba(15,23,42,.06);margin-bottom:18px}
+.card h2{margin:0 0 4px;font-size:1.25rem}
+.card .desc{color:var(--gris);margin:0 0 14px;font-size:.92rem}
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.campo label{display:block;font-size:.83rem;font-weight:600;margin-bottom:4px;color:var(--tinta)}
+.campo input,.campo select,.campo textarea{width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:10px;
+  font:inherit;font-size:.95rem;background:#fff}
+.campo textarea{min-height:62px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--azul);border-color:transparent}
+.campo .ayuda{font-size:.76rem;color:var(--gris)}
+.ancho{grid-column:1/-1}
+.botones{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button.prim{background:var(--azul);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
+button.prim:hover{background:#1d4ed8}
+button.sec{background:#fff;color:var(--azul);border:1px solid var(--azul);border-radius:12px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+.ejemplo{font-size:.85rem;color:var(--gris);margin-top:10px}
+.ejemplo a{color:var(--azul);cursor:pointer;text-decoration:underline}
+#salida:empty{display:none}
+.paso{display:flex;gap:12px;padding:12px 0;border-top:1px dashed var(--borde)}
+.paso:first-child{border-top:0}
+.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--azul);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-weight:700;font-size:.9rem}
+.paso h3{margin:2px 0 6px;font-size:1rem;color:var(--indigo)}
+.paso .cuerpo{overflow-x:auto}
+.paso p{margin:4px 0}
+.res{background:var(--verdec);border:1px solid #86efac;color:var(--verde);border-radius:12px;padding:10px 14px;
+  font-weight:700;margin-top:6px;overflow-x:auto}
+.aviso{background:var(--naranjac);border:1px solid #fdba74;border-radius:12px;padding:10px 14px;font-size:.9rem;margin-top:8px}
+.error{background:var(--rojoc);border:1px solid #fca5a5;color:var(--rojo);border-radius:12px;padding:10px 14px}
+table.t{border-collapse:collapse;margin:8px 0;font-size:.9rem}
+table.t th,table.t td{border:1px solid var(--borde);padding:5px 10px;text-align:center}
+table.t th{background:#eff6ff}
+details{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600}
+.katex-display{margin:.5em 0}
+@media(max-width:600px){h1{font-size:1.35rem}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="volver" href="../tema4.html">← Volver al Tema 4</a>
+
+<header>
+  <h1>🧮 Resuelve paso a paso</h1>
+  <p class="sub">Tema 4 · Inferencia estadística. Elige el tipo de ejercicio, escribe los datos del enunciado y verás la resolución completa, como en clase.</p>
+</header>
+
+<div class="tipos" id="tipos"></div>
+
+<div class="card" id="panel"></div>
+
+<div class="card" id="salida"></div>
+
+<details>
+  <summary>📋 Valores críticos más usados</summary>
+  <div id="tablaz"></div>
+</details>
+
+</div>
+
+<script>
+/* =========================================================
+   UTILIDADES NUMÉRICAS
+========================================================= */
+function erf(x){ // Abramowitz-Stegun 7.1.26
+  const s=Math.sign(x); x=Math.abs(x);
+  const t=1/(1+0.3275911*x);
+  const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+  return s*y;
+}
+const PhiExact=z=>0.5*(1+erf(z/Math.SQRT2));
+const r2=z=>Math.round(z*100+ (z>=0?1e-9:-1e-9))/100;
+function tabla(z){ // valor de la tabla N(0,1) para z>=0 con 2 decimales
+  if(z>=3.99) return 1;
+  return Math.round(PhiExact(z)*10000)/10000;
+}
+function zCritico(conf){ // valor más cercano de la tabla (empate -> mayor)
+  const t=(1+conf)/2; let best=0, bd=9;
+  for(let k=0;k<400;k++){const z=k/100,d=Math.abs(tabla(z)-t); if(d<bd-1e-9||Math.abs(d-bd)<1e-9){best=z;bd=d;}}
+  return {z:best,t:t};
+}
+/* formato con coma decimal */
+function fx(x,d=4){
+  if(!isFinite(x)) return "—";
+  let s=(Math.round(x*10**d)/10**d).toFixed(d);
+  if(s.includes(".")) s=s.replace(/\.?0+$/,""); if(s==="-0")s="0";
+  return s.replace(".",",");
+}
+const ft=(x,d=4)=>fx(x,d).replace(",","{,}");            // para TeX
+const fd=(x,d)=>(Math.round(x*10**d)/10**d).toFixed(d);
+const ftf=(x,d)=>fd(x,d).replace(".","{,}");              // TeX con decimales fijos
+function num(v){
+  if(v==null) return NaN; v=String(v).trim().replace(/[’']/g,".").replace(",",".").replace(/\s/g,"");
+  if(v.endsWith("%")) return parseFloat(v)/100;
+  return v===""?NaN:Number(v);
+}
+function lista(v){
+  return String(v).replace(/[’']/g,".").split(/[;\s]+/).filter(x=>x!=="").map(x=>Number(x.replace(",",".")));
+}
+function conf(v){ let c=num(v); if(c>1) c/=100; return c; }
+
+/* KaTeX */
+const M=s=>katex.renderToString(s,{throwOnError:false});
+const D=s=>katex.renderToString(s,{throwOnError:false,displayMode:true});
+
+/* =========================================================
+   SALIDA
+========================================================= */
+function mostrar(titulo,pasos){
+  const out=document.getElementById("salida");
+  let h=`<h2>✅ ${titulo}</h2><div>`;
+  pasos.forEach((p,i)=>{h+=`<div class="paso"><div class="num">${i+1}</div><div class="cuerpo"><h3>${p.t}</h3>${p.h}</div></div>`;});
+  out.innerHTML=h+"</div>";
+  out.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function fallo(msg){
+  const out=document.getElementById("salida");
+  out.innerHTML=`<div class="error">⚠️ ${msg}</div>`;
+  out.scrollIntoView({behavior:"smooth",block:"start"});
+}
+const res=s=>`<div class="res">${s}</div>`;
+const aviso=s=>`<div class="aviso">${s}</div>`;
+
+/* paso estándar del valor crítico */
+function pasoZ(c){
+  const {z,t}=zCritico(c);
+  let h=D(`1-\\alpha=${ft(c,4)}\\quad\\Rightarrow\\quad P(Z\\le z_{\\alpha/2})=\\frac{1+${ft(c,4)}}{2}=${ft(t,4)}`);
+  h+=`<p>Buscamos en la tabla ${M("N(0,1)")} el valor más cercano a ${M(ft(t,4))}: ${M(`P(Z\\le ${ftf(z,2)})=${ftf(tabla(z),4)}`)}</p>`;
+  h+=res(M(`z_{\\alpha/2}=${ftf(z,2)}`));
+  if(Math.abs(c-0.90)<1e-9) h+=aviso(`Con el 90 % la probabilidad 0,95 queda justo entre 1,64 y 1,65. Muchos libros usan ${M("1{,}645")}; aquí usamos ${M("1{,}65")}, como en clase.`);
+  return {paso:{t:"Valor crítico z<sub>α/2</sub>",h},z};
+}
+
+/* probabilidad P(Z<=z) con explicación */
+function probLE(z){
+  z=r2(z);
+  if(z>=0) return {v:tabla(z),tex:`P(Z\\le ${ftf(z,2)})=${ftf(tabla(z),4)}`};
+  const a=-z, v=Math.round((1-tabla(a))*10000)/10000;
+  return {v,tex:`P(Z\\le ${ftf(z,2)})=1-P(Z\\le ${ftf(a,2)})=1-${ftf(tabla(a),4)}=${ftf(v,4)}`};
+}
+
+/* =========================================================
+   TIPOS DE EJERCICIO
+========================================================= */
+const TIPOS=[
+ {id:"estr",ic:"🧩",n:"Muestreo estratificado",s:"Afijación proporcional"},
+ {id:"medias",ic:"🔢",n:"Medias muestrales",s:"De una población pequeña"},
+ {id:"prob",ic:"🔔",n:"Probabilidad de la media",s:"X̄ ~ N(μ, σ/√n)"},
+ {id:"icm",ic:"📏",n:"Intervalo para la media",s:"IC, error y ¿se admite μ₀?"},
+ {id:"nm",ic:"🎯",n:"Tamaño muestral (media)",s:"n mínimo"},
+ {id:"icp",ic:"📊",n:"Intervalo para la proporción",s:"IC, error y ¿se admite p₀?"},
+ {id:"np",ic:"🎯",n:"Tamaño muestral (proporción)",s:"n mínimo"},
+ {id:"atras",ic:"↩️",n:"Intervalo dado",s:"Calcular x̄ o p̂, E y n"}
+];
+
+const FORM={
+ estr:{t:"Muestreo estratificado con afijación proporcional",d:"Cada estrato aporta a la muestra en proporción a su tamaño.",
+  campos:`
+  <div class="campo ancho"><label>Tamaños de los estratos (población)</label><input id="e_N" placeholder="25 75 50"><div class="ayuda">Sepáralos con espacios o con punto y coma.</div></div>
+  <div class="campo ancho"><label>Nombres de los estratos (opcional)</label><input id="e_nom" placeholder="juvenil; adulto; senior"><div class="ayuda">Separados con punto y coma.</div></div>
+  <div class="campo"><label>¿Qué dato conoces de la muestra?</label><select id="e_modo"><option value="n">El tamaño total n</option><option value="pct">El porcentaje que se encuesta</option><option value="ni">La muestra de un estrato</option></select></div>
+  <div class="campo"><label id="e_lab">Tamaño de la muestra n</label><input id="e_val" placeholder="30"></div>
+  <div class="campo" id="e_kbox" style="display:none"><label>¿De qué estrato? (posición 1, 2, 3…)</label><input id="e_k" placeholder="3"></div>`,
+  ej:[["Ej. 1a","e_N=25 75 50|e_nom=juvenil; adulto; senior|e_modo=n|e_val=30"],["Ej. 5a","e_N=60000 20000 24000 16000|e_modo=ni|e_val=144|e_k=3"],["Ej. 6a","e_N=60 40 30 50 20|e_nom=Eléctrica; Informática; Civil; Mecánica; Aeronáutica|e_modo=pct|e_val=20"]]},
+ medias:{t:"Distribución de las medias muestrales",d:"Población pequeña dada por sus valores. Muestreo aleatorio simple (con reemplazamiento).",
+  campos:`
+  <div class="campo ancho"><label>Valores de la población</label><input id="m_P" placeholder="9 11 13 18 20"><div class="ayuda">Separados con espacios o punto y coma. Decimales con coma o punto.</div></div>
+  <div class="campo"><label>Tamaño de las muestras n</label><input id="m_n" placeholder="2"></div>`,
+  ej:[["Ej. 1b","m_P=9 11 13 18 20|m_n=2"],["Ej. 3a","m_P=-5 -2 13 18 20|m_n=3"],["Ej. 5b","m_P=1 4 7|m_n=2"]]},
+ prob:{t:"Probabilidad sobre la media muestral (o un individuo)",d:"Conoces μ y σ de la población. Se tipifica y se usa la tabla N(0,1).",
+  campos:`
+  <div class="campo"><label>¿Sobre qué es la probabilidad?</label><select id="p_q"><option value="m">La media de una muestra</option><option value="i">Un solo individuo</option></select></div>
+  <div class="campo"><label>Media poblacional μ</label><input id="p_mu" placeholder="3,85"></div>
+  <div class="campo"><label>Desviación típica σ</label><input id="p_s" placeholder="1,32"></div>
+  <div class="campo"><label>¿El dato anterior es…?</label><select id="p_sv"><option value="s">La desviación típica σ</option><option value="v">La varianza σ²</option></select></div>
+  <div class="campo" id="p_nbox"><label>Tamaño de la muestra n</label><input id="p_n" placeholder="121"></div>
+  <div class="campo"><label>Tipo de probabilidad</label><select id="p_tipo"><option value="le">P(X̄ ≤ a)</option><option value="ge">P(X̄ ≥ a)</option><option value="bt">P(a ≤ X̄ ≤ b)</option></select></div>
+  <div class="campo"><label>a</label><input id="p_a" placeholder="3,6"></div>
+  <div class="campo" id="p_bbox"><label>b</label><input id="p_b" placeholder="4"></div>`,
+  ej:[["Ej. 7b","p_q=m|p_mu=3,85|p_s=1,32|p_sv=s|p_n=121|p_tipo=bt|p_a=3,6|p_b=4"],["Ej. 10a","p_q=m|p_mu=12,5|p_s=2,5|p_sv=s|p_n=16|p_tipo=ge|p_a=12"],["Ej. 17b","p_q=i|p_mu=27,2|p_s=5|p_sv=s|p_tipo=ge|p_a=20"]]},
+ icm:{t:"Intervalo de confianza para la media",d:"σ conocida. Puedes dar la media muestral o directamente los datos.",
+  campos:`
+  <div class="campo"><label>¿Qué te dan de la muestra?</label><select id="i_modo"><option value="m">La media x̄ y el tamaño n</option><option value="d">Los datos uno a uno</option><option value="t">El total (suma) y n</option></select></div>
+  <div class="campo" id="i_mbox"><label id="i_mlab">Media muestral x̄</label><input id="i_m" placeholder="325"></div>
+  <div class="campo" id="i_nbox"><label>Tamaño de la muestra n</label><input id="i_n" placeholder="49"></div>
+  <div class="campo ancho" id="i_dbox" style="display:none"><label>Datos de la muestra</label><textarea id="i_d" placeholder="11,8 10 9,8 12 9,7"></textarea><div class="ayuda">Separados con espacios o punto y coma.</div></div>
+  <div class="campo"><label>σ o σ²</label><input id="i_s" placeholder="15"></div>
+  <div class="campo"><label>¿El dato anterior es…?</label><select id="i_sv"><option value="s">La desviación típica σ</option><option value="v">La varianza σ²</option></select></div>
+  <div class="campo"><label>Nivel de confianza (%)</label><input id="i_c" placeholder="97"></div>
+  <div class="campo"><label>¿Comprobar un valor μ₀? (opcional)</label><input id="i_mu0" placeholder="310"></div>`,
+  ej:[["Ej. 14","i_modo=m|i_m=325|i_n=49|i_s=225|i_sv=v|i_c=97|i_mu0=310"],["Ej. 15b","i_modo=d|i_d=11,8 10 9,8 12 9,7 10,8 9,6 11,3 10,4 12,2 9,1 10,5|i_s=4|i_sv=s|i_c=97"],["Ej. 22a","i_modo=t|i_m=2404,5|i_n=30|i_s=1|i_sv=s|i_c=99"]]},
+ nm:{t:"Tamaño muestral mínimo para estimar la media",d:"n ≥ (z·σ/E)². Como se pide el n mínimo, se redondea hacia arriba.",
+  campos:`
+  <div class="campo"><label>σ o σ²</label><input id="n_s" placeholder="15"></div>
+  <div class="campo"><label>¿El dato anterior es…?</label><select id="n_sv"><option value="s">La desviación típica σ</option><option value="v">La varianza σ²</option></select></div>
+  <div class="campo"><label>Nivel de confianza (%)</label><input id="n_c" placeholder="99"></div>
+  <div class="campo"><label>¿Qué te dan?</label><select id="n_et"><option value="e">El error máximo E</option><option value="a">La amplitud del intervalo</option></select></div>
+  <div class="campo"><label id="n_elab">Error máximo E</label><input id="n_e" placeholder="2"></div>`,
+  ej:[["Ej. 14c","n_s=225|n_sv=v|n_c=99|n_et=a|n_e=4"],["Ej. 24b","n_s=3|n_sv=s|n_c=92|n_et=e|n_e=1"],["Ej. 26b","n_s=8|n_sv=v|n_c=94|n_et=e|n_e=0,1"]]},
+ icp:{t:"Intervalo de confianza para la proporción",d:"p̂ = éxitos / n. Necesitas n ≥ 30.",
+  campos:`
+  <div class="campo"><label>Número de «éxitos»</label><input id="q_x" placeholder="130"><div class="ayuda">O deja vacío y escribe p̂ abajo.</div></div>
+  <div class="campo"><label>Tamaño de la muestra n</label><input id="q_n" placeholder="200"></div>
+  <div class="campo"><label>Proporción muestral p̂ (si no das éxitos)</label><input id="q_p" placeholder="0,65"></div>
+  <div class="campo"><label>Nivel de confianza (%)</label><input id="q_c" placeholder="96,5"></div>
+  <div class="campo"><label>¿Comprobar un valor p₀? (opcional)</label><input id="q_p0" placeholder="0,7 o 70%"></div>`,
+  ej:[["Ej. 31a","q_x=130|q_n=200|q_c=96,5"],["Ej. 33a","q_x=240|q_n=600|q_c=95|q_p0=0,5"],["Ej. 37a","q_x=370|q_n=400|q_c=93|q_p0=0,88"]]},
+ np:{t:"Tamaño muestral mínimo para estimar una proporción",d:"n ≥ z²·p̂q̂/E². Si no se conoce p̂ se usa 0,5.",
+  campos:`
+  <div class="campo"><label>Proporción p̂ (vacío si no se conoce)</label><input id="r_p" placeholder="0,65"></div>
+  <div class="campo"><label>Nivel de confianza (%)</label><input id="r_c" placeholder="99"></div>
+  <div class="campo"><label>¿Qué te dan?</label><select id="r_et"><option value="e">El error máximo E</option><option value="a">La amplitud del intervalo</option></select></div>
+  <div class="campo"><label id="r_elab">Error máximo E</label><input id="r_e" placeholder="0,02 o 2%"></div>`,
+  ej:[["Ej. 30b","r_p=|r_c=95|r_et=e|r_e=0,15"],["Ej. 31b","r_p=0,65|r_c=99|r_et=e|r_e=2%"],["Ej. 37b","r_p=0,925|r_c=95|r_et=a|r_e=0,03"]]},
+ atras:{t:"Intervalo ya dado: hacia atrás",d:"Del intervalo (a, b) se obtiene el centro, el error y, si se pide, el tamaño de la muestra.",
+  campos:`
+  <div class="campo"><label>¿Es de una media o de una proporción?</label><select id="b_t"><option value="m">Media</option><option value="p">Proporción</option></select></div>
+  <div class="campo"><label>Extremo inferior a</label><input id="b_a" placeholder="517,65"></div>
+  <div class="campo"><label>Extremo superior b</label><input id="b_b" placeholder="551,95"></div>
+  <div class="campo"><label>Nivel de confianza (%) (para calcular n)</label><input id="b_c" placeholder="95"></div>
+  <div class="campo" id="b_sbox"><label>σ (para calcular n, solo media)</label><input id="b_s" placeholder="140"></div>`,
+  ej:[["Ej. 23a","b_t=m|b_a=517,65|b_b=551,95|b_c=95|b_s=140"],["Ej. 34","b_t=p|b_a=0,5616|b_b=0,7184|b_c=95"],["Ej. 29c","b_t=m|b_a=224,08|b_b=255,92|b_c=|b_s="]]}
+};
+
+/* =========================================================
+   RESOLUTORES
+========================================================= */
+const v=id=>document.getElementById(id).value;
+
+const SOLVE={
+estr(){
+  const N=lista(v("e_N")); if(N.length<2||N.some(isNaN)) return fallo("Escribe al menos dos tamaños de estrato.");
+  let nom=v("e_nom").split(";").map(s=>s.trim()).filter(Boolean);
+  if(nom.length!==N.length) nom=N.map((_,i)=>`E${i+1}`);
+  const Nt=N.reduce((a,b)=>a+b,0), modo=v("e_modo"), val=num(v("e_val"));
+  if(isNaN(val)) return fallo("Falta el dato de la muestra.");
+  const pasos=[];
+  pasos.push({t:"Tamaño de la población",h:D(`N=${N.map(x=>ft(x)).join("+")}=${ft(Nt)}`)});
+  let f;
+  if(modo==="n"){ f=val/Nt; pasos.push({t:"Fracción de muestreo",h:D(`f=\\frac{n}{N}=\\frac{${ft(val)}}{${ft(Nt)}}=${ft(f,6)}`)+`<p>Se elige esa fracción de cada estrato.</p>`}); }
+  else if(modo==="pct"){ const p=val>1?val/100:val; f=p; pasos.push({t:"Fracción de muestreo",h:`<p>Se encuesta al ${fx(p*100)} %: ${M(`f=${ft(p,6)}`)}. Tamaño de la muestra:</p>`+D(`n=${ft(Nt)}\\cdot ${ft(p,6)}=${ft(Nt*p)}`)}); }
+  else { const k=parseInt(v("e_k"))-1; if(!(k>=0&&k<N.length)) return fallo("Indica la posición del estrato (1, 2, 3…).");
+    f=val/N[k]; pasos.push({t:"Fracción de muestreo",h:`<p>Del estrato ${nom[k]} (${fx(N[k])} individuos) se eligen ${fx(val)}:</p>`+D(`f=\\frac{${ft(val)}}{${ft(N[k])}}=${ft(f,6)}`)});
+    pasos.push({t:"Tamaño total de la muestra",h:D(`n=N\\cdot f=${ft(Nt)}\\cdot ${ft(f,6)}=${ft(Nt*f)}`)}); }
+  let filas="", tot=0, noEnt=false;
+  N.forEach((x,i)=>{const ni=x*f; tot+=ni; if(Math.abs(ni-Math.round(ni))>1e-6) noEnt=true;
+    filas+=`<tr><td>${nom[i]}</td><td>${fx(x)}</td><td>${M(`${ft(x)}\\cdot ${ft(f,6)}=${ft(ni,3)}`)}</td></tr>`;});
+  let h=`<table class="t"><tr><th>Estrato</th><th>Población</th><th>Muestra</th></tr>${filas}<tr><th>Total</th><th>${fx(Nt)}</th><th>${fx(tot,3)}</th></tr></table>`;
+  if(noEnt) h+=aviso("Algún valor no es entero: redondea al entero más cercano y comprueba que la suma siga dando el tamaño total de la muestra.");
+  h+=res(N.map((x,i)=>`${nom[i]}: ${fx(x*f,2)}`).join(" · "));
+  pasos.push({t:"Muestra de cada estrato (n<sub>i</sub> = N<sub>i</sub>·f)",h});
+  mostrar("Composición de la muestra",pasos);
+},
+medias(){
+  const P=lista(v("m_P")), n=parseInt(v("m_n"));
+  if(P.length<2||P.some(isNaN)) return fallo("Escribe los valores de la población.");
+  if(!(n>=1)) return fallo("Indica el tamaño de las muestras.");
+  const N=P.length, S=P.reduce((a,b)=>a+b,0), S2=P.reduce((a,b)=>a+b*b,0), mu=S/N, s2=S2/N-mu*mu;
+  const pasos=[];
+  pasos.push({t:"Media de la población",h:D(`\\mu=\\frac{\\sum x_i}{N}=\\frac{${P.map(x=>ft(x)).join("+").replace(/\+-/g,"-")}}{${N}}=\\frac{${ft(S)}}{${N}}=${ft(mu)}`)});
+  pasos.push({t:"Varianza de la población",h:D(`\\sigma^2=\\frac{\\sum x_i^2}{N}-\\mu^2=\\frac{${P.map(x=>ft(x*x)).join("+")}}{${N}}-${ft(mu)}^2=\\frac{${ft(S2)}}{${N}}-${ft(mu*mu)}=${ft(s2)}`)});
+  let h=D(`\\mu_{\\bar x}=\\mu=${ft(mu)}\\qquad \\sigma^2_{\\bar x}=\\frac{\\sigma^2}{n}=\\frac{${ft(s2)}}{${n}}=${ft(s2/n)}\\qquad \\sigma_{\\bar x}=\\sqrt{${ft(s2/n)}}=${ft(Math.sqrt(s2/n))}`);
+  h+=res(`${M(`\\mu_{\\bar x}=${ft(mu)}`)} &nbsp; · &nbsp; ${M(`\\sigma^2_{\\bar x}=${ft(s2/n)}`)} &nbsp; · &nbsp; ${M(`\\sigma_{\\bar x}=${ft(Math.sqrt(s2/n))}`)}`);
+  pasos.push({t:"Parámetros de la distribución de las medias muestrales",h});
+  const tot=N**n;
+  let h2=`<p>Con reemplazamiento hay ${M(`N^n=${N}^{${n}}=${tot}`)} muestras posibles.</p>`;
+  if(tot<=64){
+    const ms=[]; const rec=(pre)=>{ if(pre.length===n){ms.push(pre);return;} P.forEach(x=>rec(pre.concat([x]))); }; rec([]);
+    h2+=`<table class="t"><tr><th>Muestra</th><th>x̄</th></tr>`+ms.map(m=>`<tr><td>{${m.map(x=>fx(x)).join(", ")}}</td><td>${fx(m.reduce((a,b)=>a+b,0)/n)}</td></tr>`).join("")+`</table>`;
+    h2+=`<p>Si haces la media y la varianza de la columna x̄ obtienes exactamente los mismos valores del paso anterior.</p>`;
+  }
+  pasos.push({t:"Todas las muestras",h:h2});
+  mostrar("Distribución de las medias muestrales",pasos);
+},
+prob(){
+  const ind=v("p_q")==="i"; let mu=num(v("p_mu")), s=num(v("p_s")); const n=ind?1:num(v("p_n"));
+  const a=num(v("p_a")), b=num(v("p_b")), tipo=v("p_tipo");
+  if([mu,s,n,a].some(isNaN)||(tipo==="bt"&&isNaN(b))) return fallo("Faltan datos.");
+  const pasos=[]; const X=ind?"X":"\\overline{X}";
+  if(v("p_sv")==="v"){pasos.push({t:"Desviación típica",h:D(`\\sigma=\\sqrt{${ft(s)}}=${ft(Math.sqrt(s))}`)}); s=Math.sqrt(s);}
+  const se=s/Math.sqrt(n);
+  if(ind) pasos.push({t:"Distribución",h:`<p>Es <b>un solo individuo</b>, así que usamos la variable de la población (sin dividir entre ${M("\\sqrt n")}):</p>`+res(M(`X\\sim N(${ft(mu)};\\ ${ft(s)})`))});
+  else { let h=D(`\\sigma_{\\bar x}=\\frac{\\sigma}{\\sqrt n}=\\frac{${ft(s)}}{\\sqrt{${ft(n)}}}=${ft(se)}`);
+    h+=`<p>${n>=30?`Como ${M(`n=${ft(n)}\\ge 30`)}`:"Como la población es Normal"}, la media muestral sigue una Normal:</p>`+res(M(`\\overline{X}\\sim N(${ft(mu)};\\ ${ft(se)})`));
+    pasos.push({t:"Distribución de la media muestral",h}); }
+  const tz=x=>r2((x-mu)/se);
+  if(tipo==="le"){
+    const z=tz(a), p=probLE(z);
+    pasos.push({t:"Tipificar",h:D(`P(${X}\\le ${ft(a)})=P\\left(Z\\le\\frac{${ft(a)}-${ft(mu)}}{${ft(se)}}\\right)=P(Z\\le ${ftf(z,2)})`)});
+    pasos.push({t:"Buscar en la tabla",h:D(p.tex)+res(`${M(`P(${X}\\le ${ft(a)})=${ftf(p.v,4)}`)}`)});
+  } else if(tipo==="ge"){
+    const z=tz(a), p=probLE(z), r=Math.round((1-p.v)*10000)/10000;
+    pasos.push({t:"Tipificar",h:D(`P(${X}\\ge ${ft(a)})=P\\left(Z\\ge\\frac{${ft(a)}-${ft(mu)}}{${ft(se)}}\\right)=P(Z\\ge ${ftf(z,2)})`)});
+    let h = z<0 ? D(`P(Z\\ge ${ftf(z,2)})=P(Z\\le ${ftf(-z,2)})=${ftf(tabla(-z),4)}`) : D(`P(Z\\ge ${ftf(z,2)})=1-P(Z\\le ${ftf(z,2)})=1-${ftf(tabla(z),4)}=${ftf(r,4)}`);
+    pasos.push({t:"Buscar en la tabla",h:h+res(M(`P(${X}\\ge ${ft(a)})=${ftf(z<0?tabla(-z):r,4)}`))});
+  } else {
+    const z1=tz(a), z2=tz(b), p1=probLE(z1), p2=probLE(z2), r=Math.round((p2.v-p1.v)*10000)/10000;
+    pasos.push({t:"Tipificar",h:D(`P(${ft(a)}\\le ${X}\\le ${ft(b)})=P\\left(\\frac{${ft(a)}-${ft(mu)}}{${ft(se)}}\\le Z\\le\\frac{${ft(b)}-${ft(mu)}}{${ft(se)}}\\right)=P(${ftf(z1,2)}\\le Z\\le ${ftf(z2,2)})`)});
+    let h=D(`P(${ftf(z1,2)}\\le Z\\le ${ftf(z2,2)})=P(Z\\le ${ftf(z2,2)})-P(Z\\le ${ftf(z1,2)})`)+D(p2.tex)+D(p1.tex);
+    h+=D(`${ftf(p2.v,4)}-${ftf(p1.v,4)}=${ftf(r,4)}`)+res(M(`P(${ft(a)}\\le ${X}\\le ${ft(b)})=${ftf(r,4)}`)+` &nbsp;(${fx(r*100,2)} %)`);
+    if(Math.abs(z1)>=3.99||Math.abs(z2)>=3.99) h+=aviso("Un valor de z se sale de la tabla: su probabilidad acumulada se toma como 1 (o 0 si es negativo).");
+    pasos.push({t:"Buscar en la tabla",h});
+  }
+  mostrar("Probabilidad",pasos);
+},
+icm(){
+  const modo=v("i_modo"); let s=num(v("i_s")); const c=conf(v("i_c")); const mu0=num(v("i_mu0"));
+  let xb,n; const pasos=[];
+  if(modo==="d"){ const d=lista(v("i_d")); if(d.length<2||d.some(isNaN)) return fallo("Escribe los datos.");
+    n=d.length; const S=d.reduce((a,b)=>a+b,0); xb=S/n;
+    pasos.push({t:"Media muestral",h:D(`\\bar x=\\frac{\\sum x_i}{n}=\\frac{${ft(S)}}{${n}}=${ft(xb)}`)});
+  } else if(modo==="t"){ const T=num(v("i_m")); n=num(v("i_n")); xb=T/n;
+    pasos.push({t:"Media muestral",h:D(`\\bar x=\\frac{\\text{total}}{n}=\\frac{${ft(T)}}{${ft(n)}}=${ft(xb)}`)});
+  } else { xb=num(v("i_m")); n=num(v("i_n")); }
+  if([xb,n,s,c].some(isNaN)) return fallo("Faltan datos.");
+  if(!(c>0&&c<1)) return fallo("El nivel de confianza debe estar entre 0 y 100 %.");
+  if(v("i_sv")==="v"){pasos.push({t:"Desviación típica",h:`<p>Nos dan la varianza, así que:</p>`+D(`\\sigma=\\sqrt{${ft(s)}}=${ft(Math.sqrt(s))}`)}); s=Math.sqrt(s);}
+  const Z=pasoZ(c); pasos.push(Z.paso); const z=Z.z;
+  const E=z*s/Math.sqrt(n);
+  pasos.push({t:"Error máximo admisible",h:D(`E=z_{\\alpha/2}\\cdot\\frac{\\sigma}{\\sqrt n}=${ftf(z,2)}\\cdot\\frac{${ft(s)}}{\\sqrt{${ft(n)}}}=${ft(E)}`)+res(M(`E=${ft(E)}`))});
+  const L=xb-E, U=xb+E;
+  pasos.push({t:"Intervalo de confianza",h:D(`IC=\\left(\\bar x-E\\ ;\\ \\bar x+E\\right)=(${ft(xb)}-${ft(E)}\\ ;\\ ${ft(xb)}+${ft(E)})`)+res(M(`IC=(${ft(L)}\\ ;\\ ${ft(U)})`))+`<p>Con un ${fx(c*100,2)} % de confianza, la media poblacional está en ese intervalo.</p>`});
+  if(!isNaN(mu0)){ const dentro=mu0>=L&&mu0<=U;
+    pasos.push({t:`¿Se puede admitir μ = ${fx(mu0)}?`,h:`<p>${M(`${ft(mu0)}${dentro?"\\in":"\\notin"}(${ft(L)}\\ ;\\ ${ft(U)})`)}</p>`+res(dentro?`Sí: el valor está dentro del intervalo, así que con un ${fx(c*100,2)} % de confianza puede admitirse.`:`No: el valor queda fuera del intervalo, así que con un ${fx(c*100,2)} % de confianza no puede admitirse.`)}); }
+  mostrar("Intervalo de confianza para la media",pasos);
+},
+nm(){
+  let s=num(v("n_s")); const c=conf(v("n_c")); let e=num(v("n_e"));
+  if([s,c,e].some(isNaN)) return fallo("Faltan datos.");
+  const pasos=[];
+  if(v("n_sv")==="v"){pasos.push({t:"Desviación típica",h:D(`\\sigma=\\sqrt{${ft(s)}}=${ft(Math.sqrt(s))}`)}); s=Math.sqrt(s);}
+  if(v("n_et")==="a"){pasos.push({t:"Error a partir de la amplitud",h:`<p>La amplitud es el doble del error:</p>`+D(`E=\\frac{\\text{amplitud}}{2}=\\frac{${ft(e)}}{2}=${ft(e/2)}`)}); e=e/2;}
+  const Z=pasoZ(c); pasos.push(Z.paso); const z=Z.z;
+  const q=(z*s/e)**2, nn=Math.ceil(q-1e-9);
+  pasos.push({t:"Despejar n",h:D(`E=z_{\\alpha/2}\\frac{\\sigma}{\\sqrt n}\\ \\Rightarrow\\ n\\ge\\left(\\frac{z_{\\alpha/2}\\cdot\\sigma}{E}\\right)^2=\\left(\\frac{${ftf(z,2)}\\cdot ${ft(s)}}{${ft(e)}}\\right)^2=${ft(z*s/e)}^2=${ft(q,2)}`)});
+  pasos.push({t:"Redondear hacia arriba",h:`<p>El tamaño tiene que ser un número entero y, como mínimo, ${fx(q,2)}:</p>`+res(`n = ${nn} como mínimo`)});
+  mostrar("Tamaño muestral mínimo",pasos);
+},
+icp(){
+  const x=num(v("q_x")), n=num(v("q_n")), c=conf(v("q_c")); let p=num(v("q_p")); let p0=num(v("q_p0")); if(p0>1)p0/=100;
+  const pasos=[];
+  if(!isNaN(x)){ if(isNaN(n)) return fallo("Falta n."); p=x/n;
+    pasos.push({t:"Proporción muestral",h:D(`\\hat p=\\frac{\\text{éxitos}}{n}=\\frac{${ft(x)}}{${ft(n)}}=${ft(p)}\\qquad \\hat q=1-\\hat p=${ft(1-p)}`)});
+  } else { if(p>1)p/=100; if(isNaN(p)||isNaN(n)) return fallo("Faltan p̂ o n.");
+    pasos.push({t:"Proporción muestral",h:D(`\\hat p=${ft(p)}\\qquad \\hat q=1-\\hat p=${ft(1-p)}`)}); }
+  if(isNaN(c)||!(c>0&&c<1)) return fallo("Revisa el nivel de confianza.");
+  const Z=pasoZ(c); pasos.push(Z.paso); const z=Z.z;
+  const se=Math.sqrt(p*(1-p)/n), E=z*se;
+  pasos.push({t:"Error máximo admisible",h:D(`E=z_{\\alpha/2}\\sqrt{\\frac{\\hat p\\,\\hat q}{n}}=${ftf(z,2)}\\sqrt{\\frac{${ft(p)}\\cdot ${ft(1-p)}}{${ft(n)}}}=${ftf(z,2)}\\cdot ${ft(se,5)}=${ft(E)}`)+res(M(`E=${ft(E)}`))});
+  const L=p-E,U=p+E;
+  pasos.push({t:"Intervalo de confianza",h:D(`IC=(${ft(p)}-${ft(E)}\\ ;\\ ${ft(p)}+${ft(E)})`)+res(M(`IC=(${ft(L)}\\ ;\\ ${ft(U)})`))+`<p>Con un ${fx(c*100,2)} % de confianza, la proporción poblacional está entre el ${fx(L*100,2)} % y el ${fx(U*100,2)} %.</p>`});
+  if(!isNaN(p0)){ const dentro=p0>=L&&p0<=U, encima=L>=p0;
+    let h=`<p>${M(`${ft(p0)}${dentro?"\\in":"\\notin"}(${ft(L)}\\ ;\\ ${ft(U)})`)}</p>`;
+    h+=res(dentro?`Sí puede admitirse p = ${fx(p0)}: está dentro del intervalo.`:`No puede admitirse p = ${fx(p0)}: queda fuera del intervalo.`);
+    if(encima) h+=aviso(`Todo el intervalo está <b>por encima</b> de ${fx(p0)}. Si la pregunta es «¿se alcanza al menos un ${fx(p0*100)} %?», la respuesta es <b>sí</b>.`);
+    else if(U<p0) h+=aviso(`Todo el intervalo está <b>por debajo</b> de ${fx(p0)}. Si la pregunta es «¿se alcanza al menos un ${fx(p0*100)} %?», la respuesta es <b>no</b>.`);
+    pasos.push({t:`¿Se puede admitir p = ${fx(p0)}?`,h}); }
+  mostrar("Intervalo de confianza para la proporción",pasos);
+},
+np(){
+  let p=num(v("r_p")); const c=conf(v("r_c")); let e=num(v("r_e"));
+  if(isNaN(c)||isNaN(e)) return fallo("Faltan datos.");
+  const pasos=[];
+  if(isNaN(p)){p=0.5; pasos.push({t:"Proporción",h:`<p>No conocemos ninguna proporción, así que tomamos el caso más desfavorable:</p>`+D(`\\hat p=\\hat q=0{,}5`)});}
+  else { if(p>1)p/=100; pasos.push({t:"Proporción",h:D(`\\hat p=${ft(p)}\\qquad\\hat q=${ft(1-p)}`)}); }
+  if(e>=1) e/=100;
+  if(v("r_et")==="a"){pasos.push({t:"Error a partir de la amplitud",h:D(`E=\\frac{${ft(e)}}{2}=${ft(e/2)}`)}); e/=2;}
+  const Z=pasoZ(c); pasos.push(Z.paso); const z=Z.z;
+  const q=z*z*p*(1-p)/(e*e), nn=Math.ceil(q-1e-9);
+  pasos.push({t:"Despejar n",h:D(`n\\ge z_{\\alpha/2}^2\\cdot\\frac{\\hat p\\,\\hat q}{E^2}=${ftf(z,2)}^2\\cdot\\frac{${ft(p)}\\cdot ${ft(1-p)}}{${ft(e)}^2}=${ft(q,2)}`)});
+  pasos.push({t:"Redondear hacia arriba",h:res(`n = ${nn} como mínimo`)});
+  mostrar("Tamaño muestral mínimo",pasos);
+},
+atras(){
+  const t=v("b_t"), a=num(v("b_a")), b=num(v("b_b")), c=conf(v("b_c")), s=num(v("b_s"));
+  if(isNaN(a)||isNaN(b)) return fallo("Escribe los dos extremos del intervalo.");
+  const pasos=[], cen=(a+b)/2, E=(b-a)/2, sim=t==="m"?"\\bar x":"\\hat p";
+  pasos.push({t:"Centro del intervalo",h:`<p>La ${t==="m"?"media":"proporción"} muestral está justo en el centro:</p>`+D(`${sim}=\\frac{a+b}{2}=\\frac{${ft(a)}+${ft(b)}}{2}=${ft(cen)}`)+res(M(`${sim}=${ft(cen)}`))});
+  pasos.push({t:"Error máximo",h:D(`E=\\frac{b-a}{2}=\\frac{${ft(b)}-${ft(a)}}{2}=${ft(E)}`)+`<p>Amplitud = ${M(`b-a=2E=${ft(2*E)}`)}</p>`+res(M(`E=${ft(E)}`))});
+  if(!isNaN(c)&&c>0&&c<1&&(t==="p"||!isNaN(s))){
+    const Z=pasoZ(c); pasos.push(Z.paso); const z=Z.z;
+    if(t==="m"){ const rn=z*s/E, n=rn*rn;
+      pasos.push({t:"Tamaño de la muestra",h:D(`${ft(E)}=${ftf(z,2)}\\cdot\\frac{${ft(s)}}{\\sqrt n}\\ \\Rightarrow\\ \\sqrt n=\\frac{${ftf(z,2)}\\cdot ${ft(s)}}{${ft(E)}}=${ft(rn)}\\ \\Rightarrow\\ n=${ft(n,2)}`)+res(`n ≈ ${Math.round(n)}`)});
+    } else { const n=z*z*cen*(1-cen)/(E*E);
+      pasos.push({t:"Tamaño de la muestra",h:D(`${ft(E)}=${ftf(z,2)}\\sqrt{\\frac{${ft(cen)}\\cdot ${ft(1-cen)}}{n}}\\ \\Rightarrow\\ n=\\frac{${ftf(z,2)}^2\\cdot ${ft(cen)}\\cdot ${ft(1-cen)}}{${ft(E)}^2}=${ft(n,2)}`)+res(`n ≈ ${Math.round(n)}`)}); }
+    pasos[pasos.length-1].h+=aviso("Si no sale exactamente entero es por el redondeo de z: toma el entero más cercano.");
+  }
+  mostrar("Intervalo dado",pasos);
+}
+};
+
+/* =========================================================
+   INTERFAZ
+========================================================= */
+let actual="icm";
+function pintarTipos(){
+  document.getElementById("tipos").innerHTML=TIPOS.map(t=>`<button class="tipo ${t.id===actual?"activo":""}" data-id="${t.id}"><span class="ic">${t.ic}</span><b>${t.n}</b><small>${t.s}</small></button>`).join("");
+  document.querySelectorAll(".tipo").forEach(b=>b.onclick=()=>{actual=b.dataset.id;pintarTipos();pintarPanel();document.getElementById("salida").innerHTML="";});
+}
+function pintarPanel(){
+  const f=FORM[actual];
+  document.getElementById("panel").innerHTML=`<h2>${f.t}</h2><p class="desc">${f.d}</p><div class="campos">${f.campos}</div>
+  <div class="botones"><button class="prim" id="btnRes">Resolver paso a paso</button><button class="sec" id="btnBorrar">Borrar</button></div>
+  <div class="ejemplo">Cargar un ejercicio del tema: ${f.ej.map((e,i)=>`<a data-i="${i}">${e[0]}</a>`).join(" · ")}</div>`;
+  document.getElementById("btnRes").onclick=()=>{try{SOLVE[actual]();}catch(e){fallo("Revisa los datos: "+e.message);}};
+  document.getElementById("btnBorrar").onclick=()=>{document.querySelectorAll("#panel input,#panel textarea").forEach(i=>i.value="");document.getElementById("salida").innerHTML="";};
+  document.querySelectorAll(".ejemplo a").forEach(a=>a.onclick=()=>{
+    document.querySelectorAll("#panel input,#panel textarea").forEach(i=>i.value="");
+    f.ej[a.dataset.i][1].split("|").forEach(kv=>{const [k,val]=kv.split("=");const el=document.getElementById(k);if(el){el.value=val;}});
+    enlazar(); SOLVE[actual]();
+  });
+  document.querySelectorAll("#panel select").forEach(s=>s.onchange=enlazar);
+  enlazar();
+}
+function mostrarSi(id,cond){const e=document.getElementById(id); if(e) e.style.display=cond?"":"none";}
+function enlazar(){
+  if(actual==="estr"){const m=v("e_modo");mostrarSi("e_kbox",m==="ni");
+    document.getElementById("e_lab").textContent=m==="n"?"Tamaño de la muestra n":m==="pct"?"Porcentaje que se encuesta (%)":"Individuos elegidos de ese estrato";}
+  if(actual==="prob"){mostrarSi("p_nbox",v("p_q")==="m");mostrarSi("p_bbox",v("p_tipo")==="bt");
+    const X=v("p_q")==="m"?"X̄":"X";const o=document.getElementById("p_tipo").options;o[0].text=`P(${X} ≤ a)`;o[1].text=`P(${X} ≥ a)`;o[2].text=`P(a ≤ ${X} ≤ b)`;}
+  if(actual==="icm"){const m=v("i_modo");mostrarSi("i_dbox",m==="d");mostrarSi("i_mbox",m!=="d");mostrarSi("i_nbox",m!=="d");
+    document.getElementById("i_mlab").textContent=m==="t"?"Total (suma de los datos)":"Media muestral x̄";}
+  if(actual==="nm") document.getElementById("n_elab").textContent=v("n_et")==="a"?"Amplitud del intervalo":"Error máximo E";
+  if(actual==="np") document.getElementById("r_elab").textContent=v("r_et")==="a"?"Amplitud del intervalo":"Error máximo E";
+  if(actual==="atras") mostrarSi("b_sbox",v("b_t")==="m");
+}
+function pintarTablaZ(){
+  const cs=[0.90,0.91,0.92,0.93,0.94,0.95,0.96,0.97,0.975,0.98,0.985,0.99];
+  document.getElementById("tablaz").innerHTML=`<table class="t"><tr><th>1−α</th>${cs.map(c=>`<td>${fx(c,3)}</td>`).join("")}</tr><tr><th>z<sub>α/2</sub></th>${cs.map(c=>`<td><b>${fd(zCritico(c).z,2).replace(".",",")}</b></td>`).join("")}</tr></table><p class="ejemplo">Regla: ${M("P(Z\\le z_{\\alpha/2})=\\frac{1+(1-\\alpha)}{2}")} y se busca en la tabla ${M("N(0,1)")}.</p>`;
+}
+pintarTipos(); pintarPanel(); pintarTablaZ();
+</script>
+</body>
+</html>

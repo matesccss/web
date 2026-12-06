@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCSS II · Tema 4 · Repaso final paso a paso</title>
+<link rel="icon" type="image/png" href="../../icons/icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+:root{--azul:#2563eb;--indigo:#4f46e5;--verde:#15803d;--verdec:#dcfce7;--tinta:#1e293b;--gris:#64748b;
+  --borde:#e5e7eb;--fondo:#f8fafc;--naranja:#ea580c;--naranjac:#fff7ed;--rojo:#dc2626;--rojoc:#fef2f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+.volver{color:var(--azul);text-decoration:none;font-weight:600;font-size:.95rem;cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
+.volver:hover{text-decoration:underline}
+h1{font-size:1.7rem;margin:14px 0 4px}
+.sub{color:var(--gris);margin:0 0 18px}
+.progreso-global{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:12px 16px;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.barra{flex:1;height:10px;background:#edf2f7;border-radius:999px;overflow:hidden}
+.barra div{height:100%;background:linear-gradient(90deg,#22c55e,#15803d);border-radius:999px;transition:.4s}
+.bloque{margin:18px 0 8px;font-weight:700;color:var(--indigo);font-size:.9rem;text-transform:uppercase;letter-spacing:.04em}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ej{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:13px 15px;cursor:pointer;text-align:left;font:inherit;color:inherit;
+  transition:.2s;box-shadow:0 2px 8px rgba(15,23,42,.04);position:relative}
+.ej:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(37,99,235,.12)}
+.ej b{display:block}
+.ej small{color:var(--gris)}
+.ej .hecho{position:absolute;top:10px;right:12px;font-size:1.1rem}
+.card{background:#fff;border:1px solid var(--borde);border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(15,23,42,.06);margin-bottom:16px}
+.enun{background:#eff6ff;border-left:4px solid var(--azul);border-radius:10px;padding:12px 14px;margin:10px 0 4px}
+.etq{display:inline-block;font-size:.75rem;font-weight:700;color:#fff;background:var(--azul);border-radius:999px;padding:2px 10px}
+.paso{border:1px solid var(--borde);border-radius:16px;padding:14px 16px;margin-top:12px;background:#fff}
+.paso.activo{border-color:var(--azul);box-shadow:0 0 0 2px rgba(37,99,235,.15)}
+.paso h3{margin:0 0 6px;font-size:1rem;color:var(--indigo)}
+.paso .preg{margin:0 0 8px}
+.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.fila input{padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;width:160px}
+button.prim{background:var(--azul);color:#fff;border:0;border-radius:11px;padding:9px 15px;font:inherit;font-weight:600;cursor:pointer}
+button.prim:hover{background:#1d4ed8}
+button.sec{background:#fff;color:var(--azul);border:1px solid var(--azul);border-radius:11px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+button.ter{background:#fff;color:var(--naranja);border:1px solid #fdba74;border-radius:11px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.pista{background:var(--naranjac);border:1px solid #fdba74;border-radius:12px;padding:9px 12px;font-size:.93rem;margin-top:8px}
+.sol{background:var(--verdec);border:1px solid #86efac;border-radius:12px;padding:10px 14px;margin-top:8px;overflow-x:auto}
+.msg-ok{color:var(--verde);font-weight:700}
+.msg-no{color:var(--rojo);font-weight:700}
+.fin{text-align:center;padding:16px;background:var(--verdec);border-radius:16px;margin-top:14px;font-weight:700;color:var(--verde)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.katex-display{margin:.4em 0}
+@media(max-width:600px){h1{font-size:1.35rem}.card{padding:15px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* =========================================================
+   EJERCICIOS (selección de PAU del tema)
+   Cada paso: t (título), q (qué hay que hacer), p (pista),
+   s (solución), c (comprobación opcional: [valor, tolerancia, etiqueta])
+========================================================= */
+const EJ=[
+{id:"e1",b:"Muestreo",n:"Ejercicio 1",y:"2023",tema:"Estratificado y varianza de las medias",
+ e:String.raw`<b>a)</b> Un gimnasio tiene 25 juveniles, 75 adultos y 50 seniors. Se quiere una muestra de 30 personas mediante muestreo estratificado con afijación proporcional. ¿Cuál será su composición?<br><b>b)</b> Dada la población $\{9,11,13,18,20\}$, calcule la varianza de la distribución de las medias muestrales de tamaño 2 (m.a.s.).`,
+ pasos:[
+ {t:"a) Fracción de muestreo",q:"¿Qué fracción de cada grupo hay que elegir?",p:"Divide el tamaño de la muestra entre el total de la población.",
+  s:String.raw`$N=25+75+50=150$. $\quad f=\dfrac{30}{150}=0{,}2$`,c:[0.2,0.001,"f ="]},
+ {t:"a) Composición",q:"Multiplica cada grupo por la fracción.",p:"Juveniles: 25·0,2…",
+  s:String.raw`Juveniles $25\cdot0{,}2=5$, adultos $75\cdot0{,}2=15$, seniors $50\cdot0{,}2=10$.`,c:[15,0.01,"Adultos ="]},
+ {t:"b) Media y varianza de la población",q:"Calcula μ y σ² de la población.",p:"$\\sigma^2=\\dfrac{\\sum x_i^2}{N}-\\mu^2$",
+  s:String.raw`$\mu=\dfrac{71}{5}=14{,}2$ $\qquad\sigma^2=\dfrac{1095}{5}-14{,}2^2=219-201{,}64=17{,}36$`,c:[17.36,0.01,"σ² ="]},
+ {t:"b) Varianza de las medias muestrales",q:"Aplica la fórmula de la varianza de la media muestral.",p:"$\\sigma^2_{\\bar x}=\\dfrac{\\sigma^2}{n}$ con n = 2.",
+  s:String.raw`$\sigma^2_{\bar x}=\dfrac{17{,}36}{2}=8{,}68$`,c:[8.68,0.01,"σ²(x̄) ="]}
+ ]},
+{id:"e4",b:"Muestreo",n:"Ejercicio 4a",y:"2024",tema:"Estratos hacia atrás",
+ e:String.raw`Se realizan dos muestreos estratificados con afijación proporcional en una población con estratos $E_1,E_2,E_3,E_4$. En la 1.ª muestra se eligen 25 de $E_1$ y 30 de $E_2$. En la 2.ª, 80 de $E_3$ y 100 de $E_4$. $E_1$ tiene 500 individuos y $E_3$ tiene 400. Determine el tamaño de cada estrato y el de las muestras en cada estrato.`,
+ pasos:[
+ {t:"Fracción de la 1.ª muestra",q:"¿Qué proporción de E₁ se ha elegido?",p:"25 de 500.",s:String.raw`$f_1=\dfrac{25}{500}=\dfrac1{20}=0{,}05$`,c:[0.05,0.001,"f₁ ="]},
+ {t:"Tamaño de E₂",q:"Con esa misma fracción, ¿cuántos individuos tiene E₂?",p:"$\\dfrac{30}{N_2}=\\dfrac1{20}$",s:String.raw`$N_2=30\cdot20=600$`,c:[600,0.5,"N₂ ="]},
+ {t:"Fracción de la 2.ª muestra y E₄",q:"Repite con la 2.ª muestra para obtener N₄.",p:"80 de 400 → 1 de cada 5.",s:String.raw`$f_2=\dfrac{80}{400}=\dfrac15\Rightarrow N_4=100\cdot5=500$`,c:[500,0.5,"N₄ ="]},
+ {t:"Completar las muestras",q:"Completa la tabla de las dos muestras.",p:"1.ª muestra: divide cada estrato entre 20. 2.ª: entre 5.",
+  s:String.raw`Población: 500, 600, 400, 500. <br>1.ª muestra: 25, 30, 20, 25 (total 100). <br>2.ª muestra: 100, 120, 80, 100 (total 400).`,c:[100,0.5,"Total 1.ª muestra ="]}
+ ]},
+{id:"e7",b:"Media muestral",n:"Ejercicio 7b",y:"2024",tema:"Probabilidad de la media",
+ e:String.raw`El peso de las sandías sigue una Normal de media 3,85 kg y desviación típica 1,32 kg. Se elige una muestra de 121 sandías. Indique la distribución de la media muestral y calcule la probabilidad de que el peso medio esté entre 3,6 y 4 kg.`,
+ pasos:[
+ {t:"Desviación de la media muestral",q:"Calcula σ/√n.",p:"√121 = 11",s:String.raw`$\sigma_{\bar x}=\dfrac{1{,}32}{11}=0{,}12\Rightarrow\overline X\sim N(3{,}85;\ 0{,}12)$`,c:[0.12,0.001,"σ(x̄) ="]},
+ {t:"Tipificar",q:"Pasa 3,6 y 4 a valores de Z.",p:"$z=\\dfrac{\\bar x-\\mu}{\\sigma_{\\bar x}}$",s:String.raw`$z_1=\dfrac{3{,}6-3{,}85}{0{,}12}=-2{,}08\qquad z_2=\dfrac{4-3{,}85}{0{,}12}=1{,}25$`,c:[-2.08,0.006,"z₁ ="]},
+ {t:"Tabla",q:"Calcula P(−2,08 ≤ Z ≤ 1,25).",p:"$P(Z\\le1{,}25)-[1-P(Z\\le2{,}08)]$",s:String.raw`$0{,}8944-(1-0{,}9812)=0{,}8756$`,c:[0.8756,0.0006,"P ="]}
+ ]},
+{id:"e10",b:"Media muestral",n:"Ejercicio 10b",y:"2023",tema:"«Distar a lo sumo»",
+ e:String.raw`El tiempo de adaptación a unas gafas progresivas sigue una Normal de media 12,5 días y desviación típica 2,5 días. Con muestras de 25 personas, ¿cuál es la probabilidad de que el tiempo medio muestral diste de 12 días a lo sumo 1 día?`,
+ pasos:[
+ {t:"Traducir el enunciado",q:"¿Entre qué dos valores debe estar la media muestral?",p:"Distar a lo sumo 1 de 12: |x̄ − 12| ≤ 1",s:String.raw`$|\overline X-12|\le1\iff 11\le\overline X\le13$`,c:[11,0.01,"Extremo inferior ="]},
+ {t:"Distribución",q:"Calcula σ/√n.",p:"√25 = 5",s:String.raw`$\sigma_{\bar x}=\dfrac{2{,}5}{5}=0{,}5\Rightarrow\overline X\sim N(12{,}5;\ 0{,}5)$`,c:[0.5,0.001,"σ(x̄) ="]},
+ {t:"Tipificar y tabla",q:"Calcula la probabilidad.",p:"Ojo: la media de la distribución es 12,5, no 12.",
+  s:String.raw`$P(11\le\overline X\le13)=P(-3\le Z\le1)=0{,}8413-(1-0{,}9987)=0{,}8400$`,c:[0.84,0.0006,"P ="]}
+ ]},
+{id:"e14",b:"Intervalo para la media",n:"Ejercicio 14",y:"2026",tema:"IC, ¿se admite?, n por amplitud",
+ e:String.raw`La distancia por viaje de unos camiones sigue una Normal de varianza 225 km². En 49 viajes la media es 325 km.<br><b>a)</b> IC al 97 % para la distancia media. <b>b)</b> ¿Puede considerarse que la media es 310 km? <b>c)</b> ¿Cuántos viajes como mínimo para un IC al 99 % de amplitud inferior a 4 km?`,
+ pasos:[
+ {t:"σ a partir de la varianza",q:"¿Cuánto vale σ?",p:"¡Te dan la varianza!",s:String.raw`$\sigma=\sqrt{225}=15$`,c:[15,0.01,"σ ="]},
+ {t:"Valor crítico",q:"Calcula z para el 97 %.",p:"$P(Z\\le z)=\\dfrac{1+0{,}97}{2}=0{,}985$",s:String.raw`$P(Z\le z_{\alpha/2})=0{,}985\Rightarrow z_{\alpha/2}=2{,}17$`,c:[2.17,0.006,"z ="]},
+ {t:"Error e intervalo",q:"Calcula E y el intervalo.",p:"$E=z\\cdot\\dfrac{\\sigma}{\\sqrt n}$ y √49 = 7",s:String.raw`$E=2{,}17\cdot\dfrac{15}{7}=4{,}65\qquad IC=(320{,}35\ ;\ 329{,}65)$`,c:[4.65,0.006,"E ="]},
+ {t:"b) ¿310 km?",q:"¿Está 310 dentro del intervalo?",p:"Compara con los extremos.",s:String.raw`$310\notin(320{,}35\ ;\ 329{,}65)$: con un 97 % de confianza <b>no</b> puede considerarse.`},
+ {t:"c) Tamaño mínimo",q:"Amplitud < 4 ⇒ E < ? Calcula n con el 99 %.",p:"E = amplitud/2 = 2; z(99 %) = 2,58",s:String.raw`$n>\left(\dfrac{2{,}58\cdot15}{2}\right)^2=374{,}42\Rightarrow n=375$ viajes`,c:[375,0.5,"n ="]}
+ ]},
+{id:"e21",b:"Intervalo para la media",n:"Ejercicio 21",y:"2025",tema:"Intervalo dado y razonamientos",
+ e:String.raw`El tiempo de estudio semanal sigue una Normal con σ = 5 h. Con 81 estudiantes, el IC al 97 % es $(10{,}794\ ;\ 13{,}206)$.<br><b>a)</b> Media muestral. <b>b)</b> Si aumenta n, ¿la amplitud aumenta o disminuye? <b>c)</b> Para reducir la amplitud con el mismo n, ¿subir o bajar la confianza? <b>d)</b> Si μ = 10,2 h y x̄ = 12 h, tamaño máximo para que el IC al 97 % contenga a μ.`,
+ pasos:[
+ {t:"a) Media muestral",q:"¿Dónde está x̄ en el intervalo?",p:"En el centro.",s:String.raw`$\bar x=\dfrac{10{,}794+13{,}206}{2}=12$ horas`,c:[12,0.001,"x̄ ="]},
+ {t:"b) Aumentar n",q:"Razona con la fórmula del error.",p:"¿Dónde está n en $E=z\\dfrac{\\sigma}{\\sqrt n}$?",s:String.raw`$n$ está en el denominador: al aumentar $n$, $E$ y la amplitud $2E$ <b>disminuyen</b>.`},
+ {t:"c) Reducir la amplitud",q:"¿Qué le pasa a z si bajamos la confianza?",p:"Menos confianza ⇒ z más pequeño.",s:String.raw`Hay que <b>disminuir el nivel de confianza</b>: $z_{\alpha/2}$ es menor y el error también.`},
+ {t:"d) Condición",q:"¿Qué error mínimo hace falta para que 10,2 entre en (12 − E ; 12 + E)?",p:"Distancia entre 12 y 10,2.",s:String.raw`$E\ge12-10{,}2=1{,}8$`,c:[1.8,0.001,"E mínimo ="]},
+ {t:"d) Despejar n",q:"Despeja n de $2{,}17\\cdot\\dfrac{5}{\\sqrt n}\\ge1{,}8$.",p:"√n ≤ 10,85 / 1,8",s:String.raw`$\sqrt n\le6{,}0278\Rightarrow n\le36{,}33\Rightarrow n_{\max}=36$`,c:[36,0.5,"n máx ="]}
+ ]},
+{id:"e25",b:"Intervalo para la media",n:"Ejercicio 25",y:"2023",tema:"«Un tercio del error»",
+ e:String.raw`El gasto en electricidad sigue una Normal con σ = 18,25 €. En 361 viviendas el gasto medio es 97 €.<br><b>a)</b> IC al 93 %. <b>b)</b> Tamaño mínimo para que el error, al 91 %, sea un tercio del error del intervalo $(95{,}5\ ;\ 98{,}5)$.`,
+ pasos:[
+ {t:"a) Valor crítico",q:"z para el 93 %.",p:"$P(Z\\le z)=0{,}965$",s:String.raw`$z_{\alpha/2}=1{,}81$`,c:[1.81,0.006,"z ="]},
+ {t:"a) Intervalo",q:"Calcula E y el IC.",p:"√361 = 19",s:String.raw`$E=1{,}81\cdot\dfrac{18{,}25}{19}=1{,}7386\qquad IC=(95{,}2614\ ;\ 98{,}7386)$`,c:[1.7386,0.001,"E ="]},
+ {t:"b) Nuevo error",q:"¿Cuál es el error del intervalo (95,5 ; 98,5)? ¿Y su tercio?",p:"Error = semiamplitud.",s:String.raw`$E=\dfrac{98{,}5-95{,}5}{2}=1{,}5\qquad E'=\dfrac{1{,}5}{3}=0{,}5$`,c:[0.5,0.001,"E' ="]},
+ {t:"b) Tamaño",q:"Calcula n con el 91 %.",p:"z(91 %): P(Z ≤ z) = 0,955 → 1,70",s:String.raw`$n\ge\left(\dfrac{1{,}70\cdot18{,}25}{0{,}5}\right)^2=3850{,}20\Rightarrow n=3851$`,c:[3851,0.5,"n ="]}
+ ]},
+{id:"e17",b:"Intervalo para la media",n:"Ejercicio 17",y:"2024",tema:"Datos sueltos e individuo",
+ e:String.raw`El tiempo de efecto de un antipirético sigue una Normal con σ = 5 min. En 10 pacientes: 20, 25, 30, 35, 35, 20, 20, 25, 30, 30.<br><b>a)</b> IC al 98 %. ¿Puede admitirse que el tiempo medio es superior a 35 min? <b>b)</b> Si el tiempo sigue $N(27{,}2;\ 5)$, probabilidad de que a un paciente no le haya hecho efecto hasta pasados 20 minutos.`,
+ pasos:[
+ {t:"a) Media muestral",q:"Calcula x̄.",p:"Suma los 10 datos.",s:String.raw`$\bar x=\dfrac{270}{10}=27$`,c:[27,0.001,"x̄ ="]},
+ {t:"a) Intervalo",q:"z(98 %), E e IC.",p:"z = 2,33",s:String.raw`$E=2{,}33\cdot\dfrac5{\sqrt{10}}=3{,}6841\qquad IC=(23{,}3159\ ;\ 30{,}6841)$`,c:[3.6841,0.001,"E ="]},
+ {t:"a) ¿Más de 35?",q:"¿Puede ser la media mayor que 35?",p:"Mira el extremo superior.",s:String.raw`Todo el intervalo está por debajo de 35: <b>no</b> puede admitirse.`},
+ {t:"b) Un solo paciente",q:"Calcula P(X > 20). ¿Se divide entre √n?",p:"Es un individuo: X ~ N(27,2 ; 5).",s:String.raw`$P(X>20)=P(Z>-1{,}44)=P(Z\le1{,}44)=0{,}9251$`,c:[0.9251,0.0006,"P ="]}
+ ]},
+{id:"e30",b:"Proporción",n:"Ejercicio 30",y:"2023",tema:"Muestras y n sin conocer p",
+ e:String.raw`<b>a)</b> Con los números del 1 al 6, ¿cuántas muestras de tamaño 2 pueden formarse mediante m.a.s.? Si se elige una al azar, ¿probabilidad de que su media sea como máximo 2? <b>b)</b> ¿Qué tamaño hay que tomar para estimar una proporción con un IC al 95 % y error máximo 0,15?`,
+ pasos:[
+ {t:"a) Número de muestras",q:"¿Cuántas muestras de tamaño 2 con reemplazamiento?",p:"$N^n$",s:String.raw`$6^2=36$ muestras`,c:[36,0.5,"Muestras ="]},
+ {t:"a) Casos favorables",q:"¿Qué muestras tienen media ≤ 2?",p:"Media ≤ 2 ⇔ suma ≤ 4.",s:String.raw`$\{1,1\},\{1,2\},\{2,1\},\{1,3\},\{3,1\},\{2,2\}$: 6 muestras. $\quad P=\dfrac6{36}=\dfrac16\approx0{,}1667$`,c:[0.1667,0.001,"P ="]},
+ {t:"b) Tamaño sin conocer p̂",q:"¿Qué proporción usamos? Calcula n.",p:"Caso más desfavorable: p̂ = q̂ = 0,5.",s:String.raw`$n\ge1{,}96^2\cdot\dfrac{0{,}5\cdot0{,}5}{0{,}15^2}=42{,}68\Rightarrow n=43$`,c:[43,0.5,"n ="]}
+ ]},
+{id:"e33",b:"Proporción",n:"Ejercicio 33",y:"2025",tema:"IC, ¿la mitad?, tamaño",
+ e:String.raw`De 600 familias, 240 tienen mascota. Al 95 %: <b>a)</b> IC para la proporción. ¿Puede suponerse que la mitad tiene mascota? <b>b)</b> Tamaño mínimo para un error máximo de 0,025. <b>c)</b> Efecto de aumentar n sobre la amplitud.`,
+ pasos:[
+ {t:"Proporción muestral",q:"Calcula p̂.",p:"éxitos / n",s:String.raw`$\hat p=\dfrac{240}{600}=0{,}4\qquad\hat q=0{,}6$`,c:[0.4,0.001,"p̂ ="]},
+ {t:"Error",q:"Calcula E con z = 1,96.",p:"$E=z\\sqrt{\\hat p\\hat q/n}$",s:String.raw`$E=1{,}96\sqrt{\dfrac{0{,}24}{600}}=1{,}96\cdot0{,}02=0{,}0392$`,c:[0.0392,0.0002,"E ="]},
+ {t:"Intervalo y conclusión",q:"Escribe el IC. ¿Está 0,5 dentro?",p:"p̂ ± E",s:String.raw`$IC=(0{,}3608\ ;\ 0{,}4392)$. $0{,}5\notin IC$: <b>no</b> puede suponerse.`},
+ {t:"b) Tamaño",q:"n para E = 0,025.",p:"$n\\ge z^2\\dfrac{\\hat p\\hat q}{E^2}$",s:String.raw`$n\ge1{,}96^2\cdot\dfrac{0{,}24}{0{,}025^2}=1475{,}17\Rightarrow n=1476$`,c:[1476,0.5,"n ="]},
+ {t:"c) Razonar",q:"¿Qué pasa con la amplitud si n aumenta?",p:"n en el denominador.",s:String.raw`Al aumentar $n$ el error y la amplitud <b>disminuyen</b>.`}
+ ]},
+{id:"e34",b:"Proporción",n:"Ejercicio 34",y:"2025",tema:"Proporción hacia atrás",
+ e:String.raw`Al 95 %, la proporción de estudiantes con carnet de conducir está en $(0{,}5616\ ;\ 0{,}7184)$. <b>a)</b> Proporción muestral. <b>b)</b> Error máximo. <b>c)</b> Tamaño de la muestra.`,
+ pasos:[
+ {t:"a) Centro",q:"Calcula p̂.",p:"Centro del intervalo.",s:String.raw`$\hat p=\dfrac{0{,}5616+0{,}7184}{2}=0{,}64$`,c:[0.64,0.0005,"p̂ ="]},
+ {t:"b) Error",q:"Calcula E.",p:"Semiamplitud.",s:String.raw`$E=\dfrac{0{,}7184-0{,}5616}{2}=0{,}0784$`,c:[0.0784,0.0001,"E ="]},
+ {t:"c) Tamaño",q:"Despeja n de la fórmula del error.",p:"$0{,}0784=1{,}96\\sqrt{\\dfrac{0{,}64\\cdot0{,}36}{n}}$",s:String.raw`$\sqrt{\dfrac{0{,}2304}{n}}=0{,}04\Rightarrow\dfrac{0{,}2304}{n}=0{,}0016\Rightarrow n=144$`,c:[144,0.5,"n ="]}
+ ]},
+{id:"e37",b:"Proporción",n:"Ejercicio 37",y:"2024",tema:"¿Cumple el estándar?",
+ e:String.raw`De 400 envíos, 370 llegaron a tiempo. El estándar exige al menos un 88 %. <b>a)</b> Con un IC al 93 %, ¿cumple la empresa? <b>b)</b> Al 95 %, ¿cuántos envíos como mínimo para una amplitud inferior a 0,03?`,
+ pasos:[
+ {t:"Proporción y z",q:"Calcula p̂ y z(93 %).",p:"P(Z ≤ z) = 0,965",s:String.raw`$\hat p=\dfrac{370}{400}=0{,}925\qquad z_{\alpha/2}=1{,}81$`,c:[0.925,0.0005,"p̂ ="]},
+ {t:"Intervalo",q:"Calcula E y el IC.",p:"$\\hat p\\hat q=0{,}925\\cdot0{,}075$",s:String.raw`$E=1{,}81\sqrt{\dfrac{0{,}069375}{400}}=0{,}0238\qquad IC=(0{,}9012\ ;\ 0{,}9488)$`,c:[0.0238,0.0002,"E ="]},
+ {t:"Conclusión",q:"¿Cumple el 88 %?",p:"¿Dónde queda 0,88 respecto al intervalo?",s:String.raw`Todo el intervalo está <b>por encima</b> de 0,88: la empresa <b>sí cumple</b> con un 93 % de confianza.`},
+ {t:"b) Tamaño",q:"Amplitud < 0,03 ⇒ E < ? Calcula n.",p:"E = 0,015, z = 1,96",s:String.raw`$n>1{,}96^2\cdot\dfrac{0{,}069375}{0{,}015^2}=1184{,}49\Rightarrow n=1185$`,c:[1185,0.5,"n ="]}
+ ]}
+];
+
+/* =========================================================
+   ESTADO (progreso guardado en el navegador, si se puede)
+========================================================= */
+let hechos={};
+try{hechos=JSON.parse(localStorage.getItem("repasot4")||"{}");}catch(e){hechos={};}
+function guardar(){try{localStorage.setItem("repasot4",JSON.stringify(hechos));}catch(e){}}
+
+/* KaTeX en texto con $...$ */
+function tx(s){
+  return s.replace(/\$([^$]+)\$/g,(m,t)=>{try{return katex.renderToString(t,{throwOnError:false});}catch(e){return t;}});
+}
+function num(v){return Number(String(v).trim().replace(/[’']/g,".").replace(",","."));}
+
+/* =========================================================
+   VISTAS
+========================================================= */
+const app=document.getElementById("app");
+
+function portada(){
+  const total=EJ.length, ok=EJ.filter(e=>hechos[e.id]).length;
+  let h=`<a class="volver" href="../tema4.html">← Volver al Tema 4</a>
+  <h1>🧭 Repaso final paso a paso</h1>
+  <p class="sub">12 ejercicios de PAU escogidos para cubrir todos los tipos del tema. Intenta cada paso tú solo: escribe tu resultado y compruébalo, pide una pista o mira la solución.</p>
+  <div class="progreso-global"><b>${ok}/${total}</b><div class="barra"><div style="width:${ok/total*100}%"></div></div><span style="color:var(--gris);font-size:.85rem">completados</span></div>`;
+  let bloque="";
+  EJ.forEach((e,i)=>{
+    if(e.b!==bloque){ if(bloque) h+=`</div>`; bloque=e.b; h+=`<div class="bloque">${bloque}</div><div class="lista">`; }
+    h+=`<button class="ej" data-i="${i}">${hechos[e.id]?'<span class="hecho">✅</span>':''}<b>${e.n}</b><small>${e.tema} · PAU ${e.y}</small></button>`;
+  });
+  h+=`</div>`;
+  if(ok) h+=`<p style="margin-top:18px"><button class="sec" id="reset">Reiniciar progreso</button></p>`;
+  app.innerHTML=h;
+  app.querySelectorAll(".ej").forEach(b=>b.onclick=()=>ejercicio(+b.dataset.i));
+  const r=document.getElementById("reset"); if(r) r.onclick=()=>{hechos={};guardar();portada();};
+  window.scrollTo(0,0);
+}
+
+function ejercicio(i){
+  const e=EJ[i]; let visibles=1;
+  function pintar(){
+    let h=`<button class="volver" id="atras">← Todos los ejercicios</button>
+    <div class="card" style="margin-top:12px"><span class="etq">${e.b} · PAU ${e.y}</span>
+    <h1 style="margin-top:8px">${e.n}</h1><div class="enun">${tx(e.e)}</div></div>`;
+    e.pasos.slice(0,visibles).forEach((p,k)=>{
+      h+=`<div class="paso ${k===visibles-1?"activo":""}" id="p${k}">
+        <h3>Paso ${k+1} · ${p.t}</h3><p class="preg">${tx(p.q)}</p>`;
+      if(p.c) h+=`<div class="fila"><label>${p.c[2]}</label><input id="in${k}" inputmode="decimal" placeholder="tu resultado"><button class="prim" data-c="${k}">Comprobar</button><span id="msg${k}"></span></div>`;
+      h+=`<div class="fila"><button class="ter" data-p="${k}">💡 Pista</button><button class="sec" data-s="${k}">Ver solución</button></div>
+        <div id="pi${k}"></div><div id="so${k}"></div></div>`;
+    });
+    if(visibles<e.pasos.length) h+=`<div class="nav"><span></span><button class="prim" id="sig">Siguiente paso →</button></div>`;
+    else h+=`<div class="fin">🎉 ¡Ejercicio completado!</div><div class="nav">${i>0?`<button class="sec" id="ant">← Anterior</button>`:"<span></span>"}${i<EJ.length-1?`<button class="prim" id="next">Siguiente ejercicio →</button>`:`<button class="prim" id="volv">Volver a la lista</button>`}</div>`;
+    app.innerHTML=h;
+    if(visibles===e.pasos.length){hechos[e.id]=true;guardar();}
+    document.getElementById("atras").onclick=portada;
+    const s=document.getElementById("sig"); if(s) s.onclick=()=>{visibles++;pintar();document.getElementById("p"+(visibles-1)).scrollIntoView({behavior:"smooth",block:"center"});};
+    const n=document.getElementById("next"); if(n) n.onclick=()=>ejercicio(i+1);
+    const a=document.getElementById("ant"); if(a) a.onclick=()=>ejercicio(i-1);
+    const v=document.getElementById("volv"); if(v) v.onclick=portada;
+    app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const k=+b.dataset.p;document.getElementById("pi"+k).innerHTML=`<div class="pista">💡 ${tx(e.pasos[k].p)}</div>`;});
+    app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const k=+b.dataset.s;document.getElementById("so"+k).innerHTML=`<div class="sol">${tx(e.pasos[k].s)}</div>`;});
+    app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.c, c=e.pasos[k].c, x=num(document.getElementById("in"+k).value), m=document.getElementById("msg"+k);
+      if(isNaN(x)){m.innerHTML=`<span class="msg-no">Escribe un número.</span>`;return;}
+      if(Math.abs(x-c[0])<=c[1]+1e-9){m.innerHTML=`<span class="msg-ok">✔ ¡Correcto!</span>`;document.getElementById("so"+k).innerHTML=`<div class="sol">${tx(e.pasos[k].s)}</div>`;}
+      else m.innerHTML=`<span class="msg-no">✘ Revísalo. Puedes pedir una pista.</span>`;
+    });
+    app.querySelectorAll(".fila input").forEach(inp=>inp.onkeydown=ev=>{if(ev.key==="Enter")inp.nextElementSibling.click();});
+  }
+  pintar(); window.scrollTo(0,0);
+}
+
+portada();
+</script>
+</body>
+</html>
