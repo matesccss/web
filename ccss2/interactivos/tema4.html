@@ -17,7 +17,7 @@
 body{margin:0;background:var(--fondo);color:var(--tinta);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5}
 .wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
-.volver{display:inline-flex;align-items:center;gap:6px;color:var(--azul);text-decoration:none;font-weight:600;font-size:.95rem}
+.volver{background:none;border:0;padding:0;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--azul);text-decoration:none;font-weight:600;font-size:.95rem}
 .volver:hover{text-decoration:underline}
 header{margin:14px 0 18px}
 h1{font-size:1.7rem;margin:0 0 4px}
@@ -66,6 +66,31 @@ table.t th{background:#eff6ff}
 details{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:12px 16px}
 summary{cursor:pointer;font-weight:600}
 .katex-display{margin:.5em 0}
+.pestanas{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.pest{flex:1;min-width:200px;background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 14px;font:inherit;font-weight:700;
+  color:var(--tinta);cursor:pointer;text-align:left}
+.pest small{display:block;font-weight:400;color:var(--gris);font-size:.8rem}
+.pest.activo{background:var(--azul);color:#fff;border-color:var(--azul)}
+.pest.activo small{color:#dbeafe}
+.bq{margin:16px 0 8px;font-weight:700;color:var(--indigo);font-size:.88rem;text-transform:uppercase;letter-spacing:.04em}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
+.ejb{background:#fff;border:1px solid var(--borde);border-radius:13px;padding:10px 13px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.2s}
+.ejb:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(37,99,235,.12)}
+.ejb b{display:block;font-size:.95rem}
+.ejb small{color:var(--gris);font-size:.8rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.enun{background:#eff6ff;border-left:4px solid var(--azul);border-radius:10px;padding:12px 14px;margin:10px 0 4px;overflow-x:auto}
+.etq{display:inline-block;font-size:.75rem;font-weight:700;color:#fff;background:var(--azul);border-radius:999px;padding:2px 10px}
+.apdo{margin-top:14px}
+.apdo>h3{margin:0 0 6px;color:var(--naranja);font-size:1.05rem}
+.trozo{border-left:3px solid #c7d2fe;padding:6px 0 6px 12px;margin:6px 0;overflow-x:auto}
+.trozo.nuevo{animation:ap .35s ease;border-left-color:var(--azul)}
+@keyframes ap{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.trozo .pt{color:var(--indigo)}
+span.res{display:inline-block;background:var(--verdec);border:1px solid #86efac;color:var(--verde);border-radius:8px;padding:1px 8px;font-weight:700}
+.controles{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.contador{color:var(--gris);font-size:.88rem}
+.criterios{font-size:.9rem;color:var(--tinta)}
+.criterios li{margin:2px 0}
 @media(max-width:600px){h1{font-size:1.35rem}.card{padding:16px}}
 </style>
 </head>
@@ -76,16 +101,25 @@ summary{cursor:pointer;font-weight:600}
 
 <header>
   <h1>🧮 Resuelve paso a paso</h1>
-  <p class="sub">Tema 4 · Inferencia estadística. Elige el tipo de ejercicio, escribe los datos del enunciado y verás la resolución completa, como en clase.</p>
+  <p class="sub">Tema 4 · Inferencia estadística. Todos los ejercicios del cuadernillo resueltos paso a paso, y una calculadora para resolver los tuyos con otros datos.</p>
 </header>
 
+<div class="pestanas">
+  <button class="pest activo" data-m="cuad">📚 Ejercicios del cuadernillo<small>Los 44 ejercicios resueltos paso a paso</small></button>
+  <button class="pest" data-m="datos">✏️ Con tus datos<small>Escribe los datos y obtén la resolución</small></button>
+</div>
+
+<div id="modo-cuad"></div>
+
+<div id="modo-datos" style="display:none">
 <div class="tipos" id="tipos"></div>
 
 <div class="card" id="panel"></div>
 
 <div class="card" id="salida"></div>
+</div>
 
-<details>
+<details style="margin-top:18px">
   <summary>📋 Valores críticos más usados</summary>
   <div id="tablaz"></div>
 </details>
@@ -463,6 +497,1064 @@ function pintarTablaZ(){
   document.getElementById("tablaz").innerHTML=`<table class="t"><tr><th>1−α</th>${cs.map(c=>`<td>${fx(c,3)}</td>`).join("")}</tr><tr><th>z<sub>α/2</sub></th>${cs.map(c=>`<td><b>${fd(zCritico(c).z,2).replace(".",",")}</b></td>`).join("")}</tr></table><p class="ejemplo">Regla: ${M("P(Z\\le z_{\\alpha/2})=\\frac{1+(1-\\alpha)}{2}")} y se busca en la tabla ${M("N(0,1)")}.</p>`;
 }
 pintarTipos(); pintarPanel(); pintarTablaZ();
+const CUAD=[
+{
+"n": "1",
+"y": "2023",
+"b": "Muestreo",
+"e": "<b>a)</b> Un gimnasio tiene 25 juveniles, 75 adultos y 50 seniors. Se quiere una muestra de 30 personas mediante muestreo estratificado con afijación proporcional. ¿Cuál será su composición?<br><b>b)</b> Dada la población $\\{9,11,13,18,20\\}$, calcule la varianza de la distribución de las medias muestrales de tamaño 2 obtenidas mediante m.a.s.",
+"a": [
+{
+"l": "a",
+"c": [
+"Total: $N=25+75+50=150$. Fracción de muestreo: $\\dfrac{30}{150}=0{,}2$ (se elige el 20 % de cada estrato). $$\\text{Juveniles: } 25\\cdot 0{,}2=5 \\qquad \\text{Adultos: } 75\\cdot 0{,}2=15 \\qquad \\text{Seniors: } 50\\cdot0{,}2=10$$ <span class=\"res\">Muestra: 5 juveniles, 15 adultos y 10 seniors.</span>"
+]
+},
+{
+"l": "b",
+"c": [
+"Parámetros de la población ($N=5$): $$\\mu=\\frac{9+11+13+18+20}{5}=\\frac{71}{5}=14{,}2$$ $$\\sigma^2=\\frac{81+121+169+324+400}{5}-14{,}2^2=\\frac{1095}{5}-201{,}64=17{,}36$$ $$\\sigma^2_{\\xb}=\\frac{\\sigma^2}{n}=\\frac{17{,}36}{2}=\\boxed{\\color{#15803d}8{,}68}$$"
+]
+}
+]
+},
+{
+"n": "2",
+"y": "2025",
+"b": "Muestreo",
+"e": "<b>a)</b> Dada la población $\\{-4,-2,1,4,6\\}$, calcule la varianza de la distribución de las medias muestrales de tamaño 2 obtenidas mediante m.a.s.<br><b>b)</b> Una empresa tiene 10.000 empleados: 1.000 de nivel ejecutivo (30 % mujeres), 3.000 de nivel medio (55 % hombres) y el resto de nivel operativo (55 % mujeres). Se quiere una muestra estratificada de 2.000 empleados manteniendo la proporción de cada nivel y la de género dentro de cada nivel. ¿Cuántos empleados en cada nivel y cuántos hombres y mujeres?",
+"a": [
+{
+"l": "a",
+"c": [
+"$$\\mu=\\frac{-4-2+1+4+6}{5}=\\frac{5}{5}=1 \\qquad \\sigma^2=\\frac{16+4+1+16+36}{5}-1^2=\\frac{73}{5}-1=13{,}6$$ $$\\sigma^2_{\\xb}=\\frac{13{,}6}{2}=\\boxed{\\color{#15803d}6{,}8}$$"
+]
+},
+{
+"l": "b",
+"c": [
+"Nivel operativo: $10000-1000-3000=6000$ empleados. Fracción de muestreo: $\\dfrac{2000}{10000}=0{,}2$.",
+"<table class=\"t\"><tr><th>Nivel</th><th>Muestra ($\\times 0{,}2$)</th><th>Mujeres</th><th>Hombres</th></tr><tr><td>Ejecutivo (1.000)</td><td>200</td><td>$0{,}30\\cdot200=60$</td><td>$140$</td></tr><tr><td>Medio (3.000)</td><td>600</td><td>$0{,}45\\cdot600=270$</td><td>$0{,}55\\cdot600=330$</td></tr><tr><td>Operativo (6.000)</td><td>1.200</td><td>$0{,}55\\cdot1200=660$</td><td>$540$</td></tr><tr><td>Total</td><td>2.000</td><td>990</td><td>1.010</td></tr></table>  <span class=\"res\">Ejecutivo: 200 (60 M, 140 H)</span> <span class=\"res\">Medio: 600 (270 M, 330 H)</span> <span class=\"res\">Operativo: 1.200 (660 M, 540 H)</span>"
+]
+}
+]
+},
+{
+"n": "3",
+"y": "2026",
+"b": "Muestreo",
+"e": "<b>a)</b> Dada la población $\\{-5,-2,13,18,20\\}$, se consideran todas las muestras de tamaño 3 obtenidas mediante m.a.s. Calcule la media y la varianza de la variable media muestral.<br><b>b)</b> Se sabe que $P(A)=0{,}75$, $P(B^c)=0{,}8$ y $P(A/B)=0{,}6$. Calcule $P(A\\cap B)$, $P(B-A)$, $P(A\\cup B)$ y $P(A^c-B)$.",
+"a": [
+{
+"l": "a",
+"c": [
+"$$\\mu=\\frac{-5-2+13+18+20}{5}=\\frac{44}{5}=8{,}8$$ $$\\sigma^2=\\frac{25+4+169+324+400}{5}-8{,}8^2=\\frac{922}{5}-77{,}44=106{,}96$$ $$\\mu_{\\xb}=\\mu=\\boxed{\\color{#15803d}8{,}8}\\qquad\\qquad \\sigma^2_{\\xb}=\\frac{\\sigma^2}{3}=\\frac{106{,}96}{3}=\\boxed{\\color{#15803d}35{,}65}$$"
+]
+},
+{
+"l": "b",
+"c": [
+"(Repaso del Tema 3.) $P(B)=1-0{,}8=0{,}2$. $$\\begin{aligned}P(A\\cap B)&=P(B)\\cdot P(A/B)=0{,}2\\cdot0{,}6=\\boxed{\\color{#15803d}0{,}12}\\\\ P(B-A)&=P(B)-P(A\\cap B)=0{,}2-0{,}12=\\boxed{\\color{#15803d}0{,}08}\\\\ P(A\\cup B)&=P(A)+P(B)-P(A\\cap B)=0{,}75+0{,}2-0{,}12=\\boxed{\\color{#15803d}0{,}83}\\\\ P(A^c-B)&=P(A^c\\cap B^c)=P\\big((A\\cup B)^c\\big)=1-0{,}83=\\boxed{\\color{#15803d}0{,}17}\\end{aligned}$$"
+]
+}
+]
+},
+{
+"n": "4",
+"y": "2024",
+"b": "Muestreo",
+"e": "<b>a)</b> Se realizan dos muestreos estratificados con afijación proporcional en una población con estratos $E_1,E_2,E_3,E_4$. En la 1.ª muestra se eligen 25 individuos de $E_1$ y 30 de $E_2$. En la 2.ª, 80 de $E_3$ y 100 de $E_4$. Sabiendo que $E_1$ tiene 500 individuos y $E_3$ tiene 400, determine el tamaño de cada estrato y el de las muestras en cada estrato.<br><b>b)</b> Dada la población $\\{-3,-1,2,5,7\\}$, calcule la media y la varianza de la distribución de las medias muestrales de tamaño 2 (m.a.s.).",
+"a": [
+{
+"l": "a",
+"c": [
+"<b class=\"pt\">Primera muestra</b>  En $E_1$: $\\dfrac{25}{500}=\\dfrac{1}{20}$  (se toma 1 de cada 20). Como es proporcional, en $E_2$: $\\dfrac{30}{N_2}=\\dfrac1{20}\\Rightarrow N_2=600$.",
+"<b class=\"pt\">Segunda muestra</b>  En $E_3$: $\\dfrac{80}{400}=\\dfrac15$. En $E_4$: $\\dfrac{100}{N_4}=\\dfrac15\\Rightarrow N_4=500$.",
+"Población: $N_1=500,\\ N_2=600,\\ N_3=400,\\ N_4=500$  ($N=2000$).",
+"<table class=\"t\"><tr><th></th><th>$E_1$</th><th>$E_2$</th><th>$E_3$</th><th>$E_4$</th><th>Total</th></tr><tr><td>Población</td><td>500</td><td>600</td><td>400</td><td>500</td><td>2000</td></tr><tr><td>1.ª muestra ($\\div 20$)</td><td>25</td><td>30</td><td>20</td><td>25</td><td>100</td></tr><tr><td>2.ª muestra ($\\div 5$)</td><td>100</td><td>120</td><td>80</td><td>100</td><td>400</td></tr></table>"
+]
+},
+{
+"l": "b",
+"c": [
+"$$\\mu=\\frac{-3-1+2+5+7}{5}=2\\qquad \\sigma^2=\\frac{9+1+4+25+49}{5}-2^2=17{,}6-4=13{,}6$$ $$\\mu_{\\xb}=\\boxed{\\color{#15803d}2}\\qquad \\sigma^2_{\\xb}=\\frac{13{,}6}{2}=\\boxed{\\color{#15803d}6{,}8}$$"
+]
+}
+]
+},
+{
+"n": "5",
+"y": "2022",
+"b": "Muestreo",
+"e": "<b>a)</b> Una población tiene cuatro estratos de 60.000, 20.000, 24.000 y 16.000 personas. Con afijación proporcional se seleccionan 144 personas del tercer estrato. Determine el tamaño total de la muestra y su composición.<br><b>b)</b> Dada la población $\\{1,4,7\\}$, establezca todas las muestras de tamaño 2 (m.a.s.) y determine la media y la desviación típica de las medias muestrales.",
+"a": [
+{
+"l": "a",
+"c": [
+"Fracción de muestreo: $\\dfrac{144}{24000}=0{,}006$. Población total: $N=120000$. $$n=120000\\cdot0{,}006=720 \\qquad \\begin{array}{l} E_1: 60000\\cdot0{,}006=360 \\quad E_2: 20000\\cdot0{,}006=120\\\\ E_3: 144 \\quad E_4: 16000\\cdot0{,}006=96 \\end{array}$$ <span class=\"res\">Muestra de 720 personas: 360, 120, 144 y 96.</span>"
+]
+},
+{
+"l": "b",
+"c": [
+"Hay $3^2=9$ muestras (con reemplazamiento):",
+"<table class=\"t\"><tr><th>Muestra</th><th>{1,1}</th><th>{1,4}</th><th>{1,7}</th><th>{4,1}</th><th>{4,4}</th><th>{4,7}</th><th>{7,1}</th><th>{7,4}</th><th>{7,7}</th></tr><tr><td>$\\xb$</td><td>1</td><td>2,5</td><td>4</td><td>2,5</td><td>4</td><td>5,5</td><td>4</td><td>5,5</td><td>7</td></tr></table>  $$\\mu_{\\xb}=\\frac{1+2{,}5+4+2{,}5+4+5{,}5+4+5{,}5+7}{9}=\\frac{36}{9}=\\boxed{\\color{#15803d}4}$$ $$\\sigma^2_{\\xb}=\\frac{1+2\\cdot6{,}25+3\\cdot16+2\\cdot30{,}25+49}{9}-4^2=\\frac{171}{9}-16=3 \\qquad \\sigma_{\\xb}=\\sqrt3\\approx\\boxed{\\color{#15803d}1{,}732}$$ Comprobación: $\\mu=4$, $\\sigma^2=\\frac{1+16+49}{3}-16=6$, $\\ \\sigma^2_{\\xb}=\\frac62=3$. ✓"
+]
+}
+]
+},
+{
+"n": "6",
+"y": "2021",
+"b": "Muestreo",
+"e": "<b>a)</b> En una Escuela Politécnica hay 60 estudiantes de Eléctrica, 40 de Informática, 30 de Civil, 50 de Mecánica y 20 de Aeronáutica. Se quiere encuestar al 20 %, de forma proporcional al número de matriculados de cada titulación. ¿Qué tipo de muestreo se emplea? ¿Cuántos alumnos en la muestra y cuántos de cada titulación?<br><b>b)</b> Dada la población $\\{a,10,12,11,18\\}$, ¿cuánto vale $a$ si la media de las medias muestrales de tamaño 3 (m.a.s.) es 13,2?",
+"a": [
+{
+"l": "a",
+"c": [
+"Muestreo <b>aleatorio estratificado con afijación proporcional</b> (estratos = titulaciones). $N=60+40+30+50+20=200 \\Rightarrow n=0{,}2\\cdot200=40$. $$\\text{Eléctrica } 12,\\quad \\text{Informática } 8,\\quad \\text{Civil } 6,\\quad \\text{Mecánica } 10,\\quad \\text{Aeronáutica } 4.$$"
+]
+},
+{
+"l": "b",
+"c": [
+"La media de las medias muestrales coincide con la media poblacional: $\\mu_{\\xb}=\\mu$. $$\\frac{a+10+12+11+18}{5}=13{,}2\\ \\Rightarrow\\ a+51=66\\ \\Rightarrow\\ \\boxed{\\color{#15803d}a=15}$$"
+]
+}
+]
+},
+{
+"n": "7",
+"y": "2024",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "<b>a)</b> De 4000 melones, 1420 son de la variedad $A$, 980 de la $B$, 720 de la $C$ y el resto de la $D$. ¿Composición de una muestra de 200 con muestreo estratificado proporcional?<br><b>b)</b> El peso de las sandías sigue $N(3{,}85;\\ 1{,}32)$ kg. Se elige una muestra de 121 sandías. Indique la distribución de la media muestral y calcule la probabilidad de que el peso medio esté entre 3,6 y 4 kg.",
+"a": [
+{
+"l": "a",
+"c": [
+"$D=4000-1420-980-720=880$. Fracción: $\\dfrac{200}{4000}=0{,}05$. $$A: 1420\\cdot0{,}05=71\\quad B: 49\\quad C: 36\\quad D: 44 \\qquad(71+49+36+44=200)$$"
+]
+},
+{
+"l": "b",
+"c": [
+"$\\sigma_{\\xb}=\\dfrac{1{,}32}{\\sqrt{121}}=\\dfrac{1{,}32}{11}=0{,}12$  $\\Rightarrow$  <span class=\"res\">$\\Xb\\sim N(3{,}85;\\ 0{,}12)$</span> $$\\begin{aligned}P(3{,}6\\le\\Xb\\le4)&=P\\!\\left(\\frac{3{,}6-3{,}85}{0{,}12}\\le Z\\le\\frac{4-3{,}85}{0{,}12}\\right)=P(-2{,}08\\le Z\\le1{,}25)\\\\ &=P(Z\\le1{,}25)-\\big[1-P(Z\\le2{,}08)\\big]=0{,}8944-(1-0{,}9812)=\\boxed{\\color{#15803d}0{,}8756}\\end{aligned}$$"
+]
+}
+]
+},
+{
+"n": "8",
+"y": "2023",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "<b>a)</b> Una población tiene estratos de 250, 300, 400 y 350 individuos. Con afijación proporcional se han elegido 20 del primero. Determine el tamaño de la población, de la muestra y de los otros estratos.<br><b>b)</b> La calificación media fue 6,4 con desviación típica 0,7. Se eligen 49 estudiantes. Indique la distribución de la media muestral y calcule la probabilidad de que esté entre 6,3 y 6,8.",
+"a": [
+{
+"l": "a",
+"c": [
+"$N=250+300+400+350=1300$. Fracción: $\\dfrac{20}{250}=0{,}08$. Muestra: $n=1300\\cdot0{,}08=104$. $$E_2: 300\\cdot0{,}08=24\\qquad E_3: 400\\cdot0{,}08=32 \\qquad E_4: 350\\cdot0{,}08=28$$"
+]
+},
+{
+"l": "b",
+"c": [
+"Como $n=49\\ge30$: $\\sigma_{\\xb}=\\dfrac{0{,}7}{7}=0{,}1$  $\\Rightarrow$  <span class=\"res\">$\\Xb\\sim N(6{,}4;\\ 0{,}1)$</span> $$P(6{,}3\\le\\Xb\\le6{,}8)=P(-1\\le Z\\le4)=P(Z\\le4)-\\big[1-P(Z\\le1)\\big]\\approx1-(1-0{,}8413)=\\boxed{\\color{#15803d}0{,}8413}$$"
+]
+}
+]
+},
+{
+"n": "9",
+"y": "2024",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "La altura de unas plantas de maíz sigue $N(145,\\ 22)$ cm. <br><b>a)</b> ¿Qué porcentaje mide entre 135 y 155 cm? <br><b>b)</b> ¿Qué altura mínima hay que tener para estar entre el 50 % más alto? <br><b>c)</b> Con una muestra de 16 plantas, probabilidad de que la altura media esté entre 140 y 151 cm.",
+"a": [
+{
+"l": "a",
+"c": [
+"$P(135\\le X\\le155)=P\\!\\left(\\dfrac{-10}{22}\\le Z\\le\\dfrac{10}{22}\\right)=P(-0{,}45\\le Z\\le0{,}45)=2\\cdot0{,}6736-1=0{,}3472$ &emsp;<span class=\"res\">34,72 %</span>"
+]
+},
+{
+"l": "b",
+"c": [
+"Buscamos $k$ con $P(X\\ge k)=0{,}5$. La Normal es simétrica respecto a la media, así que $k=\\mu$: <span class=\"res\">145 cm</span>."
+]
+},
+{
+"l": "c",
+"c": [
+"$\\sigma_{\\xb}=\\dfrac{22}{\\sqrt{16}}=5{,}5 \\Rightarrow \\Xb\\sim N(145;\\ 5{,}5)$. $$\\begin{aligned}P(140\\le\\Xb\\le151)&=P\\!\\left(\\frac{-5}{5{,}5}\\le Z\\le\\frac{6}{5{,}5}\\right)=P(-0{,}91\\le Z\\le1{,}09)\\\\ &=0{,}8621-(1-0{,}8186)=\\boxed{\\color{#15803d}0{,}6807}\\end{aligned}$$"
+]
+}
+]
+},
+{
+"n": "10",
+"y": "2023",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "El tiempo de adaptación a unas gafas progresivas sigue $N(12{,}5;\\ 2{,}5)$ días. <br><b>a)</b> Con muestras de 16 individuos, ¿qué distribución sigue la media muestral? ¿Probabilidad de que supere los 12 días? <br><b>b)</b> Con muestras de 25, ¿probabilidad de que la media muestral diste de 12 días a lo sumo 1 día?",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\sigma_{\\xb}=\\dfrac{2{,}5}{4}=0{,}625$  $\\Rightarrow$  <span class=\"res\">$\\Xb\\sim N(12{,}5;\\ 0{,}625)$</span> $$P(\\Xb>12)=P\\!\\left(Z>\\frac{12-12{,}5}{0{,}625}\\right)=P(Z>-0{,}8)=P(Z\\le0{,}8)=\\boxed{\\color{#15803d}0{,}7881}$$"
+]
+},
+{
+"l": "b",
+"c": [
+"$\\sigma_{\\xb}=\\dfrac{2{,}5}{5}=0{,}5$. «Distar de 12 a lo sumo 1» significa $|\\Xb-12|\\le1$, es decir, $11\\le\\Xb\\le13$: $$\\begin{aligned}P(11\\le\\Xb\\le13)&=P\\!\\left(\\frac{11-12{,}5}{0{,}5}\\le Z\\le\\frac{13-12{,}5}{0{,}5}\\right)=P(-3\\le Z\\le1)\\\\ &=0{,}8413-(1-0{,}9987)=\\boxed{\\color{#15803d}0{,}8400}\\end{aligned}$$"
+]
+}
+]
+},
+{
+"n": "11",
+"y": "2025",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "Los desajustes horarios de los trenes AVE (minutos) siguen $N(0;\\ 2{,}2)$. <br><b>a)</b> Porcentaje de trenes con un desajuste máximo de 1 minuto. <br><b>b)</b> En 15 trenes los desajustes fueron: $0;\\ 1{,}3;\\ -2{,}1;\\ -1{,}5;\\ 2;\\ 0{,}8;\\ 5;\\ 2{,}1;\\ -3;\\ 1{,}8;\\ 3{,}1;\\ 4;\\ -0{,}7;\\ 1{,}6;\\ -5{,}4$. Calcule un IC al 96 % para la media y el error máximo. ¿Puede afirmarse que el retraso medio es de 2 minutos? Con un 98 %, ¿cuántos trenes como mínimo para que el error sea como máximo 1,1 minutos?",
+"a": [
+{
+"l": "a",
+"c": [
+"$P(-1\\le X\\le1)=P(-0{,}45\\le Z\\le0{,}45)=2\\cdot0{,}6736-1=0{,}3472$ &emsp;<span class=\"res\">34,72 %</span>"
+]
+},
+{
+"l": "b",
+"c": [
+"<b class=\"pt\">1. Media muestral</b>  $\\xb=\\dfrac{9}{15}=0{,}6$ min.",
+"<b class=\"pt\">2. Valor crítico</b>  $1-\\alpha=0{,}96\\Rightarrow P(Z\\le\\za)=0{,}98\\Rightarrow\\za=2{,}05$.",
+"<b class=\"pt\">3. Error máximo</b>  $E=2{,}05\\cdot\\dfrac{2{,}2}{\\sqrt{15}}=\\boxed{\\color{#15803d}1{,}1645\\text{ min}}$",
+"<b class=\"pt\">4. Intervalo</b>  $IC=(0{,}6-1{,}1645\\ ;\\ 0{,}6+1{,}1645)=\\boxed{\\color{#15803d}(-0{,}5645\\ ;\\ 1{,}7645)}$",
+"Como $2\\notin(-0{,}5645\\ ;\\ 1{,}7645)$, con un 96 % de confianza <b>no</b> puede afirmarse que el retraso medio sea de 2 minutos.",
+"<b class=\"pt\">5. Tamaño muestral</b>  $1-\\alpha=0{,}98\\Rightarrow\\za=2{,}33$: $$n\\ge\\left(\\frac{2{,}33\\cdot2{,}2}{1{,}1}\\right)^2=4{,}66^2=21{,}72\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{al menos 22 trenes}}$$"
+]
+}
+]
+},
+{
+"n": "12",
+"y": "2025",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "Peso (kg) de 13 mochilas: $4{,}5;\\ 5{,}3;\\ 4{,}9;\\ 5{,}2;\\ 5{,}5;\\ 5{,}5;\\ 5{,}7;\\ 4{,}8;\\ 5{,}6;\\ 4{,}7;\\ 4{,}2;\\ 5{,}8;\\ 4{,}6$. El peso sigue una Normal de desviación típica 0,9 kg. <br><b>a)</b> IC al 98,5 % para el peso medio. <br><b>b)</b> Mismo nivel: tamaño mínimo para que el error sea inferior al 10 %. <br><b>c)</b> Si $\\mu=4{,}9$ kg y $n=36$, ¿distribución de la media? ¿Probabilidad de que no supere 5,2 kg?",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\xb=\\dfrac{66{,}3}{13}=5{,}1$ kg.  $1-\\alpha=0{,}985\\Rightarrow P(Z\\le\\za)=0{,}9925\\Rightarrow\\za=2{,}43$. $$E=2{,}43\\cdot\\frac{0{,}9}{\\sqrt{13}}=0{,}6066 \\qquad IC=(5{,}1-0{,}6066\\ ;\\ 5{,}1+0{,}6066)=\\boxed{\\color{#15803d}(4{,}4934\\ ;\\ 5{,}7066)}$$"
+]
+},
+{
+"l": "b",
+"c": [
+"Interpretamos «error inferior al 10 %» como $E<0{,}1$ kg (el 10 % de un kilo): $$n>\\left(\\frac{2{,}43\\cdot0{,}9}{0{,}1}\\right)^2=21{,}87^2=478{,}30\\ \\Rightarrow\\ \\boxed{\\color{#15803d}n=479\\text{ mochilas}}$$"
+]
+},
+{
+"l": "c",
+"c": [
+"$\\sigma_{\\xb}=\\dfrac{0{,}9}{6}=0{,}15\\Rightarrow$ <span class=\"res\">$\\Xb\\sim N(4{,}9;\\ 0{,}15)$</span> $$P(\\Xb\\le5{,}2)=P\\!\\left(Z\\le\\frac{5{,}2-4{,}9}{0{,}15}\\right)=P(Z\\le2)=\\boxed{\\color{#15803d}0{,}9772}$$"
+]
+}
+]
+},
+{
+"n": "13",
+"y": "2026",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "En 16 gasolineras el precio medio del gasoil es 1,458 €. El precio sigue una Normal de desviación típica 0,08 €. <br><b>a)</b> IC al 97,5 % para el precio medio y error máximo. <br><b>b)</b> Si $\\mu=1{,}44$ € y se toman muestras de 7 gasolineras, ¿qué distribución sigue la media muestral? ¿Probabilidad de que esté entre 1,383 € y 1,4523 €?",
+"a": [
+{
+"l": "a",
+"c": [
+"$1-\\alpha=0{,}975\\Rightarrow P(Z\\le\\za)=0{,}9875\\Rightarrow\\za=2{,}24$. $$E=2{,}24\\cdot\\frac{0{,}08}{\\sqrt{16}}=2{,}24\\cdot0{,}02=\\boxed{\\color{#15803d}0{,}0448\\text{\\ €}}\\qquad IC=\\boxed{\\color{#15803d}(1{,}4132\\ ;\\ 1{,}5028)}$$"
+]
+},
+{
+"l": "b",
+"c": [
+"La población es Normal, así que aunque $n=7<30$ la media muestral es Normal: $\\sigma_{\\xb}=\\dfrac{0{,}08}{\\sqrt7}=0{,}0302\\Rightarrow$ <span class=\"res\">$\\Xb\\sim N(1{,}44;\\ 0{,}0302)$</span> $$\\begin{aligned}P(1{,}383\\le\\Xb\\le1{,}4523)&=P\\!\\left(\\frac{1{,}383-1{,}44}{0{,}0302}\\le Z\\le\\frac{1{,}4523-1{,}44}{0{,}0302}\\right)=P(-1{,}89\\le Z\\le0{,}41)\\\\ &=0{,}6591-(1-0{,}9706)=\\boxed{\\color{#15803d}0{,}6297}\\end{aligned}$$"
+]
+}
+]
+},
+{
+"n": "14",
+"y": "2026",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "La distancia por viaje de unos camiones sigue una Normal de varianza 225 km$^2$. En 49 viajes la media es 325 km. <br><b>a)</b> IC al 97 % para la distancia media. <br><b>b)</b> ¿Puede considerarse que la media es 310 km por viaje? <br><b>c)</b> ¿Cuántos viajes como mínimo para un IC al 99 % con amplitud inferior a 4 km?",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\sigma=\\sqrt{225}=15$ km. $\\ 1-\\alpha=0{,}97\\Rightarrow\\za=2{,}17$. $$E=2{,}17\\cdot\\frac{15}{7}=4{,}65\\qquad IC=(325-4{,}65\\ ;\\ 325+4{,}65)=\\boxed{\\color{#15803d}(320{,}35\\ ;\\ 329{,}65)}$$"
+]
+},
+{
+"l": "b",
+"c": [
+"$310\\notin(320{,}35\\ ;\\ 329{,}65)$: con un 97 % de confianza <b>no</b> puede considerarse que la media sea 310 km."
+]
+},
+{
+"l": "c",
+"c": [
+"Amplitud $<4\\Rightarrow E<2$. Con $1-\\alpha=0{,}99$, $\\za=2{,}58$: $$n>\\left(\\frac{2{,}58\\cdot15}{2}\\right)^2=19{,}35^2=374{,}42\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{al menos 375 viajes}}$$"
+]
+}
+]
+},
+{
+"n": "15",
+"y": "2021",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "$X$ sigue una Normal de media desconocida y desviación típica 4. <br><b>a)</b> Desviación típica de las medias de muestras de tamaño 12. <br><b>b)</b> Muestra: $11{,}8;\\ 10;\\ 9{,}8;\\ 12;\\ 9{,}7;\\ 10{,}8;\\ 9{,}6;\\ 11{,}3;\\ 10{,}4;\\ 12{,}2;\\ 9{,}1;\\ 10{,}5$. IC al 97 % para la media. <br><b>c)</b> Tamaño mínimo para que, al mismo nivel, el error sea menor que 1,2.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\sigma_{\\xb}=\\dfrac{4}{\\sqrt{12}}=\\boxed{\\color{#15803d}1{,}1547}$"
+]
+},
+{
+"l": "b",
+"c": [
+"$\\xb=\\dfrac{127{,}2}{12}=10{,}6$.  $\\za=2{,}17$. $$E=2{,}17\\cdot\\frac4{\\sqrt{12}}=2{,}5057\\qquad IC=\\boxed{\\color{#15803d}(8{,}0943\\ ;\\ 13{,}1057)}$$"
+]
+},
+{
+"l": "c",
+"c": [
+"$n>\\left(\\dfrac{2{,}17\\cdot4}{1{,}2}\\right)^2=7{,}2333^2=52{,}32\\ \\Rightarrow\\ \\boxed{\\color{#15803d}n=53}$"
+]
+}
+]
+},
+{
+"n": "16",
+"y": "2024",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "Tiempos (min) de 10 repeticiones: $2{,}71;\\ 3{,}84;\\ 3{,}26;\\ 2{,}28;\\ 2{,}86;\\ 3{,}08;\\ 3{,}07;\\ 2{,}46;\\ 2{,}54;\\ 2{,}58$. El tiempo sigue una Normal con $\\sigma=0{,}36$ min. <br><b>a)</b> IC al 93,5 % para el tiempo medio. <br><b>b)</b> Repeticiones mínimas para un error inferior a 0,05 min con el mismo nivel.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\xb=\\dfrac{28{,}68}{10}=2{,}868$ min.  $1-\\alpha=0{,}935\\Rightarrow P(Z\\le\\za)=0{,}9675\\Rightarrow\\za=1{,}85$. $$E=1{,}85\\cdot\\frac{0{,}36}{\\sqrt{10}}=0{,}2106\\qquad IC=\\boxed{\\color{#15803d}(2{,}6574\\ ;\\ 3{,}0786)}$$"
+]
+},
+{
+"l": "b",
+"c": [
+"$n>\\left(\\dfrac{1{,}85\\cdot0{,}36}{0{,}05}\\right)^2=13{,}32^2=177{,}42\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{178 repeticiones}}$"
+]
+}
+]
+},
+{
+"n": "17",
+"y": "2024",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "El tiempo de efecto de un antipirético sigue una Normal con $\\sigma=5$ min. En 10 pacientes: $20,25,30,35,35,20,20,25,30,30$. <br><b>a)</b> IC al 98 % para el tiempo medio. ¿Puede admitirse que el tiempo medio es superior a 35 min? <br><b>b)</b> Si el tiempo sigue $N(27{,}2;\\ 5)$, probabilidad de que a un paciente no le haya hecho efecto hasta pasados 20 minutos.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\xb=\\dfrac{270}{10}=27$ min. $\\ 1-\\alpha=0{,}98\\Rightarrow\\za=2{,}33$. $$E=2{,}33\\cdot\\frac{5}{\\sqrt{10}}=3{,}6841\\qquad IC=\\boxed{\\color{#15803d}(23{,}3159\\ ;\\ 30{,}6841)}$$ Todo el intervalo queda por debajo de 35 minutos: <b>no</b> puede admitirse que el tiempo medio supere los 35 min."
+]
+},
+{
+"l": "b",
+"c": [
+"Ahora es <b>un solo paciente</b> (variable $X$, no $\\Xb$): $$P(X>20)=P\\!\\left(Z>\\frac{20-27{,}2}{5}\\right)=P(Z>-1{,}44)=P(Z\\le1{,}44)=\\boxed{\\color{#15803d}0{,}9251}$$"
+]
+}
+]
+},
+{
+"n": "18",
+"y": "2025",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "El tiempo de adaptación a la guardería sigue $N(10{,}5;\\ 1{,}5)$ días. <br><b>a)</b> Con muestras de 25 menores, ¿distribución de la media? ¿Probabilidad de que supere los 10 días? <br><b>b)</b> ¿Qué porcentaje de muestras de tamaño 25 da una media entre 8 y 11 días?",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\sigma_{\\xb}=\\dfrac{1{,}5}{5}=0{,}3\\Rightarrow$ <span class=\"res\">$\\Xb\\sim N(10{,}5;\\ 0{,}3)$</span> $$P(\\Xb>10)=P(Z>-1{,}67)=P(Z\\le1{,}67)=\\boxed{\\color{#15803d}0{,}9525}$$"
+]
+},
+{
+"l": "b",
+"c": [
+"$$P(8\\le\\Xb\\le11)=P(-8{,}33\\le Z\\le1{,}67)\\approx0{,}9525-0=0{,}9525\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{95,25\\ \\%}}$$"
+]
+}
+]
+},
+{
+"n": "19",
+"y": "2024",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "<b>a)</b> El tiempo para fabricar una mesa sigue $N(60,\\ 30)$ min. Con 100 mesas, probabilidad de que el tiempo medio supere 54 min. <br><b>b)</b> El tiempo para una puerta sigue una Normal con $\\sigma=20$ min. Con 25 puertas la media es 40 min. IC al 97 % y error máximo.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\sigma_{\\xb}=\\dfrac{30}{10}=3\\Rightarrow\\Xb\\sim N(60;\\ 3)$. $$P(\\Xb>54)=P(Z>-2)=P(Z\\le2)=\\boxed{\\color{#15803d}0{,}9772}$$"
+]
+},
+{
+"l": "b",
+"c": [
+"$\\za=2{,}17$. &emsp; $E=2{,}17\\cdot\\dfrac{20}{5}=\\boxed{\\color{#15803d}8{,}68\\text{ min}}$ &emsp;&emsp; $IC=(40-8{,}68\\ ;\\ 40+8{,}68)=\\boxed{\\color{#15803d}(31{,}32\\ ;\\ 48{,}68)}$"
+]
+}
+]
+},
+{
+"n": "20",
+"y": "2025",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "El tiempo para conseguir cita sigue una Normal con $\\sigma=4{,}2$ días. <br><b>a)</b> Con 30 usuarios la media es 11,3 días. IC al 97 %. <br><b>b)</b> La gerencia dice que la media es 9,8 días. ¿Es posible según el intervalo? <br><b>c)</b> ¿Cuántos usuarios como mínimo para que, al 95 %, el error máximo sea 0,6 días?",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\za=2{,}17$. &emsp; $E=2{,}17\\cdot\\dfrac{4{,}2}{\\sqrt{30}}=1{,}6640$ &emsp;&emsp; $IC=\\boxed{\\color{#15803d}(9{,}636\\ ;\\ 12{,}964)}$"
+]
+},
+{
+"l": "b",
+"c": [
+"$9{,}8\\in(9{,}636\\ ;\\ 12{,}964)$: con un 97 % de confianza <b>sí</b> puede asumirse como posible."
+]
+},
+{
+"l": "c",
+"c": [
+"$\\za=1{,}96$: &emsp; $n\\ge\\left(\\dfrac{1{,}96\\cdot4{,}2}{0{,}6}\\right)^2=13{,}72^2=188{,}24\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{189 usuarios}}$"
+]
+}
+]
+},
+{
+"n": "21",
+"y": "2025",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "El tiempo de estudio semanal sigue una Normal con $\\sigma=5$ h. Con 81 estudiantes, el IC al 97 % es $(10{,}794\\ ;\\ 13{,}206)$. <br><b>a)</b> Media muestral. <br><b>b)</b> Si aumenta $n$ (mismo nivel), ¿la amplitud aumenta o disminuye? <br><b>c)</b> Para reducir la amplitud con el mismo $n$, ¿subir o bajar el nivel de confianza? <br><b>d)</b> Si $\\mu=10{,}2$ h y $\\xb=12$ h, tamaño máximo de la muestra para que el IC al 97 % contenga a $\\mu$.",
+"a": [
+{
+"l": "a",
+"c": [
+"La media muestral es el centro del intervalo: $\\xb=\\dfrac{10{,}794+13{,}206}{2}=\\boxed{\\color{#15803d}\\text{12 horas}}$"
+]
+},
+{
+"l": "b",
+"c": [
+"$E=\\za\\cdot\\dfrac{\\sigma}{\\sqrt n}$: $n$ está en el denominador, así que al aumentar $n$ el error y la amplitud ($2E$) <b>disminuyen</b>."
+]
+},
+{
+"l": "c",
+"c": [
+"Con $n$ fijo, $E$ solo depende de $\\za$. Para reducir la amplitud hay que reducir $\\za$, es decir, <b>disminuir el nivel de confianza</b>."
+]
+},
+{
+"l": "d",
+"c": [
+"El intervalo $(12-E\\ ;\\ 12+E)$ contiene a 10,2 si $E\\ge12-10{,}2=1{,}8$: $$2{,}17\\cdot\\frac{5}{\\sqrt n}\\ge1{,}8\\ \\Rightarrow\\ \\sqrt n\\le\\frac{10{,}85}{1{,}8}=6{,}0278\\ \\Rightarrow\\ n\\le36{,}33\\ \\Rightarrow\\ \\boxed{\\color{#15803d}n_{\\max}=36}$$"
+]
+}
+]
+},
+{
+"n": "22",
+"y": "2025",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "El peso de unas latas sigue una Normal con $\\sigma=1$ g. Una muestra de 30 latas pesa en total 2404,5 g. <br><b>a)</b> IC al 99 % para el peso medio. <br><b>b)</b> Tamaño mínimo para que el error sea menor que 0,3 g. <br><b>c)</b> Efecto sobre el error de aumentar $n$ y de aumentar el nivel de confianza.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\xb=\\dfrac{2404{,}5}{30}=80{,}15$ g.  $\\za=2{,}58$. $$E=2{,}58\\cdot\\frac{1}{\\sqrt{30}}=0{,}4710\\qquad IC=\\boxed{\\color{#15803d}(79{,}679\\ ;\\ 80{,}621)}$$"
+]
+},
+{
+"l": "b",
+"c": [
+"$n>\\left(\\dfrac{2{,}58\\cdot1}{0{,}3}\\right)^2=8{,}6^2=73{,}96\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{74 latas}}$"
+]
+},
+{
+"l": "c",
+"c": [
+"En $E=\\za\\dfrac{\\sigma}{\\sqrt n}$: si <b>aumenta $n$</b>, el denominador crece y el <b>error disminuye</b>. Si <b>aumenta el nivel de confianza</b>, $\\za$ es mayor y el <b>error aumenta</b>."
+]
+}
+]
+},
+{
+"n": "23",
+"y": "2024",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "La cuota mensual de las hipotecas sigue una Normal con $\\sigma=140$ €. <br><b>a)</b> El IC al 95 % es $(517{,}65\\ ;\\ 551{,}95)$. Media muestral y tamaño de la muestra. <br><b>b)</b> Con 78 hipotecas y al 97 %, error máximo. <br><b>c)</b> En otra ciudad la cuota sigue $N(540,\\ 150)$. Probabilidad de que una hipoteca esté entre 600 y 700 €.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\xb=\\dfrac{517{,}65+551{,}95}{2}=\\boxed{\\color{#15803d}\\text{534,8\\ €}}$ &emsp;&emsp; $E=\\dfrac{551{,}95-517{,}65}{2}=17{,}15$ $$17{,}15=1{,}96\\cdot\\frac{140}{\\sqrt n}\\Rightarrow\\sqrt n=\\frac{274{,}4}{17{,}15}=16\\Rightarrow\\boxed{\\color{#15803d}n=256}$$"
+]
+},
+{
+"l": "b",
+"c": [
+"$E=2{,}17\\cdot\\dfrac{140}{\\sqrt{78}}=\\boxed{\\color{#15803d}\\text{34,40\\ €}}$"
+]
+},
+{
+"l": "c",
+"c": [
+"Una sola hipoteca: $$P(600\\le X\\le700)=P(0{,}4\\le Z\\le1{,}07)=0{,}8577-0{,}6554=\\boxed{\\color{#15803d}0{,}2023}$$"
+]
+}
+]
+},
+{
+"n": "24",
+"y": "2024",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "Los días de permanencia en un hospital siguen una Normal con $\\sigma=3$ días. <br><b>a)</b> IC al 97 % con una muestra de 100 enfermos de media 8,1 días. <br><b>b)</b> Tamaño mínimo para un error inferior a 1 día al 92 %.",
+"a": [
+{
+"l": "a",
+"c": [
+"$E=2{,}17\\cdot\\dfrac{3}{10}=0{,}651$ &emsp;&emsp; $IC=\\boxed{\\color{#15803d}(7{,}449\\ ;\\ 8{,}751)}$"
+]
+},
+{
+"l": "b",
+"c": [
+"$1-\\alpha=0{,}92\\Rightarrow P(Z\\le\\za)=0{,}96\\Rightarrow\\za=1{,}75$: &emsp; $n>\\left(\\dfrac{1{,}75\\cdot3}{1}\\right)^2=27{,}56\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{28 enfermos}}$"
+]
+}
+]
+},
+{
+"n": "25",
+"y": "2023",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "El gasto en electricidad sigue una Normal con $\\sigma=18{,}25$ €. En 361 viviendas el gasto medio es 97 €. <br><b>a)</b> IC al 93 %. <br><b>b)</b> Tamaño mínimo para que el error, al 91 %, sea un tercio del error del intervalo $(95{,}5\\ ;\\ 98{,}5)$.",
+"a": [
+{
+"l": "a",
+"c": [
+"$1-\\alpha=0{,}93\\Rightarrow P(Z\\le\\za)=0{,}965\\Rightarrow\\za=1{,}81$. $$E=1{,}81\\cdot\\frac{18{,}25}{19}=1{,}7386\\qquad IC=\\boxed{\\color{#15803d}(95{,}2614\\ ;\\ 98{,}7386)}$$"
+]
+},
+{
+"l": "b",
+"c": [
+"Error del intervalo dado: $E=\\dfrac{98{,}5-95{,}5}{2}=1{,}5$. Un tercio: $E'=0{,}5$. Al 91 %: $P(Z\\le\\za)=0{,}955\\Rightarrow\\za=1{,}70$. $$n\\ge\\left(\\frac{1{,}70\\cdot18{,}25}{0{,}5}\\right)^2=62{,}05^2=3850{,}20\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{3851 viviendas}}$$"
+]
+}
+]
+},
+{
+"n": "26",
+"y": "2023",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "La vida útil (meses) de una batería sigue una Normal de varianza 8. En 100 clientes la media es 4 años y 2 meses. <br><b>a)</b> IC al 94 %. <br><b>b)</b> Tamaño mínimo para un error menor que 0,1 meses.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\sigma=\\sqrt8=2{,}8284$ meses;  $\\xb=4\\cdot12+2=50$ meses (¡ojo con las unidades!). $1-\\alpha=0{,}94\\Rightarrow P(Z\\le\\za)=0{,}97\\Rightarrow\\za=1{,}88$. $$E=1{,}88\\cdot\\frac{2{,}8284}{10}=0{,}5317\\qquad IC=\\boxed{\\color{#15803d}(49{,}4683\\ ;\\ 50{,}5317)\\text{ meses}}$$"
+]
+},
+{
+"l": "b",
+"c": [
+"$n>\\left(\\dfrac{1{,}88\\cdot\\sqrt8}{0{,}1}\\right)^2=\\dfrac{1{,}88^2\\cdot8}{0{,}01}=2827{,}52\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{2828 clientes}}$"
+]
+}
+]
+},
+{
+"n": "27",
+"y": "2023",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "El peso de la gamba roja de Garrucha sigue una Normal con $\\sigma=5$ g. <br><b>a)</b> Con 100 gambas la media es 53 g. IC al 97,5 %. <br><b>b)</b> Si $\\mu=53$ g y $n=64$, probabilidad de que la media muestral supere 53,25 g.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\za=2{,}24$. &emsp; $E=2{,}24\\cdot\\dfrac{5}{10}=1{,}12$ &emsp;&emsp; $IC=\\boxed{\\color{#15803d}(51{,}88\\ ;\\ 54{,}12)}$"
+]
+},
+{
+"l": "b",
+"c": [
+"$\\sigma_{\\xb}=\\dfrac58=0{,}625$. &emsp; $P(\\Xb>53{,}25)=P\\!\\left(Z>\\dfrac{0{,}25}{0{,}625}\\right)=P(Z>0{,}4)=1-0{,}6554=\\boxed{\\color{#15803d}0{,}3446}$"
+]
+}
+]
+},
+{
+"n": "28",
+"y": "2023",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "El diámetro de unas piezas sigue una Normal de varianza 9 mm$^2$. <br><b>a)</b> Con 144 piezas el diámetro medio es 81 mm. IC al 98,5 %. <br><b>b)</b> Mismo nivel: tamaño mínimo para una amplitud máxima de 0,9. <br><b>c)</b> Si $\\mu=80{,}4$ mm y $n=64$, ¿distribución de la media? ¿Probabilidad de que esté entre 79,5 y 80,7 mm?",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\sigma=3$, $\\za=2{,}43$. &emsp; $E=2{,}43\\cdot\\dfrac{3}{12}=0{,}6075$ &emsp;&emsp; $IC=\\boxed{\\color{#15803d}(80{,}3925\\ ;\\ 81{,}6075)}$"
+]
+},
+{
+"l": "b",
+"c": [
+"Amplitud $\\le0{,}9\\Rightarrow E\\le0{,}45$: &emsp; $n\\ge\\left(\\dfrac{2{,}43\\cdot3}{0{,}45}\\right)^2=16{,}2^2=262{,}44\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{263 piezas}}$"
+]
+},
+{
+"l": "c",
+"c": [
+"$\\sigma_{\\xb}=\\dfrac38=0{,}375\\Rightarrow$ <span class=\"res\">$\\Xb\\sim N(80{,}4;\\ 0{,}375)$</span> $$P(79{,}5\\le\\Xb\\le80{,}7)=P(-2{,}4\\le Z\\le0{,}8)=0{,}7881-(1-0{,}9918)=\\boxed{\\color{#15803d}0{,}7799}$$"
+]
+}
+]
+},
+{
+"n": "29",
+"y": "2022",
+"b": "Distribución de la media muestral e intervalos para la media",
+"e": "El consumo eléctrico mensual sigue una Normal de varianza 4225 (kWh)$^2$. <br><b>a)</b> En 100 viviendas el consumo total es 26.830 kWh. IC al 92 %. <br><b>b)</b> Tamaño mínimo para un error máximo de 5 kWh al 98 %. <br><b>c)</b> Tras una campaña, el IC es $(224{,}08\\ ;\\ 255{,}92)$. Media de esa muestra.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\sigma=\\sqrt{4225}=65$;  $\\xb=\\dfrac{26830}{100}=268{,}3$ kWh;  $\\za=1{,}75$. $$E=1{,}75\\cdot\\frac{65}{10}=11{,}375\\qquad IC=\\boxed{\\color{#15803d}(256{,}925\\ ;\\ 279{,}675)}$$"
+]
+},
+{
+"l": "b",
+"c": [
+"$n\\ge\\left(\\dfrac{2{,}33\\cdot65}{5}\\right)^2=30{,}29^2=917{,}48\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{918 viviendas}}$"
+]
+},
+{
+"l": "c",
+"c": [
+"$\\xb=\\dfrac{224{,}08+255{,}92}{2}=\\boxed{\\color{#15803d}\\text{240 kWh}}$"
+]
+}
+]
+},
+{
+"n": "30",
+"y": "2023",
+"b": "Intervalos para la proporción",
+"e": "<b>a)</b> Con los números del 1 al 6, ¿cuántas muestras de tamaño 2 pueden formarse mediante m.a.s.? Si se elige una al azar, ¿probabilidad de que su media sea como máximo 2? <br><b>b)</b> ¿Qué tamaño hay que tomar para estimar una proporción con un IC al 95 % y error máximo 0,15?",
+"a": [
+{
+"l": "a",
+"c": [
+"Con reemplazamiento: $6^2=\\boxed{\\color{#15803d}\\text{36 muestras}}$. Media $\\le2\\iff$ suma $\\le4$: $\\{1,1\\},\\{1,2\\},\\{2,1\\},\\{1,3\\},\\{3,1\\},\\{2,2\\}$  (6 muestras). $$P\\big(\\xb\\le2\\big)=\\frac{6}{36}=\\boxed{\\color{#15803d}\\dfrac16\\approx0{,}1667}$$"
+]
+},
+{
+"l": "b",
+"c": [
+"No conocemos la proporción: tomamos $\\hat p=\\hat q=0{,}5$. $$n\\ge1{,}96^2\\cdot\\frac{0{,}5\\cdot0{,}5}{0{,}15^2}=42{,}68\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{43 adolescentes}}$$"
+]
+}
+]
+},
+{
+"n": "31",
+"y": "2025",
+"b": "Intervalos para la proporción",
+"e": "En 200 personas, 130 están a favor de celebrar las fiestas en mayo. <br><b>a)</b> IC al 96,5 % para la proporción. <br><b>b)</b> Misma $\\hat p$ y 99 %: tamaño mínimo para que la diferencia no supere el 2 %. <br><b>c)</b> Con $n$ y $\\hat p$ fijos, ¿cómo influye en el error aumentar la confianza?",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\hat p=\\dfrac{130}{200}=0{,}65$, $\\hat q=0{,}35$. $\\ 1-\\alpha=0{,}965\\Rightarrow P(Z\\le\\za)=0{,}9825\\Rightarrow\\za=2{,}11$. $$E=2{,}11\\sqrt{\\frac{0{,}65\\cdot0{,}35}{200}}=2{,}11\\cdot0{,}03373=0{,}0712\\qquad IC=\\boxed{\\color{#15803d}(0{,}5788\\ ;\\ 0{,}7212)}$$"
+]
+},
+{
+"l": "b",
+"c": [
+"$n\\ge2{,}58^2\\cdot\\dfrac{0{,}65\\cdot0{,}35}{0{,}02^2}=3785{,}83\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{3786 personas}}$"
+]
+},
+{
+"l": "c",
+"c": [
+"Al aumentar el nivel de confianza aumenta $\\za$ y, por tanto, <b>aumenta el error máximo</b> (el intervalo es más ancho)."
+]
+}
+]
+},
+{
+"n": "32",
+"y": "2025",
+"b": "Intervalos para la proporción",
+"e": "En una muestra de 300 kg, 180 kg son fresas y el resto frambuesas. <br><b>a)</b> IC al 97 % para la proporción de fresas y para la de frambuesas. <br><b>b)</b> Al 95 %, ¿cuántos kg como mínimo para que las proporciones difieran a lo sumo un 2 %?",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\hat p_{\\text{fresas}}=\\dfrac{180}{300}=0{,}6$,  $\\hat p_{\\text{framb.}}=0{,}4$. Los dos tienen el mismo error, porque $\\hat p\\hat q=0{,}24$ en ambos casos: $$E=2{,}17\\sqrt{\\frac{0{,}6\\cdot0{,}4}{300}}=2{,}17\\cdot0{,}02828=0{,}0614$$ <span class=\"res\">Fresas: $(0{,}5386\\ ;\\ 0{,}6614)$</span> &emsp;&emsp; <span class=\"res\">Frambuesas: $(0{,}3386\\ ;\\ 0{,}4614)$</span>"
+]
+},
+{
+"l": "b",
+"c": [
+"$n\\ge1{,}96^2\\cdot\\dfrac{0{,}24}{0{,}02^2}=2304{,}96\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{2305 kg}}$"
+]
+}
+]
+},
+{
+"n": "33",
+"y": "2025",
+"b": "Intervalos para la proporción",
+"e": "De 600 familias, 240 tienen mascota. Al 95 %: <br><b>a)</b> IC para la proporción. ¿Puede suponerse que la mitad tiene mascota? <br><b>b)</b> Tamaño mínimo para un error máximo de 0,025. <br><b>c)</b> Efecto de aumentar $n$ sobre la amplitud.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\hat p=0{,}4$. &emsp; $E=1{,}96\\sqrt{\\dfrac{0{,}4\\cdot0{,}6}{600}}=1{,}96\\cdot0{,}02=0{,}0392$ &emsp;&emsp; $IC=\\boxed{\\color{#15803d}(0{,}3608\\ ;\\ 0{,}4392)}$",
+"$0{,}5\\notin IC$: <b>no</b> puede suponerse que la mitad de las familias tenga mascota."
+]
+},
+{
+"l": "b",
+"c": [
+"$n\\ge1{,}96^2\\cdot\\dfrac{0{,}24}{0{,}025^2}=1475{,}17\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{1476 familias}}$"
+]
+},
+{
+"l": "c",
+"c": [
+"Como $n$ está en el denominador de $E$, al aumentar $n$ la amplitud <b>disminuye</b> (estimación más precisa)."
+]
+}
+]
+},
+{
+"n": "34",
+"y": "2025",
+"b": "Intervalos para la proporción",
+"e": "Al 95 %, la proporción de estudiantes con carnet de conducir está en $(0{,}5616\\ ;\\ 0{,}7184)$. <br><b>a)</b> Proporción muestral. <br><b>b)</b> Error máximo. <br><b>c)</b> Tamaño de la muestra. <br><b>d)</b> Efecto de aumentar $n$ sobre la amplitud.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\hat p=\\dfrac{0{,}5616+0{,}7184}{2}=\\boxed{\\color{#15803d}0{,}64}$ &emsp;&emsp;"
+]
+},
+{
+"l": "b",
+"c": [
+"$E=\\dfrac{0{,}7184-0{,}5616}{2}=\\boxed{\\color{#15803d}0{,}0784}$"
+]
+},
+{
+"l": "c",
+"c": [
+"$0{,}0784=1{,}96\\sqrt{\\dfrac{0{,}64\\cdot0{,}36}{n}}\\Rightarrow\\sqrt{\\dfrac{0{,}2304}{n}}=0{,}04\\Rightarrow\\dfrac{0{,}2304}{n}=0{,}0016\\Rightarrow\\boxed{\\color{#15803d}n=144}$"
+]
+},
+{
+"l": "d",
+"c": [
+"Al aumentar $n$ la amplitud <b>disminuye</b>."
+]
+}
+]
+},
+{
+"n": "35",
+"y": "2024",
+"b": "Intervalos para la proporción",
+"e": "De 2500 habitantes, 1825 hacen turismo sostenible. <br><b>a)</b> IC al 95 %. <br><b>b)</b> Al 97 % y con la misma $\\hat p$, tamaño mínimo para un error inferior al 1 %. <br><b>c)</b> Efecto de disminuir $n$ sobre la amplitud.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\hat p=\\dfrac{1825}{2500}=0{,}73$. &emsp; $E=1{,}96\\sqrt{\\dfrac{0{,}73\\cdot0{,}27}{2500}}=0{,}0174$ &emsp;&emsp; $IC=\\boxed{\\color{#15803d}(0{,}7126\\ ;\\ 0{,}7474)}$"
+]
+},
+{
+"l": "b",
+"c": [
+"$n>2{,}17^2\\cdot\\dfrac{0{,}73\\cdot0{,}27}{0{,}01^2}=9281{,}24\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{9282 habitantes}}$"
+]
+},
+{
+"l": "c",
+"c": [
+"Si $n$ disminuye, el error crece y la amplitud <b>aumenta</b>."
+]
+}
+]
+},
+{
+"n": "36",
+"y": "2024",
+"b": "Intervalos para la proporción",
+"e": "De 220 enfermos, 165 responden positivamente al medicamento. <br><b>a)</b> IC al 97,5 %. ¿Puede admitirse que el porcentaje es del 70 %? <br><b>b)</b> Mismo nivel y misma $\\hat p$: tamaño mínimo para un error menor que 2,5 %.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\hat p=0{,}75$, $\\za=2{,}24$. &emsp; $E=2{,}24\\sqrt{\\dfrac{0{,}75\\cdot0{,}25}{220}}=0{,}0654$ &emsp;&emsp; $IC=\\boxed{\\color{#15803d}(0{,}6846\\ ;\\ 0{,}8154)}$",
+"$0{,}70\\in IC$: <b>sí</b> puede admitirse un 70 %."
+]
+},
+{
+"l": "b",
+"c": [
+"$n>2{,}24^2\\cdot\\dfrac{0{,}1875}{0{,}025^2}=1505{,}28\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{1506 enfermos}}$"
+]
+}
+]
+},
+{
+"n": "37",
+"y": "2024",
+"b": "Intervalos para la proporción",
+"e": "De 400 envíos, 370 llegaron a tiempo. El estándar exige al menos un 88 %. <br><b>a)</b> Con un IC al 93 %, ¿cumple la empresa? <br><b>b)</b> Al 95 %, ¿cuántos envíos como mínimo para una amplitud inferior a 0,03?",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\hat p=\\dfrac{370}{400}=0{,}925$, $\\za=1{,}81$. $$E=1{,}81\\sqrt{\\frac{0{,}925\\cdot0{,}075}{400}}=0{,}0238\\qquad IC=\\boxed{\\color{#15803d}(0{,}9012\\ ;\\ 0{,}9488)}$$ Todo el intervalo está por encima de 0,88: con un 93 % de confianza la empresa <b>sí cumple</b> el estándar."
+]
+},
+{
+"l": "b",
+"c": [
+"Amplitud $<0{,}03\\Rightarrow E<0{,}015$:&emsp; $n>1{,}96^2\\cdot\\dfrac{0{,}925\\cdot0{,}075}{0{,}015^2}=1184{,}49\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{1185 envíos}}$"
+]
+}
+]
+},
+{
+"n": "38",
+"y": "2024",
+"b": "Intervalos para la proporción",
+"e": "<b>a)</b> De 2000 universitarias andaluzas, 710 cursan carreras STEM. IC al 96,5 %. <br><b>b)</b> En otra comunidad el porcentaje muestral es del 37 %. Al 98 %, tamaño mínimo para un error máximo del 1,5 %.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\hat p=\\dfrac{710}{2000}=0{,}355$, $\\za=2{,}11$. &emsp; $E=2{,}11\\sqrt{\\dfrac{0{,}355\\cdot0{,}645}{2000}}=0{,}0226$ &emsp;&emsp; $IC=\\boxed{\\color{#15803d}(0{,}3324\\ ;\\ 0{,}3776)}$"
+]
+},
+{
+"l": "b",
+"c": [
+"$n\\ge2{,}33^2\\cdot\\dfrac{0{,}37\\cdot0{,}63}{0{,}015^2}=5624{,}34\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{5625 universitarias}}$"
+]
+}
+]
+},
+{
+"n": "39",
+"y": "2024",
+"b": "Intervalos para la proporción",
+"e": "De 300 viajeros, 12 viajan con mascota. <br><b>a)</b> IC al 97 %. <br><b>b)</b> Al 95 % y con la misma $\\hat p$, tamaño mínimo para que la diferencia sea a lo sumo un 2 %.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\hat p=\\dfrac{12}{300}=0{,}04$. &emsp; $E=2{,}17\\sqrt{\\dfrac{0{,}04\\cdot0{,}96}{300}}=0{,}0246$ &emsp;&emsp; $IC=\\boxed{\\color{#15803d}(0{,}0154\\ ;\\ 0{,}0646)}$"
+]
+},
+{
+"l": "b",
+"c": [
+"$n\\ge1{,}96^2\\cdot\\dfrac{0{,}0384}{0{,}02^2}=368{,}79\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{369 viajeros}}$"
+]
+}
+]
+},
+{
+"n": "40",
+"y": "2024",
+"b": "Intervalos para la proporción",
+"e": "De 200 clientes, 150 usarían el pago por móvil. <br><b>a)</b> IC al 97 %. <br><b>b)</b> Con error máximo del 3 % y confianza del 94 % (misma $\\hat p$), ¿a cuántos clientes como mínimo?",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\hat p=0{,}75$. &emsp; $E=2{,}17\\sqrt{\\dfrac{0{,}75\\cdot0{,}25}{200}}=0{,}0664$ &emsp;&emsp; $IC=\\boxed{\\color{#15803d}(0{,}6836\\ ;\\ 0{,}8164)}$"
+]
+},
+{
+"l": "b",
+"c": [
+"$\\za=1{,}88$: &emsp; $n\\ge1{,}88^2\\cdot\\dfrac{0{,}1875}{0{,}03^2}=736{,}33\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{737 clientes}}$"
+]
+}
+]
+},
+{
+"n": "41",
+"y": "2023",
+"b": "Intervalos para la proporción",
+"e": "De 400 personas, 64 son donantes de sangre. <br><b>a)</b> IC al 98 %. <br><b>b)</b> Error máximo al 95 %. ¿Será mayor o menor al disminuir la confianza?",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\hat p=0{,}16$, $\\za=2{,}33$. &emsp; $E=2{,}33\\sqrt{\\dfrac{0{,}16\\cdot0{,}84}{400}}=0{,}0427$ &emsp;&emsp; $IC=\\boxed{\\color{#15803d}(0{,}1173\\ ;\\ 0{,}2027)}$"
+]
+},
+{
+"l": "b",
+"c": [
+"$E=1{,}96\\cdot0{,}01833=\\boxed{\\color{#15803d}0{,}0359}$. Al disminuir el nivel de confianza disminuye $\\za$ y el error es <b>menor</b>."
+]
+}
+]
+},
+{
+"n": "42",
+"y": "2023",
+"b": "Intervalos para la proporción",
+"e": "De 300 asegurados, 90 han usado la asistencia en carretera. <br><b>a)</b> IC al 97 %. <br><b>b)</b> Al 95 %, mínimo de asegurados para que la diferencia no supere el 3 %.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\hat p=0{,}3$. &emsp; $E=2{,}17\\sqrt{\\dfrac{0{,}3\\cdot0{,}7}{300}}=0{,}0574$ &emsp;&emsp; $IC=\\boxed{\\color{#15803d}(0{,}2426\\ ;\\ 0{,}3574)}$"
+]
+},
+{
+"l": "b",
+"c": [
+"$n\\ge1{,}96^2\\cdot\\dfrac{0{,}21}{0{,}03^2}=896{,}37\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{897 asegurados}}$"
+]
+}
+]
+},
+{
+"n": "43",
+"y": "2023",
+"b": "Intervalos para la proporción",
+"e": "De 300 habitantes, 180 creen llevar una dieta saludable. <br><b>a)</b> IC al 95 %. <br><b>b)</b> Número mínimo de habitantes para que el error del intervalo $(0{,}54\\ ;\\ 0{,}66)$ se reduzca a un tercio, con el mismo nivel.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\hat p=0{,}6$. &emsp; $E=1{,}96\\sqrt{\\dfrac{0{,}6\\cdot0{,}4}{300}}=0{,}0554$ &emsp;&emsp; $IC=\\boxed{\\color{#15803d}(0{,}5446\\ ;\\ 0{,}6554)}$"
+]
+},
+{
+"l": "b",
+"c": [
+"Error del intervalo dado: $\\dfrac{0{,}66-0{,}54}{2}=0{,}06$; un tercio: $0{,}02$. Proporción: centro del intervalo, $0{,}6$. $$n\\ge1{,}96^2\\cdot\\frac{0{,}6\\cdot0{,}4}{0{,}02^2}=2304{,}96\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{2305 habitantes}}$$"
+]
+}
+]
+},
+{
+"n": "44",
+"y": "2023",
+"b": "Intervalos para la proporción",
+"e": "Tras la erupción del Cumbre Vieja, de 500 casas, 325 estaban afectadas. <br><b>a)</b> IC al 97 %. ¿Puede admitirse que el porcentaje de casas afectadas es del 64 %? <br><b>b)</b> Al 92 % y con la misma $\\hat p$, tamaño mínimo para un error máximo del 2 %.",
+"a": [
+{
+"l": "a",
+"c": [
+"$\\hat p=\\dfrac{325}{500}=0{,}65$. &emsp; $E=2{,}17\\sqrt{\\dfrac{0{,}65\\cdot0{,}35}{500}}=0{,}0463$ &emsp;&emsp; $IC=\\boxed{\\color{#15803d}(0{,}6037\\ ;\\ 0{,}6963)}$",
+"$0{,}64\\in IC$: <b>sí</b> puede admitirse un 64 %."
+]
+},
+{
+"l": "b",
+"c": [
+"$\\za=1{,}75$: &emsp; $n\\ge1{,}75^2\\cdot\\dfrac{0{,}65\\cdot0{,}35}{0{,}02^2}=1741{,}80\\ \\Rightarrow\\ \\boxed{\\color{#15803d}\\text{1742 casas}}$"
+]
+}
+]
+}
+];
+
+/* =========================================================
+   EJERCICIOS DEL CUADERNILLO
+========================================================= */
+const MACROS={"\\xb":"\\bar{x}","\\Xb":"\\overline{X}","\\za":"z_{\\alpha/2}"};
+function kx(h){
+  h=h.replace(/\$\$([\s\S]+?)\$\$/g,(m,t)=>katex.renderToString(t,{throwOnError:false,displayMode:true,macros:MACROS}));
+  return h.replace(/\$([^$]+?)\$/g,(m,t)=>katex.renderToString(t,{throwOnError:false,macros:MACROS}));
+}
+const plano=h=>h.replace(/<[^>]+>/g," ").replace(/\$[^$]*\$/g,"…").replace(/\s+/g," ").trim();
+const cont=document.getElementById("modo-cuad");
+
+function listaCuad(){
+  let h=`<div class="card"><h2>Criterios que usamos</h2><ul class="criterios">
+  <li><b>Muestreo aleatorio simple</b> con reemplazamiento: ${kx("$\\mu_{\\bar x}=\\mu$")} y ${kx("$\\sigma^2_{\\bar x}=\\dfrac{\\sigma^2}{n}$")}, con ${kx("$\\sigma^2=\\dfrac{\\sum x_i^2}{N}-\\mu^2$")}.</li>
+  <li><b>Valor crítico:</b> ${kx("$P(Z\\le z_{\\alpha/2})=\\dfrac{1+(1-\\alpha)}{2}$")}, buscado en la tabla ${kx("$N(0,1)$")}.</li>
+  <li><b>Tamaño muestral:</b> si se pide el ${kx("$n$")} mínimo (error máximo) se redondea hacia arriba; si se pide el ${kx("$n$")} máximo (error mínimo), hacia abajo.</li>
+  </ul></div>`;
+  let bq="";
+  CUAD.forEach((e,i)=>{
+    if(e.b!==bq){ if(bq) h+="</div>"; bq=e.b; h+=`<div class="bq">${bq}</div><div class="rejilla">`; }
+    const t=kx(e.e.replace(/<br>/g," "));
+    h+=`<button class="ejb" data-i="${i}"><b>Ejercicio ${e.n} <span style="font-weight:400;color:var(--gris);font-size:.8rem">· PAU ${e.y}</span></b><small>${t}</small></button>`;
+  });
+  cont.innerHTML=h+"</div>";
+  cont.querySelectorAll(".ejb").forEach(b=>b.onclick=()=>verEj(+b.dataset.i));
+}
+
+function verEj(i){
+  const e=CUAD[i];
+  const trozos=[]; e.a.forEach((a,ai)=>a.c.forEach((c,ci)=>trozos.push({ai,ci})));
+  let vistos=1;
+  function pintar(){
+    let h=`<button class="volver" id="aLista">← Todos los ejercicios</button>
+    <div class="card" style="margin-top:12px"><span class="etq">${e.b} · PAU ${e.y}</span>
+    <h2 style="margin-top:8px;font-size:1.4rem">Ejercicio ${e.n}</h2><div class="enun">${kx(e.e)}</div>`;
+    let n=0;
+    e.a.forEach((a,ai)=>{
+      let dentro="";
+      a.c.forEach(c=>{ if(n<vistos) dentro+=`<div class="trozo${n===vistos-1&&vistos>1?" nuevo":""}">${kx(c)}</div>`; n++; });
+      if(dentro) h+=`<div class="apdo"><h3>${a.l})</h3>${dentro}</div>`;
+    });
+    h+=`<div class="controles">`;
+    if(vistos<trozos.length) h+=`<button class="prim" id="sig">Siguiente paso →</button><button class="sec" id="todo">Ver todo</button>`;
+    else h+=`<span class="res">✓ Ejercicio resuelto</span>`;
+    h+=`<span class="contador">Paso ${Math.min(vistos,trozos.length)} de ${trozos.length}</span></div></div>
+    <div class="nav" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      ${i>0?`<button class="sec" id="ant">← Ejercicio ${CUAD[i-1].n}</button>`:"<span></span>"}
+      ${i<CUAD.length-1?`<button class="sec" id="sigEj">Ejercicio ${CUAD[i+1].n} →</button>`:""}
+    </div>`;
+    cont.innerHTML=h;
+    document.getElementById("aLista").onclick=()=>{listaCuad();window.scrollTo(0,0);};
+    const s=document.getElementById("sig"); if(s) s.onclick=()=>{vistos++;pintar();const t=cont.querySelectorAll(".trozo");t[t.length-1].scrollIntoView({behavior:"smooth",block:"center"});};
+    const t=document.getElementById("todo"); if(t) t.onclick=()=>{vistos=trozos.length;pintar();};
+    const a=document.getElementById("ant"); if(a) a.onclick=()=>verEj(i-1);
+    const b=document.getElementById("sigEj"); if(b) b.onclick=()=>verEj(i+1);
+  }
+  pintar(); window.scrollTo(0,0);
+}
+
+/* pestañas */
+document.querySelectorAll(".pest").forEach(p=>p.onclick=()=>{
+  document.querySelectorAll(".pest").forEach(x=>x.classList.toggle("activo",x===p));
+  document.getElementById("modo-cuad").style.display=p.dataset.m==="cuad"?"":"none";
+  document.getElementById("modo-datos").style.display=p.dataset.m==="datos"?"":"none";
+});
+listaCuad();
 </script>
 </body>
 </html>
